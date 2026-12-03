@@ -31,15 +31,16 @@ if (!fs.existsSync(BIN_DIR)) {
  */
 function downloadFile(url, dest) {
   return new Promise((resolve, reject) => {
-    let file = fs.createWriteStream(dest);
+    const tmpDest = `${dest}.${process.pid}.${Date.now()}.tmp`;
+    const file = fs.createWriteStream(tmpDest);
 
     const cleanupAndReject = (err) => {
       try {
         file.close(() => {
-          fs.unlink(dest, () => {});
+          fs.unlink(tmpDest, () => {});
         });
       } catch {
-        fs.unlink(dest, () => {});
+        fs.unlink(tmpDest, () => {});
       }
       reject(err);
     };
@@ -49,23 +50,29 @@ function downloadFile(url, dest) {
         headers: { 'User-Agent': 'Mozilla/5.0' }
       }, (response) => {
         if (response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {
+          response.resume();
           const redirectUrl = new URL(response.headers.location, targetUrl).href;
           return get(redirectUrl);
         }
 
         if (response.statusCode !== 200) {
+          response.resume();
           return cleanupAndReject(new Error(`Download failed with HTTP ${response.statusCode}`));
         }
 
         response.pipe(file);
         file.on('finish', () => {
           file.close(() => {
-            if (!isWin) {
-              try {
-                fs.chmodSync(dest, 0o755);
-              } catch {}
+            try {
+              if (!isWin) {
+                fs.chmodSync(tmpDest, 0o755);
+              }
+              fs.renameSync(tmpDest, dest);
+              resolve(dest);
+            } catch (err) {
+              fs.unlink(tmpDest, () => {});
+              reject(err);
             }
-            resolve(dest);
           });
         });
       }).on('error', (err) => {
