@@ -1,0 +1,50 @@
+Hate speech policy
+
+YouTube does not allow unauthorized impersonation of a person, entity, or channel that may mislead viewers in a way that could harm the YouTube community. Impersonation may include deceptively copying the branding, content, or usernames of individuals, channels or entities. It may also include using AI to copy the voice or likeness of an individual, to make it appear as if the channel is owned or authorized by that individual. YouTube also enforces trademark holder rights.
+Hate speech is not allowed on YouTube. We don’t allow content that promotes violence or hatred against individuals or groups based on any of the following attributes, which indicate a protected group status under YouTube’s policy:
+Age
+Caste, Ethnicity, or Race
+Disability
+Immigration Status
+Nationality
+Religion
+Sex, Gender, or Sexual Orientation
+Veteran Status
+Victims of a major violent event and their kin
+In some cases, we may make exceptions for content with educational, documentary, scientific, or artistic context, including content that is in the public’s interest.
+
+If you find content that violates this policy, report it. Instructions for reporting violations of our Community Guidelines are available here. If you've found a few videos or comments that you would like to report, you can report the channel.
+
+What this policy means for you
+If you're posting content
+Don’t post content on YouTube if the purpose of that content is to do one or more of the following:
+
+Encourage violence against individuals or groups based on their protected group status. We don’t allow threats on YouTube, and we treat implied calls for violence as real threats. You can learn more about our policies on threats and harassment.
+Incite hatred against individuals or groups based on their protected group status.
+Other types of content that violates this policy
+Educational, documentary, scientific, and artistic content
+This policy applies to videos, video descriptions, comments, live streams, and any other YouTube product or feature. Please note these policies also apply to external links in your content. This can include clickable URLs, verbally directing users to other sites in video, as well as other forms.
+
+For educational, documentary, scientific, or artistic content that includes hate speech, this context must appear in the images or audio of the video itself. Providing it in the title or description is insufficient.
+
+Creators should disclose when content is generated or meaningfully altered with AI, but this disclosure is not a free pass to violate our policies. Remember, we apply our Community Guidelines to all content on YouTube, including content that is AI generated or altered using AI.
+
+Monetization and other penalties
+In some rare cases, we may remove content or issue other penalties when a creator:
+
+Repeatedly encourages abusive audience behavior.
+Repeatedly targets, insults, and abuses a group based on protected group status across multiple uploads.
+Exposes a group with protected group status to risks of physical harm based on the local social or political context.
+Creates content that harms the YouTube ecosystem by persistently inciting hostility against a group with protected group status for personal financial gain.
+Examples
+Here are examples of hate speech not allowed on YouTube.
+
+“I’m glad this [violent event] happened. They got what they deserved [referring to people with protected group status].”
+“[People with protected group status] are dogs” or “[people with protected group status] are like animals.”
+More examples
+Please remember these are just some examples, and don't post content if you think it might violate this policy.
+
+What happens if content violates this policy
+If your content violates this policy, we will remove the content and send you an email to let you know. If we can’t verify that a link you post is safe, we may remove the link. Note that violative URLs posted within the video itself or in the video’s metadata may result in the video being removed.
+
+If this is your first time violating our Community Guidelines, you'll likely get a warning with no penalty to your channel. You will have the option to take a policy training to allow the warning to expire after 90 days. The 90 day period starts from when the training is completed, not when the warning is issued. However, if the same policy is violated within that 90 day window, the warning may not expire and your channel may be given a strike. If you violate a different policy after completing the training, you will get another warning.
