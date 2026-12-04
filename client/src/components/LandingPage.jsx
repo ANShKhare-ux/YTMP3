@@ -2194,7 +2194,7 @@ export default function LandingPage({
           <div className="cursor-cta-panel">
             <span className="cursor-eyebrow">GET STARTED TODAY</span>
             <h2 className="cursor-display-md">
-              Experience studio-grade conversion on {userPlatform === 'android' ? 'Android, Windows & macOS' : userPlatform === 'mac' ? 'macOS, Windows & Android' : 'Windows, Android & macOS'}.
+              Convert audio and video fast on {userPlatform === 'android' ? 'Android, Windows & macOS' : userPlatform === 'mac' ? 'macOS, Windows & Android' : 'Windows, Android & macOS'}.
             </h2>
             <p className="cursor-subhead">
               Download SonicWave to extract audio and video at 16x parallel turbo speed with zero ads or limits.

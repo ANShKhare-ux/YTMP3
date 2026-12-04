@@ -102,17 +102,17 @@ export default function AboutUs({ onNavigate }) {
       <section className="legal-section">
         <h2>2. Engineering Architecture &amp; Technology Stack</h2>
         <p>
-          SonicWave distinguishes itself through its modular, multi-platform engineering architecture designed for performance, reliability, and security:
+          SonicWave is built as a modular, multi-platform app:
         </p>
         <ul className="legal-checklist">
           <li>
-            <strong>Decoupled Presentation &amp; Discovery Website:</strong> Our public web portal (hosted on Vercel&rsquo;s high-performance edge network) serves comprehensive technical documentation, codec guides, API specifications, and official installation binaries.
+            <strong>Website:</strong> Our public site on Vercel hosts technical documentation, codec guides, API references, and official downloads.
           </li>
           <li>
             <strong>Native Desktop Application (Electron + Express):</strong> The Windows desktop version bundles a lightweight local Node.js Express service (listening securely on <code>localhost:3001</code>) with an isolated Chromium runtime, providing a Spotify-themed studio with zero browser address bars or tab distractions.
           </li>
           <li>
-            <strong>Self-Bootstrapping Engine Pipeline:</strong> Upon initial startup, SonicWave automatically provisions verified platform binaries for <code>yt-dlp</code> and <code>FFmpeg</code> into its local binary directory with SHA verification, ensuring smooth execution without manual system path editing.
+            <strong>Self-Bootstrapping Engine:</strong> On first startup, SonicWave downloads and SHA-verifies <code>yt-dlp</code> and <code>FFmpeg</code> into its local binary directory so you do not have to edit your system PATH.
           </li>
           <li>
             <strong>On-Device Mobile Architecture:</strong> For mobile users on Android, SonicWave features a native Android application packaging an embedded Python/FFmpeg engine that integrates directly into the system Share Sheet for 1-tap downloads.

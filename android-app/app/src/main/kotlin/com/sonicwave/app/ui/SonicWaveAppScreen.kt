@@ -444,9 +444,7 @@ fun SonicWaveAppScreen(
             }
         }
 
-        // =========================================================================
-        // INTERACTIVE MEDIA PREVIEW & CAROUSEL VIEWER
-        // =========================================================================
+        // Media preview & carousel viewer
         if (resolvedMedia != null) {
             val media = resolvedMedia!!
             val photos = media.photos
