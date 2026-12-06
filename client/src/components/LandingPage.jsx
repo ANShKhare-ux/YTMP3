@@ -26,9 +26,10 @@ import { demoAudioSynth } from '../utils/demoAudioSynth';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { Draggable } from 'gsap/Draggable';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(useGSAP, Draggable);
+  gsap.registerPlugin(useGSAP, Draggable, ScrollTrigger);
 }
 
 // Windows 4-Square SVG Icon
@@ -79,17 +80,17 @@ function AndroidIcon({ size = 16, className = '' }) {
   );
 }
 
-// Flat 5-bar waveform mark on matte graphite with burnt-orange center peak
+// Glassy 5-bar waveform mark on deep slate with electric cyan center peak
 function CursorBrandLogo({ size = 28 }) {
   return (
     <div className="cursor-brand-logo" style={{ width: size, height: size }}>
       <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width={size} height={size}>
-        <rect width="32" height="32" rx="8" fill="#16171a" stroke="rgba(244, 243, 239, 0.14)" strokeWidth="1" />
-        <rect x="7" y="13" width="2" height="6" rx="1" fill="#8e95a0" />
-        <rect x="11" y="9" width="2" height="14" rx="1" fill="#f4f3ef" />
-        <rect x="15" y="6" width="2" height="20" rx="1" fill="#e85d26" />
-        <rect x="19" y="10" width="2" height="12" rx="1" fill="#f4f3ef" />
-        <rect x="23" y="14" width="2" height="4" rx="1" fill="#8e95a0" />
+        <rect width="32" height="32" rx="8" fill="#0b1220" stroke="rgba(255, 255, 255, 0.16)" strokeWidth="1" />
+        <rect x="7" y="13" width="2" height="6" rx="1" fill="#94a3b8" />
+        <rect x="11" y="9" width="2" height="14" rx="1" fill="#cbd5e1" />
+        <rect x="15" y="6" width="2" height="20" rx="1" fill="#22d3ee" />
+        <rect x="19" y="10" width="2" height="12" rx="1" fill="#cbd5e1" />
+        <rect x="23" y="14" width="2" height="4" rx="1" fill="#94a3b8" />
       </svg>
     </div>
   );
@@ -338,19 +339,101 @@ export default function LandingPage({
 
   useGSAP(() => {
     const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cleanupHover = null;
+
     if (!prefersReducedMotion) {
       gsap.fromTo(
         ['.cursor-hero-container > *', wrapRef.current],
-        { y: 12, opacity: 0 },
+        { y: 12, opacity: 0, willChange: 'transform, opacity' },
         {
           y: 0,
           opacity: 1,
-          duration: 0.4,
+          duration: 0.45,
           stagger: 0.05,
           ease: 'power2.out',
-          clearProps: 'opacity,transform'
+          clearProps: 'opacity,transform,willChange'
         }
       );
+
+      // Subtle spatial depth parallax for hero background field
+      gsap.to('.spatial-hero-field', {
+        yPercent: 16,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+
+      // Staggered ScrollTrigger entrances for card grids
+      const gridConfigs = [
+        { grid: '.cursor-platforms-grid', items: '.cursor-platform-tile' },
+        { grid: '.cursor-steps-grid', items: '.cursor-step-card' },
+        { grid: '.cursor-features-grid', items: '.cursor-feature-card' },
+        { grid: '.cursor-specs-grid', items: '.cursor-spec-card' }
+      ];
+      gridConfigs.forEach(({ grid, items }) => {
+        const gridEl = containerRef.current?.querySelector(grid);
+        const cardEls = gridEl ? Array.from(gridEl.querySelectorAll(items)) : [];
+        if (gridEl && cardEls.length > 0) {
+          gsap.fromTo(
+            cardEls,
+            { y: 18, opacity: 0, rotateX: 4, transformPerspective: 1000, willChange: 'transform, opacity' },
+            {
+              y: 0,
+              opacity: 1,
+              rotateX: 0,
+              duration: 0.55,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,willChange',
+              scrollTrigger: {
+                trigger: gridEl,
+                start: 'top 86%',
+                once: true
+              }
+            }
+          );
+        }
+      });
+
+      // Smooth 3D perspective hover tilt (max ±4deg) on studio preview card
+      const cardEl = cardRef.current;
+      const canHover = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: hover)').matches;
+      if (cardEl && canHover) {
+        const handlePointerMove = (e) => {
+          const rect = cardEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          gsap.to(cardEl, {
+            rotateY: nx * 4,
+            rotateX: -ny * 4,
+            transformPerspective: 1200,
+            duration: 0.35,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+        };
+        const handlePointerLeave = () => {
+          gsap.to(cardEl, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.5,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            overwrite: 'auto'
+          });
+        };
+        cardEl.addEventListener('pointermove', handlePointerMove);
+        cardEl.addEventListener('pointerleave', handlePointerLeave);
+        cleanupHover = () => {
+          cardEl.removeEventListener('pointermove', handlePointerMove);
+          cardEl.removeEventListener('pointerleave', handlePointerLeave);
+        };
+      }
     }
 
     if (knobRef.current && trackRef.current) {
@@ -364,6 +447,10 @@ export default function LandingPage({
         }
       });
     }
+
+    return () => {
+      if (cleanupHover) cleanupHover();
+    };
   }, { scope: containerRef });
 
   // Subtle waveform bar response when playing
@@ -728,8 +815,19 @@ export default function LandingPage({
       {/* =========================================================================
           HERO SECTION (Left-aligned studio lead above interactive Studio window)
           ========================================================================= */}
-      <section className="cursor-hero-section" id="hero">
-        <div className="cursor-hero-container">
+      <section className="cursor-hero-section" id="hero" style={{ position: 'relative', overflow: 'hidden' }}>
+        <div
+          className="spatial-hero-field"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            zIndex: 0,
+            background: 'radial-gradient(ellipse 75% 55% at 50% -5%, rgba(34, 211, 238, 0.14), transparent 70%), radial-gradient(circle at 82% 35%, rgba(45, 212, 191, 0.08), transparent 50%)'
+          }}
+        />
+        <div className="cursor-hero-container" style={{ position: 'relative', zIndex: 1 }}>
           <h1 className="cursor-display-xl">
             Download audio and 1080p video locally, with a built-in studio player
           </h1>
@@ -810,7 +908,7 @@ export default function LandingPage({
         </div>
 
         {/* Interactive app preview window */}
-        <div className="cursor-product-panel-wrap" ref={wrapRef}>
+        <div className="cursor-product-panel-wrap" ref={wrapRef} style={{ position: 'relative', zIndex: 1 }}>
           <div className="cursor-product-screenshot-card" ref={cardRef} aria-label="SonicWave Desktop Software Preview">
             {/* Window title bar */}
             <div className="cursor-window-bar">
@@ -1233,8 +1331,8 @@ export default function LandingPage({
                       fontWeight: 600,
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
-                      background: active ? '#e85d26' : 'transparent',
-                      color: active ? '#ffffff' : 'var(--cursor-ink-muted)'
+                      background: active ? '#22d3ee' : 'transparent',
+                      color: active ? '#041016' : 'var(--cursor-ink-muted)'
                     }}
                   >
                     <Icon size={13} />
@@ -1707,9 +1805,9 @@ export default function LandingPage({
           }
         }}
         palette={{
-          background: '#16171a',
-          ink: '#f4f3ef',
-          warm: '#e85d26',
+          background: '#05070d',
+          ink: '#f1f5f9',
+          warm: '#22d3ee',
         }}
       />
 

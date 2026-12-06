@@ -34,12 +34,12 @@ function CursorBrandLogo({ size = 26 }) {
   return (
     <div className="cursor-brand-logo" style={{ width: size, height: size }}>
       <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width={size} height={size}>
-        <rect width="32" height="32" rx="8" fill="#16171a" stroke="#2c2e33" strokeWidth="1" />
-        <rect x="7" y="13" width="2" height="6" rx="1" fill="#8e95a0" opacity="0.7" />
-        <rect x="11" y="9" width="2" height="14" rx="1" fill="#f4f3ef" opacity="0.85" />
-        <rect x="15" y="6" width="2" height="20" rx="1" fill="#e85d26" />
-        <rect x="19" y="10" width="2" height="12" rx="1" fill="#f4f3ef" opacity="0.85" />
-        <rect x="23" y="14" width="2" height="4" rx="1" fill="#8e95a0" opacity="0.7" />
+        <rect width="32" height="32" rx="8" fill="#0b1220" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+        <rect x="7" y="13" width="2" height="6" rx="1" fill="#94a3b8" opacity="0.7" />
+        <rect x="11" y="9" width="2" height="14" rx="1" fill="#cbd5e1" opacity="0.9" />
+        <rect x="15" y="6" width="2" height="20" rx="1" fill="#22d3ee" />
+        <rect x="19" y="10" width="2" height="12" rx="1" fill="#cbd5e1" opacity="0.9" />
+        <rect x="23" y="14" width="2" height="4" rx="1" fill="#94a3b8" opacity="0.7" />
       </svg>
     </div>
   );
@@ -77,7 +77,7 @@ export default function DocsLayout({
   };
 
   return (
-    <div className="cursor-canvas-root legal-shell" data-theme="light">
+    <div className="cursor-canvas-root legal-shell" data-theme="dark">
       {/* Top Navigation Bar */}
       <header className="cursor-top-nav" role="banner">
         <div className="cursor-nav-container">

@@ -126,8 +126,8 @@ export default function AboutUs({ onNavigate }) {
         <p>
           SonicWave was founded and is actively maintained by <strong>Ansh Khare</strong> (GitHub: <a href="https://github.com/ANShKhare-ux" target="_blank" rel="noopener noreferrer">@ANShKhare-ux</a>), a software engineer and UI/UX designer passionate about digital audio fidelity, developer tools, and open-source transparency.
         </p>
-        <div className="legal-callout-card" style={{ marginTop: '1rem', borderLeft: '3px solid var(--cursor-primary, #e85d26)' }}>
-          <h4 style={{ color: 'var(--cursor-ink, #16171a)', fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="legal-callout-card" style={{ marginTop: '1rem', borderLeft: '3px solid var(--cursor-primary, #22d3ee)' }}>
+          <h4 style={{ color: 'var(--cursor-ink, #f1f5f9)', fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Users size={16} /> Open Source Collaboration
           </h4>
           <p className="legal-callout-text">
@@ -185,13 +185,13 @@ export default function AboutUs({ onNavigate }) {
         </p>
         <div className="legal-grid-two">
           <div className="legal-card-box">
-            <h4 style={{ color: 'var(--cursor-ink, #16171a)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>Personal Archiving &amp; Fair Use</h4>
+            <h4 style={{ color: 'var(--cursor-ink, #f1f5f9)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>Personal Archiving &amp; Fair Use</h4>
             <p>
               SonicWave is designed strictly for lawful personal use, such as archiving copyright-free audio, independent content created under Creative Commons licenses, podcast episodes for offline study, educational commentary, and backup of personal media.
             </p>
           </div>
           <div className="legal-card-box">
-            <h4 style={{ color: 'var(--cursor-ink, #16171a)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>No Circumvention of Digital Rights</h4>
+            <h4 style={{ color: 'var(--cursor-ink, #f1f5f9)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>No Circumvention of Digital Rights</h4>
             <p>
               SonicWave does not bypass, strip, or decrypt DRM (Digital Rights Management) technologies like Widevine, FairPlay, or PlayReady. It interfaces only with public media streams intended for standard web delivery.
             </p>

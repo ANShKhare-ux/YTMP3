@@ -82,7 +82,7 @@ export interface HalftoneWordmarkFooterProps {
 }
 
 const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
-  night: { background: "#16171a", ink: "#f4f3ef", warm: "#e85d26" },
+  night: { background: "#05070d", ink: "#f1f5f9", warm: "#22d3ee" },
   paper: { background: "#f4f3ef", ink: "#16171a", warm: "#e85d26" },
   ember: { background: "#160a06", ink: "#f2c48c", warm: "#ff5a1f" },
   cobalt: { background: "#0d1b4d", ink: "#dfe7ff", warm: "#ffcd3c" },
@@ -238,8 +238,8 @@ export default function HalftoneWordmarkFooter({
     let dots = new Float32Array(0)
     let count = 0
     let grainTile = null as HTMLCanvasElement | null
-    const ink = hwfHex(opts.current.colors.ink) || [244, 243, 239]
-    const warm = hwfHex(opts.current.colors.warm) || [232, 93, 38]
+    const ink = hwfHex(opts.current.colors.ink) || [241, 245, 249]
+    const warm = hwfHex(opts.current.colors.warm) || [34, 211, 238]
 
     const layout = () => {
       const o = opts.current

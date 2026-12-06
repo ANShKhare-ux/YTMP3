@@ -123,9 +123,9 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                 fontSize: 13,
                 fontWeight: isActive ? 600 : 500,
                 borderRadius: 8,
-                backgroundColor: isActive ? 'var(--cursor-primary, #e85d26)' : 'var(--cursor-surface-1, #ffffff)',
-                color: isActive ? '#ffffff' : 'var(--cursor-ink-subtle, #5c6068)',
-                border: isActive ? '1px solid var(--cursor-primary, #e85d26)' : '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))'
+                backgroundColor: isActive ? 'var(--cursor-primary, #22d3ee)' : 'var(--cursor-surface-1, rgba(15, 23, 42, 0.56))',
+                color: isActive ? '#041016' : 'var(--cursor-ink-subtle, #94a3b8)',
+                border: isActive ? '1px solid var(--cursor-primary, #22d3ee)' : '1px solid var(--cursor-hairline, rgba(255, 255, 255, 0.10))'
               }}
               aria-current={isActive ? 'page' : undefined}
             >
@@ -145,9 +145,9 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
       </div>
 
       {/* AI & Executive Citable Answer Box */}
-      <div className="legal-callout-card" style={{ borderLeft: '3px solid var(--cursor-primary, #e85d26)' }}>
+      <div className="legal-callout-card" style={{ borderLeft: '3px solid var(--cursor-primary, #22d3ee)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-          <Sparkles size={16} color="var(--cursor-primary, #e85d26)" aria-hidden="true" />
+          <Sparkles size={16} color="var(--cursor-primary, #22d3ee)" aria-hidden="true" />
           <h2 className="legal-callout-title" style={{ margin: 0, fontSize: 15 }}>
             Direct Summary &bull; Citable Answer
           </h2>
@@ -159,7 +159,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
 
       {/* Lead Narrative */}
       <section className="legal-section" style={{ marginTop: 24 }}>
-        <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--cursor-ink-muted, #3f4249)' }}>
+        <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--cursor-ink-muted, #cbd5e1)' }}>
           {guide.leadParagraph}
         </p>
       </section>
@@ -171,9 +171,12 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
           margin: '28px 0',
           padding: '24px 28px',
           borderRadius: 12,
-          border: '1px solid rgba(22, 23, 26, 0.22)',
-          background: '#16171a',
-          color: '#f4f3ef',
+          border: '1px solid rgba(255, 255, 255, 0.10)',
+          background: 'rgba(15, 23, 42, 0.56)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10)',
+          color: '#f1f5f9',
           display: 'flex',
           flexDirection: 'column',
           gap: 16
@@ -181,10 +184,10 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
           <div>
-            <h3 style={{ margin: '0 0 6px 0', fontSize: 18, fontWeight: 600, color: '#f4f3ef' }}>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: 18, fontWeight: 600, color: '#f1f5f9' }}>
               Convert Locally on Windows (100% Free &amp; Ad-Free)
             </h3>
-            <p style={{ margin: 0, fontSize: 13.5, color: 'rgba(244, 243, 239, 0.72)' }}>
+            <p style={{ margin: 0, fontSize: 13.5, color: '#cbd5e1' }}>
               Portable 1.3 MB ZIP &bull; No installation or cloud dependencies required &bull; Self-bootstrapping FFmpeg
             </p>
           </div>
@@ -192,7 +195,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
             type="button"
             className="cursor-button-primary"
             onClick={handleDownload}
-            style={{ padding: '10px 20px', fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--cursor-primary, #e85d26)', color: '#ffffff' }}
+            style={{ padding: '10px 20px', fontSize: 14, display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--cursor-primary, #22d3ee)', color: '#041016' }}
           >
             <WindowsIcon size={16} />
             <span>Download SonicWave (.zip)</span>
@@ -221,7 +224,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                   <td style={{ padding: '12px 14px', fontWeight: 600, color: 'var(--cursor-ink)' }}>
                     {spec.label}
                   </td>
-                  <td style={{ padding: '12px 14px', color: 'var(--cursor-ink-muted, #3f4249)' }}>
+                  <td style={{ padding: '12px 14px', color: 'var(--cursor-ink-muted, #cbd5e1)' }}>
                     <code>{spec.value}</code>
                   </td>
                 </tr>
@@ -243,10 +246,10 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
             <thead>
               <tr style={{ borderBottom: '1px solid var(--cursor-hairline-strong)', color: 'var(--cursor-ink)' }}>
                 <th style={{ padding: '12px 14px' }}>Feature / Capability</th>
-                <th style={{ padding: '12px 14px', color: 'var(--cursor-semantic-success, #16a34a)' }}>
+                <th style={{ padding: '12px 14px', color: 'var(--cursor-semantic-success, #2dd4bf)' }}>
                   SonicWave (Local)
                 </th>
-                <th style={{ padding: '12px 14px', color: 'var(--cursor-ink-subtle, #5c6068)' }}>
+                <th style={{ padding: '12px 14px', color: 'var(--cursor-ink-subtle, #94a3b8)' }}>
                   Typical Web Converters
                 </th>
               </tr>
@@ -259,11 +262,11 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                   </td>
                   <td style={{ padding: '12px 14px', color: 'var(--cursor-ink)', fontWeight: 500 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <CheckCircle2 size={14} color="var(--cursor-semantic-success, #16a34a)" aria-hidden="true" />
+                      <CheckCircle2 size={14} color="var(--cursor-semantic-success, #2dd4bf)" aria-hidden="true" />
                       <span>{row.sonicWave}</span>
                     </div>
                   </td>
-                  <td style={{ padding: '12px 14px', color: 'var(--cursor-ink-subtle, #5c6068)' }}>
+                  <td style={{ padding: '12px 14px', color: 'var(--cursor-ink-subtle, #94a3b8)' }}>
                     {row.cloud}
                   </td>
                 </tr>
@@ -286,7 +289,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                 padding: '16px 20px',
                 borderRadius: 10,
                 border: '1px solid var(--cursor-hairline)',
-                background: 'var(--cursor-surface-1, #ffffff)'
+                background: 'var(--cursor-surface-1, rgba(15, 23, 42, 0.56))'
               }}
             >
               <div
@@ -294,8 +297,8 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                   width: 32,
                   height: 32,
                   borderRadius: 6,
-                  backgroundColor: '#16171a',
-                  color: '#f4f3ef',
+                  backgroundColor: '#22d3ee',
+                  color: '#041016',
                   fontFamily: 'var(--cursor-font-mono, monospace)',
                   display: 'flex',
                   alignItems: 'center',
@@ -311,7 +314,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                 <h3 style={{ margin: '0 0 6px 0', fontSize: 15, fontWeight: 600, color: 'var(--cursor-ink)' }}>
                   {st.title}
                 </h3>
-                <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted, #3f4249)', lineHeight: 1.55 }}>
+                <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted, #cbd5e1)', lineHeight: 1.55 }}>
                   {st.text}
                 </p>
               </div>
@@ -332,7 +335,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                 border: '1px solid var(--cursor-hairline)',
                 borderRadius: 8,
                 padding: '14px 18px',
-                background: 'var(--cursor-surface-1, #ffffff)'
+                background: 'var(--cursor-surface-1, rgba(15, 23, 42, 0.56))'
               }}
             >
               <summary
@@ -346,14 +349,14 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                   gap: 8
                 }}
               >
-                <HelpCircle size={15} color="var(--cursor-primary, #e85d26)" aria-hidden="true" />
+                <HelpCircle size={15} color="var(--cursor-primary, #22d3ee)" aria-hidden="true" />
                 <span>{faq.q}</span>
               </summary>
               <p
                 style={{
                   margin: '12px 0 0 23px',
                   fontSize: 13.5,
-                  color: 'var(--cursor-ink-muted, #3f4249)',
+                  color: 'var(--cursor-ink-muted, #cbd5e1)',
                   lineHeight: 1.6
                 }}
               >
@@ -384,15 +387,15 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   textDecoration: 'none',
-                  background: 'var(--cursor-surface-1, #ffffff)',
+                  background: 'var(--cursor-surface-1, rgba(15, 23, 42, 0.56))',
                   color: 'var(--cursor-ink)'
                 }}
               >
                 <div>
                   <div style={{ fontSize: 13.5, fontWeight: 600 }}>{other.navLabel}</div>
-                  <div style={{ fontSize: 12, color: 'var(--cursor-ink-tertiary, #6b6e76)' }}>{other.badge}</div>
+                  <div style={{ fontSize: 12, color: 'var(--cursor-ink-tertiary, #8492a6)' }}>{other.badge}</div>
                 </div>
-                <ArrowRight size={14} color="var(--cursor-ink-subtle, #5c6068)" aria-hidden="true" />
+                <ArrowRight size={14} color="var(--cursor-ink-subtle, #94a3b8)" aria-hidden="true" />
               </a>
             ))}
         </div>
