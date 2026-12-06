@@ -82,8 +82,8 @@ export interface HalftoneWordmarkFooterProps {
 }
 
 const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
-  night: { background: "#0c0c0b", ink: "#e9e4da", warm: "#e9762b" },
-  paper: { background: "#efebe3", ink: "#17150f", warm: "#c2361c" },
+  night: { background: "#16171a", ink: "#f4f3ef", warm: "#e85d26" },
+  paper: { background: "#f4f3ef", ink: "#16171a", warm: "#e85d26" },
   ember: { background: "#160a06", ink: "#f2c48c", warm: "#ff5a1f" },
   cobalt: { background: "#0d1b4d", ink: "#dfe7ff", warm: "#ffcd3c" },
 }
@@ -94,8 +94,8 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
   { title: "Contact", links: [{ label: "hello@halden.co" }, { label: "+47 22 00 41 00" }] },
 ]
 
-const SANS_STACK = '"Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'
-const MONO_STACK = '"JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace'
+const SANS_STACK = '"IBM Plex Sans", "Inter Tight", "Inter Variable", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif'
+const MONO_STACK = '"IBM Plex Mono", "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace'
 
 // #region halftone
 // Pure helpers, lifted out and executed by tests/halftone-wordmark-footer.test.mjs.
@@ -238,8 +238,8 @@ export default function HalftoneWordmarkFooter({
     let dots = new Float32Array(0)
     let count = 0
     let grainTile = null as HTMLCanvasElement | null
-    const ink = hwfHex(opts.current.colors.ink) || [233, 228, 218]
-    const warm = hwfHex(opts.current.colors.warm) || [233, 118, 43]
+    const ink = hwfHex(opts.current.colors.ink) || [244, 243, 239]
+    const warm = hwfHex(opts.current.colors.warm) || [232, 93, 38]
 
     const layout = () => {
       const o = opts.current

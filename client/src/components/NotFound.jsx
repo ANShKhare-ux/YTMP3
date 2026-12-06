@@ -22,12 +22,13 @@ function CursorBrandLogo({ size = 20, className = '' }) {
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-        <rect x="2" y="2" width="20" height="20" rx="5" fill="#1ed760" fillOpacity="0.15" stroke="#1ed760" strokeWidth="1.5" />
-        <rect x="6" y="8" width="2" height="8" rx="1" fill="#1ed760" />
-        <rect x="10" y="5" width="2" height="14" rx="1" fill="#1ed760" />
-        <rect x="14" y="9" width="2" height="6" rx="1" fill="#1ed760" />
-        <rect x="18" y="11" width="2" height="2" rx="1" fill="#1ed760" />
+      <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#16171a" stroke="#2c2e33" strokeWidth="1" />
+        <rect x="7" y="13" width="2" height="6" rx="1" fill="#8e95a0" />
+        <rect x="11" y="9" width="2" height="14" rx="1" fill="#f4f3ef" />
+        <rect x="15" y="6" width="2" height="20" rx="1" fill="#e85d26" />
+        <rect x="19" y="10" width="2" height="12" rx="1" fill="#f4f3ef" />
+        <rect x="23" y="14" width="2" height="4" rx="1" fill="#8e95a0" />
       </svg>
     </div>
   );
@@ -125,7 +126,7 @@ export default function NotFound({ onNavigate }) {
   };
 
   return (
-    <div className="cursor-canvas-root legal-shell" data-theme="dark">
+    <div className="cursor-canvas-root legal-shell" data-theme="light">
       {/* Top Navigation */}
       <header className="cursor-top-nav" role="banner">
         <div className="cursor-nav-container">

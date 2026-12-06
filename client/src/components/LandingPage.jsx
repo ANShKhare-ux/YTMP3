@@ -79,16 +79,16 @@ function AndroidIcon({ size = 16, className = '' }) {
   );
 }
 
-// Flat 5-bar waveform mark on matte charcoal with signal-green center peak
+// Flat 5-bar waveform mark on matte graphite with burnt-orange center peak
 function CursorBrandLogo({ size = 28 }) {
   return (
     <div className="cursor-brand-logo" style={{ width: size, height: size }}>
       <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width={size} height={size}>
-        <rect width="32" height="32" rx="8" fill="#141619" stroke="rgba(241, 243, 245, 0.12)" strokeWidth="1" />
+        <rect width="32" height="32" rx="8" fill="#16171a" stroke="rgba(244, 243, 239, 0.14)" strokeWidth="1" />
         <rect x="7" y="13" width="2" height="6" rx="1" fill="#8e95a0" />
-        <rect x="11" y="9" width="2" height="14" rx="1" fill="#b8bec7" />
-        <rect x="15" y="6" width="2" height="20" rx="1" fill="#1ed760" />
-        <rect x="19" y="10" width="2" height="12" rx="1" fill="#b8bec7" />
+        <rect x="11" y="9" width="2" height="14" rx="1" fill="#f4f3ef" />
+        <rect x="15" y="6" width="2" height="20" rx="1" fill="#e85d26" />
+        <rect x="19" y="10" width="2" height="12" rx="1" fill="#f4f3ef" />
         <rect x="23" y="14" width="2" height="4" rx="1" fill="#8e95a0" />
       </svg>
     </div>
@@ -1211,69 +1211,37 @@ export default function LandingPage({
 
             {/* Platform switcher tabs */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px', background: 'var(--cursor-surface-1)', border: '1px solid var(--cursor-hairline)', borderRadius: '10px', marginTop: '16px', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                onClick={() => setSetupTab('win')}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '6px 14px',
-                  borderRadius: '7px',
-                  border: 'none',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  background: setupTab === 'win' ? '#1ed760' : 'transparent',
-                  color: setupTab === 'win' ? '#000' : 'var(--cursor-ink-muted)'
-                }}
-              >
-                <WindowsIcon size={13} />
-                <span>Windows (start.bat)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSetupTab('mac')}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '6px 14px',
-                  borderRadius: '7px',
-                  border: 'none',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  background: setupTab === 'mac' ? '#1ed760' : 'transparent',
-                  color: setupTab === 'mac' ? '#000' : 'var(--cursor-ink-muted)'
-                }}
-              >
-                <AppleIcon size={13} />
-                <span>macOS (start.sh)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setSetupTab('android')}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '6px 14px',
-                  borderRadius: '7px',
-                  border: 'none',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  background: setupTab === 'android' ? '#1ed760' : 'transparent',
-                  color: setupTab === 'android' ? '#000' : 'var(--cursor-ink-muted)'
-                }}
-              >
-                <AndroidIcon size={13} />
-                <span>Android (.apk)</span>
-              </button>
+              {[
+                { id: 'win', label: 'Windows (start.bat)', Icon: WindowsIcon },
+                { id: 'mac', label: 'macOS (start.sh)', Icon: AppleIcon },
+                { id: 'android', label: 'Android (.apk)', Icon: AndroidIcon }
+              ].map(({ id, label, Icon }) => {
+                const active = setupTab === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setSetupTab(id)}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '6px 14px',
+                      borderRadius: '7px',
+                      border: 'none',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease',
+                      background: active ? '#e85d26' : 'transparent',
+                      color: active ? '#ffffff' : 'var(--cursor-ink-muted)'
+                    }}
+                  >
+                    <Icon size={13} />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1739,9 +1707,9 @@ export default function LandingPage({
           }
         }}
         palette={{
-          background: '#0e0f11',
-          ink: '#f1f3f5',
-          warm: '#1ed760',
+          background: '#16171a',
+          ink: '#f4f3ef',
+          warm: '#e85d26',
         }}
       />
 

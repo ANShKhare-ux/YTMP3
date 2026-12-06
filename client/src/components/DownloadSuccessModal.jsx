@@ -69,7 +69,7 @@ export function fireCelebrationConfetti() {
       particleCount: 65,
       spread: 75,
       origin: { y: 0.65 },
-      colors: ['#1ed760', '#5e6ad2', '#38bdf8', '#ffffff', '#a855f7'],
+      colors: ['#e85d26', '#16171a', '#f4f3ef', '#8e95a0', '#16a34a'],
       disableForReducedMotion: true
     });
 
@@ -81,7 +81,7 @@ export function fireCelebrationConfetti() {
           angle: 60,
           spread: 55,
           origin: { x: 0.15, y: 0.7 },
-          colors: ['#1ed760', '#5e6ad2', '#38bdf8'],
+          colors: ['#e85d26', '#16171a', '#8e95a0'],
           disableForReducedMotion: true
         });
         confetti({
@@ -89,7 +89,7 @@ export function fireCelebrationConfetti() {
           angle: 120,
           spread: 55,
           origin: { x: 0.85, y: 0.7 },
-          colors: ['#1ed760', '#5e6ad2', '#38bdf8'],
+          colors: ['#e85d26', '#16171a', '#8e95a0'],
           disableForReducedMotion: true
         });
       } catch {}
@@ -234,13 +234,13 @@ export default function DownloadSuccessModal({
           </div>
 
           {/* Alternative download switch row */}
-          <div style={{ marginTop: '12px', fontSize: '13px', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'rgba(255,255,255,0.03)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <div style={{ marginTop: '12px', fontSize: '13px', color: 'var(--cursor-ink-muted, #3f4249)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', background: 'var(--cursor-surface-2, #ebe9e3)', borderRadius: '8px', border: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))' }}>
             {isApk ? (
               <span>
                 Looking for the desktop version instead?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#1ed760', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #c24515)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('exe');
                     triggerExeDownload();
@@ -251,7 +251,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#5e6ad2', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #16171a)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('mac');
                     triggerMacZipDownload();
@@ -265,7 +265,7 @@ export default function DownloadSuccessModal({
                 Need the Windows or Android version instead?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#1ed760', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #c24515)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('exe');
                     triggerExeDownload();
@@ -276,7 +276,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#1ed760', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #16171a)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('apk');
                     triggerApkDownload();
@@ -290,7 +290,7 @@ export default function DownloadSuccessModal({
                 Looking for Android or portable zip?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#1ed760', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #c24515)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('apk');
                     triggerApkDownload();
@@ -301,7 +301,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#94a3b8', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #16171a)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('zip');
                     triggerZipDownload();
@@ -315,7 +315,7 @@ export default function DownloadSuccessModal({
                 Want the full native desktop or Android app?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#1ed760', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #c24515)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('exe');
                     triggerExeDownload();
@@ -326,7 +326,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: '#1ed760', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #16171a)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('apk');
                     triggerApkDownload();

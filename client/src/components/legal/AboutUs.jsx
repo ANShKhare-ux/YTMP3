@@ -58,7 +58,7 @@ export default function AboutUs({ onNavigate }) {
         <div className="legal-grid-two">
           <div className="legal-card-box">
             <div className="legal-card-icon-title">
-              <ShieldCheck size={18} className="legal-card-icon" style={{ color: 'var(--spotify-green, #1ed760)' }} aria-hidden="true" />
+              <ShieldCheck size={18} className="legal-card-icon" aria-hidden="true" />
               <h3>Privacy by Design</h3>
             </div>
             <p>
@@ -68,7 +68,7 @@ export default function AboutUs({ onNavigate }) {
 
           <div className="legal-card-box">
             <div className="legal-card-icon-title">
-              <Zap size={18} className="legal-card-icon" style={{ color: '#828fff' }} aria-hidden="true" />
+              <Zap size={18} className="legal-card-icon" aria-hidden="true" />
               <h3>16-Stream Turbo Acceleration</h3>
             </div>
             <p>
@@ -78,7 +78,7 @@ export default function AboutUs({ onNavigate }) {
 
           <div className="legal-card-box">
             <div className="legal-card-icon-title">
-              <Lock size={18} className="legal-card-icon" style={{ color: '#38bdf8' }} aria-hidden="true" />
+              <Lock size={18} className="legal-card-icon" aria-hidden="true" />
               <h3>Zero Bundled Adware or Malware</h3>
             </div>
             <p>
@@ -88,7 +88,7 @@ export default function AboutUs({ onNavigate }) {
 
           <div className="legal-card-box">
             <div className="legal-card-icon-title">
-              <Code2 size={18} className="legal-card-icon" style={{ color: '#a855f7' }} aria-hidden="true" />
+              <Code2 size={18} className="legal-card-icon" aria-hidden="true" />
               <h3>100% Free &amp; Open Source</h3>
             </div>
             <p>
@@ -126,8 +126,8 @@ export default function AboutUs({ onNavigate }) {
         <p>
           SonicWave was founded and is actively maintained by <strong>Ansh Khare</strong> (GitHub: <a href="https://github.com/ANShKhare-ux" target="_blank" rel="noopener noreferrer">@ANShKhare-ux</a>), a software engineer and UI/UX designer passionate about digital audio fidelity, developer tools, and open-source transparency.
         </p>
-        <div className="legal-callout-card" style={{ marginTop: '1rem', borderLeft: '3px solid var(--spotify-green, #1ed760)' }}>
-          <h4 style={{ color: '#fff', fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="legal-callout-card" style={{ marginTop: '1rem', borderLeft: '3px solid var(--cursor-primary, #e85d26)' }}>
+          <h4 style={{ color: 'var(--cursor-ink, #16171a)', fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Users size={16} /> Open Source Collaboration
           </h4>
           <p className="legal-callout-text">
@@ -185,13 +185,13 @@ export default function AboutUs({ onNavigate }) {
         </p>
         <div className="legal-grid-two">
           <div className="legal-card-box">
-            <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem' }}>Personal Archiving &amp; Fair Use</h4>
+            <h4 style={{ color: 'var(--cursor-ink, #16171a)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>Personal Archiving &amp; Fair Use</h4>
             <p>
               SonicWave is designed strictly for lawful personal use, such as archiving copyright-free audio, independent content created under Creative Commons licenses, podcast episodes for offline study, educational commentary, and backup of personal media.
             </p>
           </div>
           <div className="legal-card-box">
-            <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: '0.5rem' }}>No Circumvention of Digital Rights</h4>
+            <h4 style={{ color: 'var(--cursor-ink, #16171a)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>No Circumvention of Digital Rights</h4>
             <p>
               SonicWave does not bypass, strip, or decrypt DRM (Digital Rights Management) technologies like Widevine, FairPlay, or PlayReady. It interfaces only with public media streams intended for standard web delivery.
             </p>

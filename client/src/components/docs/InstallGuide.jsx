@@ -115,17 +115,17 @@ export default function InstallGuide({ onNavigate }) {
         </p>
 
         {/* Method 1: Custom GUI Installer */}
-        <div className="legal-card-box" style={{ marginBottom: 24, border: '1px solid rgba(30, 215, 96, 0.3)', background: 'rgba(30, 215, 96, 0.04)' }}>
+        <div className="legal-card-box" style={{ marginBottom: 24, border: '1px solid rgba(232, 93, 38, 0.35)', background: 'var(--cursor-surface-1, #ffffff)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ background: '#1ed760', color: '#000', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 12 }}>RECOMMENDED</span>
+              <span style={{ background: 'var(--cursor-primary, #e85d26)', color: '#ffffff', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.04em' }}>RECOMMENDED</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 1: Custom Native GUI Installer (.exe)</h3>
             </div>
             <a
               href="/SonicWave-Custom-Installer.exe"
               download="SonicWave-Custom-Installer.exe"
               className="cursor-button-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', color: '#000', background: '#1ed760', fontWeight: 700, fontSize: 13 }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', color: '#ffffff', background: 'var(--cursor-primary, #e85d26)', fontWeight: 600, fontSize: 13 }}
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('exe');
@@ -197,10 +197,10 @@ export default function InstallGuide({ onNavigate }) {
         </ol>
 
         {/* Method 3: macOS Standalone Package */}
-        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid rgba(94, 106, 210, 0.3)', background: 'rgba(94, 106, 210, 0.04)' }}>
+        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid var(--cursor-hairline-strong, rgba(22, 23, 26, 0.22))', background: 'var(--cursor-surface-1, #ffffff)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ background: '#5e6ad2', color: '#fff', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 12 }}>MACOS</span>
+              <span style={{ background: '#16171a', color: '#f4f3ef', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.04em' }}>MACOS</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 3: macOS Standalone Package (.zip with start.sh)</h3>
             </div>
             <a
@@ -225,7 +225,7 @@ export default function InstallGuide({ onNavigate }) {
             <li><strong>Download &amp; Unzip:</strong> Download <code>SonicWave-v1.0.0-macOS.zip</code> and double-click to unzip it into your Applications or user folder.</li>
             <li><strong>Open Terminal:</strong> Right-click the extracted <code>SonicWave</code> folder and select <strong>New Terminal at Folder</strong> (or navigate with <code>cd ~/Downloads/SonicWave</code>).</li>
             <li><strong>Launch start.sh:</strong> Make the script executable and launch by running:
-              <div style={{ margin: '6px 0', padding: '8px 12px', background: 'rgba(0,0,0,0.4)', borderRadius: 6, fontFamily: 'monospace', fontSize: 13, color: '#1ed760' }}>
+              <div style={{ margin: '8px 0', padding: '10px 14px', background: '#16171a', border: '1px solid rgba(22, 23, 26, 0.22)', borderRadius: 6, fontFamily: 'var(--cursor-font-mono, monospace)', fontSize: 13, color: '#f4f3ef' }}>
                 chmod +x start.sh &amp;&amp; ./start.sh
               </div>
               The launcher verifies Node.js, auto-provisions yt-dlp &amp; FFmpeg for macOS, and launches the interface.
@@ -235,17 +235,17 @@ export default function InstallGuide({ onNavigate }) {
         </div>
 
         {/* Method 4: Android Standalone App (.apk) */}
-        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid rgba(30, 215, 96, 0.3)', background: 'rgba(30, 215, 96, 0.04)' }}>
+        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid var(--cursor-hairline-strong, rgba(22, 23, 26, 0.22))', background: 'var(--cursor-surface-1, #ffffff)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ background: '#1ed760', color: '#000', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 12 }}>ANDROID ONLY</span>
+              <span style={{ background: '#16171a', color: '#f4f3ef', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.04em' }}>ANDROID ONLY</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 4: Android Standalone App (.apk)</h3>
             </div>
             <a
               href="/SonicWave.apk"
               download="SonicWave.apk"
               className="cursor-button-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', color: '#000', background: '#1ed760', fontWeight: 700, fontSize: 13 }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', color: '#ffffff', background: 'var(--cursor-primary, #e85d26)', fontWeight: 600, fontSize: 13 }}
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('apk');
@@ -280,8 +280,8 @@ export default function InstallGuide({ onNavigate }) {
           When double-clicking <code>start.bat</code> or running binaries for the first time on Windows 10 or 11, you may encounter a blue Microsoft Defender SmartScreen popup stating:
         </p>
 
-        <div className="legal-callout-card" style={{ borderLeftColor: '#f59e0b', background: 'rgba(245, 158, 11, 0.06)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#f59e0b', fontWeight: 600, marginBottom: 8 }}>
+        <div className="legal-callout-card" style={{ borderLeftColor: 'var(--cursor-primary, #e85d26)', background: 'rgba(232, 93, 38, 0.06)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--cursor-primary-text, #c24515)', fontWeight: 600, marginBottom: 8 }}>
             <AlertTriangle size={18} />
             <span>Why Does Windows Show This Prompt?</span>
           </div>
@@ -303,7 +303,7 @@ export default function InstallGuide({ onNavigate }) {
         <ol>
           <li><strong>Quick Finder Bypass:</strong> In Finder, right-click (or Control-click) <code>start.sh</code> and choose <strong>Open</strong>. When macOS prompts with &ldquo;Are you sure you want to open it?&rdquo;, click <strong>Open</strong>.</li>
           <li><strong>Terminal Command:</strong> Alternatively, run this single terminal command to remove the quarantine flag:
-            <div style={{ margin: '6px 0', padding: '6px 10px', background: 'rgba(0,0,0,0.4)', borderRadius: 6, fontFamily: 'monospace', fontSize: 12.5, color: '#38bdf8' }}>
+            <div style={{ margin: '8px 0', padding: '10px 14px', background: '#16171a', border: '1px solid rgba(22, 23, 26, 0.22)', borderRadius: 6, fontFamily: 'var(--cursor-font-mono, monospace)', fontSize: 12.5, color: '#f4f3ef' }}>
               xattr -d com.apple.quarantine start.sh
             </div>
           </li>

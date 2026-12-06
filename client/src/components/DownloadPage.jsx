@@ -78,12 +78,12 @@ function CursorBrandLogo({ size = 26 }) {
   return (
     <div className="cursor-brand-logo" style={{ width: size, height: size }}>
       <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width={size} height={size}>
-        <rect width="32" height="32" rx="8" fill="#0f1011" stroke="#23252a" strokeWidth="1" />
-        <rect x="7" y="13" width="2" height="6" rx="1" fill="#1ed760" opacity="0.6" />
-        <rect x="11" y="9" width="2" height="14" rx="1" fill="#1ed760" opacity="0.8" />
-        <rect x="15" y="6" width="2" height="20" rx="1" fill="#1ed760" />
-        <rect x="19" y="10" width="2" height="12" rx="1" fill="#1ed760" opacity="0.8" />
-        <rect x="23" y="14" width="2" height="4" rx="1" fill="#1ed760" opacity="0.6" />
+        <rect width="32" height="32" rx="8" fill="#16171a" stroke="#2c2e33" strokeWidth="1" />
+        <rect x="7" y="13" width="2" height="6" rx="1" fill="#8e95a0" />
+        <rect x="11" y="9" width="2" height="14" rx="1" fill="#f4f3ef" />
+        <rect x="15" y="6" width="2" height="20" rx="1" fill="#e85d26" />
+        <rect x="19" y="10" width="2" height="12" rx="1" fill="#f4f3ef" />
+        <rect x="23" y="14" width="2" height="4" rx="1" fill="#8e95a0" />
       </svg>
     </div>
   );
@@ -124,7 +124,7 @@ export default function DownloadPage({ onNavigate }) {
   };
 
   return (
-    <div className="cursor-canvas-root legal-shell" data-theme="dark" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="cursor-canvas-root legal-shell" data-theme="light" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Top Navbar */}
       <header className="cursor-top-nav" role="banner">
         <div className="cursor-nav-container">
@@ -140,7 +140,7 @@ export default function DownloadPage({ onNavigate }) {
             aria-label="SonicWave Home"
           >
             <CursorBrandLogo size={26} />
-            <span className="cursor-brand-title" style={{ color: 'var(--cursor-ink, #ffffff)', fontWeight: 600, fontSize: '15px' }}>SonicWave</span>
+            <span className="cursor-brand-title" style={{ color: 'var(--cursor-ink, #16171a)', fontWeight: 600, fontSize: '15px' }}>SonicWave</span>
             <span className="cursor-nav-version-badge" style={{ fontSize: '11px', padding: '2px 7px', borderRadius: '4px' }}>v1.0.0</span>
           </a>
 
@@ -190,7 +190,7 @@ export default function DownloadPage({ onNavigate }) {
               Home
             </button>
             <span style={{ opacity: 0.5 }}>&rsaquo;</span>
-            <span style={{ color: 'var(--spotify-green)', fontWeight: 600 }}>Download Center</span>
+            <span style={{ color: 'var(--cursor-primary-text, #c24515)', fontWeight: 600 }}>Download Center</span>
           </div>
         </nav>
 
@@ -210,8 +210,8 @@ export default function DownloadPage({ onNavigate }) {
         {/* Dynamic OS Detection Banner */}
         <div
           style={{
-            backgroundColor: 'rgba(30, 215, 96, 0.08)',
-            border: '1px solid rgba(30, 215, 96, 0.25)',
+            backgroundColor: 'var(--cursor-surface-1, #ffffff)',
+            border: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))',
             borderRadius: '12px',
             padding: '16px 20px',
             marginBottom: '36px',
@@ -224,17 +224,17 @@ export default function DownloadPage({ onNavigate }) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             {userPlatform === 'android' ? (
-              <AndroidIcon size={24} style={{ color: '#1ed760' }} />
+              <AndroidIcon size={24} style={{ color: '#e85d26' }} />
             ) : userPlatform === 'mac' ? (
-              <AppleIcon size={24} style={{ color: '#1ed760' }} />
+              <AppleIcon size={24} style={{ color: '#e85d26' }} />
             ) : (
-              <WindowsIcon size={24} style={{ color: '#1ed760' }} />
+              <WindowsIcon size={24} style={{ color: '#e85d26' }} />
             )}
             <div>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>
+              <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--cursor-ink, #16171a)' }}>
                 Detected Operating System: {userPlatform === 'android' ? 'Android Smartphone' : userPlatform === 'mac' ? 'Apple macOS' : 'Microsoft Windows'}
               </div>
-              <div style={{ fontSize: '13px', color: 'var(--text-subdued)' }}>
+              <div style={{ fontSize: '13px', color: 'var(--cursor-ink-muted, #3f4249)' }}>
                 {userPlatform === 'android'
                   ? 'Recommended: Android Standalone APK (73.0 MB) — on-device extraction with Share Sheet support.'
                   : userPlatform === 'mac'
@@ -260,7 +260,7 @@ export default function DownloadPage({ onNavigate }) {
           style={{
             fontSize: '20px',
             fontWeight: 600,
-            color: '#ffffff',
+            color: 'var(--cursor-ink, #16171a)',
             margin: '0 0 16px',
             letterSpacing: '-0.01em'
           }}
@@ -277,8 +277,8 @@ export default function DownloadPage({ onNavigate }) {
                   position: 'absolute',
                   top: '-11px',
                   right: '24px',
-                  background: 'var(--spotify-green)',
-                  color: '#000000',
+                  background: '#e85d26',
+                  color: '#ffffff',
                   fontSize: '10px',
                   fontWeight: 800,
                   textTransform: 'uppercase',
@@ -333,7 +333,7 @@ export default function DownloadPage({ onNavigate }) {
                 <li>Double-click <code>SonicWave-Custom-Installer.exe</code>.</li>
                 <li>Click <strong>Install Now</strong> (or choose your custom install folder).</li>
                 <li>Launch SonicWave from your new Desktop shortcut &mdash; starts instantly with no console window.</li>
-                <li style={{ marginTop: '6px', color: '#a3a3a3' }}>
+                <li style={{ marginTop: '6px', color: '#8e95a0' }}>
                   <em>SmartScreen Note:</em> If Windows Defender prompts "Windows protected your PC", click <u>More info</u> &rarr; <u>Run anyway</u>.
                 </li>
               </ol>
@@ -348,8 +348,8 @@ export default function DownloadPage({ onNavigate }) {
                   position: 'absolute',
                   top: '-11px',
                   right: '24px',
-                  background: 'var(--spotify-green)',
-                  color: '#000000',
+                  background: '#e85d26',
+                  color: '#ffffff',
                   fontSize: '10px',
                   fontWeight: 800,
                   textTransform: 'uppercase',
@@ -465,8 +465,8 @@ export default function DownloadPage({ onNavigate }) {
                   position: 'absolute',
                   top: '-11px',
                   right: '24px',
-                  background: 'var(--spotify-green)',
-                  color: '#000000',
+                  background: '#e85d26',
+                  color: '#ffffff',
                   fontSize: '10px',
                   fontWeight: 800,
                   textTransform: 'uppercase',
@@ -521,15 +521,16 @@ export default function DownloadPage({ onNavigate }) {
                 <li>Unzip <code>SonicWave-v1.0.0-macOS.zip</code>.</li>
                 <li>Open Terminal in the extracted folder and run:</li>
                 <li style={{ listStyle: 'none', margin: '6px 0 6px -18px' }}>
-                  <div style={{ background: '#0a0a0a', border: '1px solid #262626', borderRadius: '6px', padding: '6px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <code style={{ color: 'var(--spotify-green)', fontSize: '12px' }}>bash start.sh</code>
+                  <div style={{ background: '#0e0f12', border: '1px solid rgba(244, 243, 239, 0.14)', borderRadius: '6px', padding: '6px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <code style={{ color: '#e85d26', fontSize: '12px', fontFamily: 'var(--cursor-font-mono)' }}>bash start.sh</code>
                     <button
                       type="button"
                       onClick={() => handleCopy('bash start.sh', 'mac-cmd')}
-                      style={{ background: 'none', border: 'none', color: '#a3a3a3', cursor: 'pointer', padding: 2 }}
+                      style={{ background: 'none', border: 'none', color: '#8e95a0', cursor: 'pointer', padding: 2 }}
                       title="Copy command"
+                      aria-label="Copy bash start.sh command"
                     >
-                      {copiedCmd === 'mac-cmd' ? <Check size={14} style={{ color: '#1ed760' }} /> : <Copy size={14} />}
+                      {copiedCmd === 'mac-cmd' ? <Check size={14} style={{ color: '#16a34a' }} /> : <Copy size={14} />}
                     </button>
                   </div>
                 </li>
@@ -541,51 +542,51 @@ export default function DownloadPage({ onNavigate }) {
 
         {/* Feature Comparison Matrix */}
         <section style={{ marginBottom: '56px' }}>
-          <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#ffffff', marginBottom: '16px' }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--cursor-ink, #16171a)', marginBottom: '16px' }}>
             Package Comparison Matrix
           </h2>
-          <div style={{ overflowX: 'auto', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px' }}>
+          <div style={{ overflowX: 'auto', background: 'var(--cursor-surface-1, #ffffff)', border: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))', borderRadius: '12px' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
               <thead>
-                <tr style={{ background: '#181818', borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
-                  <th style={{ padding: '14px 16px', color: 'var(--text-subdued)' }}>Capability</th>
-                  <th style={{ padding: '14px 16px', color: '#1ed760' }}>Windows Native (.exe)</th>
-                  <th style={{ padding: '14px 16px', color: '#1ed760' }}>Android APK (.apk)</th>
-                  <th style={{ padding: '14px 16px', color: '#ffffff' }}>Web Portable (.zip)</th>
-                  <th style={{ padding: '14px 16px', color: '#ffffff' }}>macOS Package (.zip)</th>
+                <tr style={{ background: 'var(--cursor-surface-2, #ebe9e3)', borderBottom: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))' }}>
+                  <th style={{ padding: '14px 16px', color: 'var(--cursor-ink-muted, #3f4249)' }}>Capability</th>
+                  <th style={{ padding: '14px 16px', color: 'var(--cursor-primary-text, #c24515)' }}>Windows Native (.exe)</th>
+                  <th style={{ padding: '14px 16px', color: 'var(--cursor-primary-text, #c24515)' }}>Android APK (.apk)</th>
+                  <th style={{ padding: '14px 16px', color: 'var(--cursor-ink, #16171a)' }}>Web Portable (.zip)</th>
+                  <th style={{ padding: '14px 16px', color: 'var(--cursor-ink, #16171a)' }}>macOS Package (.zip)</th>
                 </tr>
               </thead>
-              <tbody style={{ color: 'var(--text-subdued)' }}>
-                <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <td style={{ padding: '12px 16px', color: '#ffffff', fontWeight: 600 }}>Execution Mode</td>
+              <tbody style={{ color: 'var(--cursor-ink-muted, #3f4249)' }}>
+                <tr style={{ borderBottom: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))' }}>
+                  <td style={{ padding: '12px 16px', color: 'var(--cursor-ink, #16171a)', fontWeight: 600 }}>Execution Mode</td>
                   <td style={{ padding: '12px 16px' }}>Native Frameless Window</td>
                   <td style={{ padding: '12px 16px' }}>On-Device Mobile App</td>
                   <td style={{ padding: '12px 16px' }}>Local Web Browser</td>
                   <td style={{ padding: '12px 16px' }}>Local Web Browser</td>
                 </tr>
-                <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <td style={{ padding: '12px 16px', color: '#ffffff', fontWeight: 600 }}>Browser Tabs Required</td>
-                  <td style={{ padding: '12px 16px', color: '#1ed760' }}>No (0 tabs)</td>
-                  <td style={{ padding: '12px 16px', color: '#1ed760' }}>No (0 tabs)</td>
+                <tr style={{ borderBottom: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))' }}>
+                  <td style={{ padding: '12px 16px', color: 'var(--cursor-ink, #16171a)', fontWeight: 600 }}>Browser Tabs Required</td>
+                  <td style={{ padding: '12px 16px', color: '#15803d', fontWeight: 600 }}>No (0 tabs)</td>
+                  <td style={{ padding: '12px 16px', color: '#15803d', fontWeight: 600 }}>No (0 tabs)</td>
                   <td style={{ padding: '12px 16px' }}>Yes (1 tab)</td>
                   <td style={{ padding: '12px 16px' }}>Yes (1 tab)</td>
                 </tr>
-                <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <td style={{ padding: '12px 16px', color: '#ffffff', fontWeight: 600 }}>16-Stream Turbo Acceleration</td>
-                  <td style={{ padding: '12px 16px', color: '#1ed760' }}>Yes (Full 16x)</td>
-                  <td style={{ padding: '12px 16px', color: '#1ed760' }}>Yes (Embedded Engine)</td>
-                  <td style={{ padding: '12px 16px', color: '#1ed760' }}>Yes (Full 16x)</td>
-                  <td style={{ padding: '12px 16px', color: '#1ed760' }}>Yes (Full 16x)</td>
+                <tr style={{ borderBottom: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))' }}>
+                  <td style={{ padding: '12px 16px', color: 'var(--cursor-ink, #16171a)', fontWeight: 600 }}>16-Stream Turbo Acceleration</td>
+                  <td style={{ padding: '12px 16px', color: '#15803d', fontWeight: 600 }}>Yes (Full 16x)</td>
+                  <td style={{ padding: '12px 16px', color: '#15803d', fontWeight: 600 }}>Yes (Embedded Engine)</td>
+                  <td style={{ padding: '12px 16px', color: '#15803d', fontWeight: 600 }}>Yes (Full 16x)</td>
+                  <td style={{ padding: '12px 16px', color: '#15803d', fontWeight: 600 }}>Yes (Full 16x)</td>
                 </tr>
-                <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <td style={{ padding: '12px 16px', color: '#ffffff', fontWeight: 600 }}>System Integration</td>
+                <tr style={{ borderBottom: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))' }}>
+                  <td style={{ padding: '12px 16px', color: 'var(--cursor-ink, #16171a)', fontWeight: 600 }}>System Integration</td>
                   <td style={{ padding: '12px 16px' }}>Desktop &amp; Start Menu</td>
                   <td style={{ padding: '12px 16px' }}>System Share Sheet</td>
                   <td style={{ padding: '12px 16px' }}>Manual <code>start.bat</code></td>
                   <td style={{ padding: '12px 16px' }}>Terminal <code>start.sh</code></td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '12px 16px', color: '#ffffff', fontWeight: 600 }}>Download Archive Size</td>
+                  <td style={{ padding: '12px 16px', color: 'var(--cursor-ink, #16171a)', fontWeight: 600 }}>Download Archive Size</td>
                   <td style={{ padding: '12px 16px' }}>1.56 MB</td>
                   <td style={{ padding: '12px 16px' }}>73.0 MB</td>
                   <td style={{ padding: '12px 16px' }}>1.49 MB</td>
@@ -598,33 +599,33 @@ export default function DownloadPage({ onNavigate }) {
 
         {/* Security & Installation FAQ */}
         <section style={{ marginBottom: '40px' }}>
-          <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#ffffff', marginBottom: '16px' }}>
+          <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--cursor-ink, #16171a)', marginBottom: '16px' }}>
             Frequently Asked Installation Questions
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ background: '#161616', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '10px', padding: '18px 20px' }}>
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', margin: '0 0 6px' }}>
+            <div style={{ background: 'var(--cursor-surface-1, #ffffff)', border: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))', borderRadius: '10px', padding: '18px 20px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--cursor-ink, #16171a)', margin: '0 0 6px' }}>
                 Why does Windows Defender SmartScreen appear when running the Custom Installer?
               </h3>
-              <p style={{ fontSize: '13px', color: 'var(--text-subdued)', margin: 0, lineHeight: 1.6 }}>
-                Windows SmartScreen flags all newly released open-source binaries that do not carry expensive commercial EV code-signing certificates. SonicWave is 100% open-source and virus-free. Simply click <strong>"More info"</strong> and then <strong>"Run anyway"</strong>.
+              <p style={{ fontSize: '13px', color: 'var(--cursor-ink-muted, #3f4249)', margin: 0, lineHeight: 1.6 }}>
+                Windows SmartScreen flags all newly released open-source binaries that do not carry expensive commercial EV code-signing certificates. SonicWave is 100% open-source and virus-free. Simply click <strong>&quot;More info&quot;</strong> and then <strong>&quot;Run anyway&quot;</strong>.
               </p>
             </div>
 
-            <div style={{ background: '#161616', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '10px', padding: '18px 20px' }}>
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', margin: '0 0 6px' }}>
-                How do I install the Android APK without "App not installed as package appears to be invalid"?
+            <div style={{ background: 'var(--cursor-surface-1, #ffffff)', border: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))', borderRadius: '10px', padding: '18px 20px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--cursor-ink, #16171a)', margin: '0 0 6px' }}>
+                How do I install the Android APK without &quot;App not installed as package appears to be invalid&quot;?
               </h3>
-              <p style={{ fontSize: '13px', color: 'var(--text-subdued)', margin: 0, lineHeight: 1.6 }}>
+              <p style={{ fontSize: '13px', color: 'var(--cursor-ink-muted, #3f4249)', margin: 0, lineHeight: 1.6 }}>
                 Ensure you delete any older APK files from your Downloads folder and download the official <strong>73.0 MB release APK</strong> above. Our release APK is verified with full v1 (JAR), v2, and v3 signatures and 4-byte zip alignment, making it fully compatible with Android 8.0 through Android 15.
               </p>
             </div>
 
-            <div style={{ background: '#161616', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '10px', padding: '18px 20px' }}>
-              <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', margin: '0 0 6px' }}>
+            <div style={{ background: 'var(--cursor-surface-1, #ffffff)', border: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))', borderRadius: '10px', padding: '18px 20px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 700, color: 'var(--cursor-ink, #16171a)', margin: '0 0 6px' }}>
                 Do I need to install Python or FFmpeg manually?
               </h3>
-              <p style={{ fontSize: '13px', color: 'var(--text-subdued)', margin: 0, lineHeight: 1.6 }}>
+              <p style={{ fontSize: '13px', color: 'var(--cursor-ink-muted, #3f4249)', margin: 0, lineHeight: 1.6 }}>
                 No. SonicWave is self-bootstrapping. On Windows and macOS, the software automatically downloads and verifies the official yt-dlp and FFmpeg binaries on first run. On Android, the Python runtime and FFmpeg binaries are fully embedded directly inside the APK.
               </p>
             </div>
@@ -633,14 +634,14 @@ export default function DownloadPage({ onNavigate }) {
       </main>
 
       {/* Footer */}
-      <footer style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', padding: '32px 20px', background: '#0e0e0e', fontSize: '13px', color: 'var(--text-subdued)', textAlign: 'center' }}>
+      <footer style={{ borderTop: '1px solid var(--cursor-hairline, rgba(22, 23, 26, 0.12))', padding: '32px 20px', background: 'var(--cursor-surface-2, #ebe9e3)', fontSize: '13px', color: 'var(--cursor-ink-muted, #3f4249)', textAlign: 'center' }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
           <div>&copy; 2026 SonicWave Media Technologies. Licensed under MIT.</div>
           <div style={{ display: 'flex', gap: '20px' }}>
-            <button type="button" onClick={() => onNavigate && onNavigate('install', '/install')} style={{ background: 'none', border: 'none', color: 'var(--text-subdued)', cursor: 'pointer', padding: 0 }}>Install Guide</button>
-            <button type="button" onClick={() => onNavigate && onNavigate('platforms-guide', '/supported-platforms')} style={{ background: 'none', border: 'none', color: 'var(--text-subdued)', cursor: 'pointer', padding: 0 }}>Platforms</button>
-            <button type="button" onClick={() => onNavigate && onNavigate('troubleshooting', '/troubleshooting')} style={{ background: 'none', border: 'none', color: 'var(--text-subdued)', cursor: 'pointer', padding: 0 }}>Troubleshooting</button>
-            <button type="button" onClick={() => onNavigate && onNavigate('privacy', '/privacy')} style={{ background: 'none', border: 'none', color: 'var(--text-subdued)', cursor: 'pointer', padding: 0 }}>Privacy</button>
+            <button type="button" onClick={() => onNavigate && onNavigate('install', '/install')} style={{ background: 'none', border: 'none', color: 'var(--cursor-ink-muted, #3f4249)', cursor: 'pointer', padding: 0 }}>Install Guide</button>
+            <button type="button" onClick={() => onNavigate && onNavigate('platforms-guide', '/supported-platforms')} style={{ background: 'none', border: 'none', color: 'var(--cursor-ink-muted, #3f4249)', cursor: 'pointer', padding: 0 }}>Platforms</button>
+            <button type="button" onClick={() => onNavigate && onNavigate('troubleshooting', '/troubleshooting')} style={{ background: 'none', border: 'none', color: 'var(--cursor-ink-muted, #3f4249)', cursor: 'pointer', padding: 0 }}>Troubleshooting</button>
+            <button type="button" onClick={() => onNavigate && onNavigate('privacy', '/privacy')} style={{ background: 'none', border: 'none', color: 'var(--cursor-ink-muted, #3f4249)', cursor: 'pointer', padding: 0 }}>Privacy</button>
           </div>
         </div>
       </footer>

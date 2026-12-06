@@ -33,16 +33,24 @@ export default function SupportedPlatforms({ onNavigate }) {
       </div>
 
       {/* Summary Callout Card */}
-      <div className="legal-callout-card">
-        <h2 className="legal-callout-title">Architectural Summary: Lossless Extraction &amp; Local Multiplexing</h2>
-        <p className="legal-callout-text">
+      <div
+        className="legal-callout-card"
+        style={{
+          background: '#16171a',
+          color: '#f4f3ef',
+          border: '1px solid rgba(22, 23, 26, 0.22)',
+          borderLeft: '3px solid #e85d26'
+        }}
+      >
+        <h2 className="legal-callout-title" style={{ color: '#f4f3ef' }}>Architectural Summary: Lossless Extraction &amp; Local Multiplexing</h2>
+        <p className="legal-callout-text" style={{ color: 'rgba(244, 243, 239, 0.78)' }}>
           SonicWave bypasses cloud server bottlenecks by running the media extraction and transcode pipeline locally on your machine. All audio encoding is performed by an embedded FFmpeg binary using <code>libmp3lame</code>, <code>flac</code>, and native stream copy demuxers.
         </p>
-        <ul className="legal-summary-points">
-          <li><strong>Audio formats:</strong> MP3 (128k to 320k CBR/VBR), AAC (M4A stream copy), Lossless FLAC, and Uncompressed WAV.</li>
-          <li><strong>Video formats:</strong> MP4 in 1080p Full HD, 720p HD, and 480p SD with stereo AAC/MP3 multiplexing.</li>
-          <li><strong>ID3 Metadata:</strong> Automated embedding of track title, artist name, and high-resolution album cover art.</li>
-          <li><strong>Platform coverage:</strong> Over 1,000 websites supported via modular upstream extraction rules.</li>
+        <ul className="legal-summary-points" style={{ color: 'rgba(244, 243, 239, 0.85)' }}>
+          <li><strong style={{ color: '#f4f3ef' }}>Audio formats:</strong> MP3 (128k to 320k CBR/VBR), AAC (M4A stream copy), Lossless FLAC, and Uncompressed WAV.</li>
+          <li><strong style={{ color: '#f4f3ef' }}>Video formats:</strong> MP4 in 1080p Full HD, 720p HD, and 480p SD with stereo AAC/MP3 multiplexing.</li>
+          <li><strong style={{ color: '#f4f3ef' }}>ID3 Metadata:</strong> Automated embedding of track title, artist name, and high-resolution album cover art.</li>
+          <li><strong style={{ color: '#f4f3ef' }}>Platform coverage:</strong> Over 1,000 websites supported via modular upstream extraction rules.</li>
         </ul>
       </div>
 

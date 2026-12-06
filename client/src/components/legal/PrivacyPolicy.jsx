@@ -89,7 +89,7 @@ export default function PrivacyPolicy({ onNavigate }) {
 
         <h3>2.3 Website Local Storage Usage</h3>
         <p>
-          The Website operates in dark theme and uses browser local storage exclusively for functional UI state (such as audio player preferences or recent documentation bookmarks).
+          The Website uses browser local storage exclusively for functional UI state (such as audio player preferences or recent documentation bookmarks).
         </p>
       </section>
 

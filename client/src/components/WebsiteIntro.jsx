@@ -129,7 +129,7 @@ export default function WebsiteIntro({ onFinish }) {
         position: 'fixed',
         inset: 0,
         zIndex: 999999,
-        backgroundColor: '#000000',
+        backgroundColor: '#16171a',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -179,25 +179,25 @@ export default function WebsiteIntro({ onFinish }) {
             alignItems: 'center',
             gap: '8px',
             padding: '10px 18px',
-            backgroundColor: 'rgba(8, 9, 12, 0.65)',
+            backgroundColor: 'rgba(22, 23, 26, 0.85)',
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            border: '1px solid rgba(244, 243, 239, 0.16)',
             borderRadius: '100px',
-            color: isMuted ? '#b8bec9' : '#96a1ff',
+            color: isMuted ? '#9ca0a8' : '#f4f3ef',
             fontSize: '13px',
             fontWeight: 600,
             cursor: 'pointer',
             transition: 'all 0.2s ease',
-            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.4)'
+            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = '#828fff';
-            e.currentTarget.style.backgroundColor = 'rgba(20, 24, 38, 0.85)';
+            e.currentTarget.style.borderColor = '#e85d26';
+            e.currentTarget.style.backgroundColor = '#1f2125';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-            e.currentTarget.style.backgroundColor = 'rgba(8, 9, 12, 0.65)';
+            e.currentTarget.style.borderColor = 'rgba(244, 243, 239, 0.16)';
+            e.currentTarget.style.backgroundColor = 'rgba(22, 23, 26, 0.85)';
           }}
         >
           {isMuted ? (
@@ -226,10 +226,8 @@ export default function WebsiteIntro({ onFinish }) {
             alignItems: 'center',
             gap: '6px',
             padding: '10px 20px',
-            backgroundColor: 'rgba(94, 106, 210, 0.18)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid rgba(130, 143, 255, 0.45)',
+            backgroundColor: '#e85d26',
+            border: '1px solid #e85d26',
             borderRadius: '100px',
             color: '#ffffff',
             fontSize: '13px',
@@ -237,16 +235,16 @@ export default function WebsiteIntro({ onFinish }) {
             letterSpacing: '0.04em',
             cursor: 'pointer',
             transition: 'all 0.2s ease',
-            boxShadow: '0 4px 20px rgba(94, 106, 210, 0.25)'
+            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(94, 106, 210, 0.35)';
-            e.currentTarget.style.borderColor = '#828fff';
+            e.currentTarget.style.backgroundColor = '#d14d19';
+            e.currentTarget.style.borderColor = '#d14d19';
             e.currentTarget.style.transform = 'translateY(-1px)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(94, 106, 210, 0.18)';
-            e.currentTarget.style.borderColor = 'rgba(130, 143, 255, 0.45)';
+            e.currentTarget.style.backgroundColor = '#e85d26';
+            e.currentTarget.style.borderColor = '#e85d26';
             e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
@@ -262,18 +260,18 @@ export default function WebsiteIntro({ onFinish }) {
             position: 'absolute',
             bottom: '24px',
             padding: '8px 18px',
-            backgroundColor: 'rgba(8, 9, 12, 0.65)',
+            backgroundColor: 'rgba(22, 23, 26, 0.85)',
             backdropFilter: 'blur(8px)',
             borderRadius: '100px',
-            border: '1px solid rgba(130, 143, 255, 0.25)',
-            color: '#96a1ff',
+            border: '1px solid rgba(244, 243, 239, 0.18)',
+            color: '#f4f3ef',
             fontSize: '12px',
             fontWeight: 500,
             letterSpacing: '0.03em',
             pointerEvents: 'none'
           }}
         >
-          Click anywhere to enable sound &bull; Press <kbd style={{ padding: '2px 5px', borderRadius: '4px', background: 'rgba(255,255,255,0.1)', color: '#fff' }}>Esc</kbd> to skip
+          Click anywhere to enable sound &bull; Press <kbd style={{ padding: '2px 5px', borderRadius: '4px', background: 'rgba(244, 243, 239, 0.12)', color: '#f4f3ef' }}>Esc</kbd> to skip
         </div>
       )}
     </div>
