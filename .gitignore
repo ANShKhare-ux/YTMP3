@@ -38,3 +38,5 @@ yarn-error.log*
 Thumbs.db
 .vercel/
 .vercel
+graphify-out/
+.agents/

@@ -344,9 +344,9 @@
 ---
 
 ## 11. Prioritized Next Steps
-1. Add backend connection retry and graceful offline warning indicator in frontend when server is restarting.
-2. Provide a health check polling indicator in the client header with auto-reconnect logic.
-3. Investigate headless cookie generation or automated browser cookie sync for bot evasion.
+1. _(Done in `client/src/AppDesktop.jsx`)_ Adaptive backend health-check polling (3s fast reconnect when offline/bootstrapping, 30s keepalive when ready, window `focus`/`online` instant probes, and clickable header retry indicator + offline warning banner).
+2. Investigate headless cookie generation or automated browser cookie sync for bot evasion.
+3. Add automated Android UI/unit Compose tests for the extracted `android-app/.../ui/` modular components.
 
 ---
 

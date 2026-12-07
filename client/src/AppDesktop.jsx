@@ -65,6 +65,7 @@ export default function App({ onNavigate }) {
   const eventSourceRef = useRef(null);
   const recordedBatchIdsRef = useRef(new Set());
   const toastTimerRef = useRef(null);
+  const statusCheckInFlightRef = useRef(false);
   const isDesktop = Boolean(typeof window !== 'undefined' && window.sonicWaveDesktop?.isDesktop);
 
   const showToast = useCallback((toastPayload, durationMs = 5000) => {
@@ -114,47 +115,66 @@ export default function App({ onNavigate }) {
   });
 
   // Reusable backend health and binary check
-  const checkStatus = useCallback(() => {
-    return fetch(`${API_BASE}/api/status`)
-      .then((res) => {
-        const ct = res.headers.get('content-type') || '';
-        if (!res.ok || ct.includes('text/html')) {
-          throw new Error('Backend offline');
-        }
-        return res.json();
-      })
-      .then((data) => {
-        if (data && data.status) {
-          setSystemStatus(data.status);
-          return data.status;
-        }
-        return null;
-      })
-      .catch((err) => {
-        console.warn('Backend status check warning:', err);
-        setSystemStatus({ ready: false, disconnected: true });
-        return { ready: false, disconnected: true };
-      });
+  const checkStatus = useCallback(async () => {
+    if (statusCheckInFlightRef.current) return null;
+    statusCheckInFlightRef.current = true;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/status`, controller ? { signal: controller.signal } : undefined);
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || ct.includes('text/html')) {
+        throw new Error('Backend offline');
+      }
+      const data = await res.json();
+      if (data && data.status) {
+        const nextStatus = { ...data.status, checking: false, disconnected: false };
+        setSystemStatus(nextStatus);
+        return nextStatus;
+      }
+      return null;
+    } catch (err) {
+      console.warn('Backend status check warning:', err);
+      const offlineStatus = { ready: false, checking: false, disconnected: true };
+      setSystemStatus(offlineStatus);
+      return offlineStatus;
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+      statusCheckInFlightRef.current = false;
+    }
   }, []);
 
-  // Poll status on mount and auto-reconnect when server comes online
+  // Adaptive health polling: fast 3s retry whenever offline/bootstrapping, 30s keepalive when ready
   useEffect(() => {
-    let intervalId = null;
+    let timerId = null;
+    let cancelled = false;
+
+    const scheduleNext = (delayMs) => {
+      if (cancelled) return;
+      if (timerId) clearTimeout(timerId);
+      timerId = setTimeout(runPoll, delayMs);
+    };
 
     const runPoll = async () => {
       const status = await checkStatus();
-      if (status && status.ready) {
-        // Once ready, reduce polling frequency to 30s keepalive
-        if (intervalId) clearInterval(intervalId);
-        intervalId = setInterval(checkStatus, 30000);
-      }
+      if (cancelled) return;
+      scheduleNext(status && status.ready ? 30000 : 3000);
+    };
+
+    const handleImmediateReconnect = () => {
+      if (!cancelled) runPoll();
     };
 
     runPoll();
-    intervalId = setInterval(runPoll, 3000);
+    window.addEventListener('online', handleImmediateReconnect);
+    window.addEventListener('focus', handleImmediateReconnect);
 
     return () => {
-      if (intervalId) clearInterval(intervalId);
+      cancelled = true;
+      if (timerId) clearTimeout(timerId);
+      window.removeEventListener('online', handleImmediateReconnect);
+      window.removeEventListener('focus', handleImmediateReconnect);
     };
   }, [checkStatus]);
 
@@ -346,6 +366,9 @@ export default function App({ onNavigate }) {
         }
       }
     } catch (err) {
+      if (err?.name === 'TypeError' || /unreachable/i.test(err?.message || '')) {
+        checkStatus();
+      }
       setError(err.message || 'Unable to load media URL. Please check the URL.');
     } finally {
       setIsLoadingInfo(false);
@@ -540,6 +563,9 @@ export default function App({ onNavigate }) {
       const jobId = json.jobId;
       listenToProgress(jobId);
     } catch (err) {
+      if (err?.name === 'TypeError' || /unreachable/i.test(err?.message || '')) {
+        checkStatus();
+      }
       setError(err.message || 'Conversion initiation failed.');
       setIsConverting(false);
       setCurrentJob(null);
@@ -607,6 +633,7 @@ export default function App({ onNavigate }) {
       } catch (e) {
         clearInterval(interval);
         setIsConverting(false);
+        checkStatus();
       }
     }, 1000);
   };
@@ -915,18 +942,21 @@ export default function App({ onNavigate }) {
             )}
 
             {systemStatus?.disconnected ? (
-              <div
+              <button
+                type="button"
                 className="status-indicator-pill"
+                onClick={checkStatus}
                 style={{
                   backgroundColor: 'rgba(243, 114, 127, 0.12)',
                   borderColor: 'rgba(243, 114, 127, 0.35)',
-                  color: 'var(--text-negative)'
+                  color: 'var(--text-negative)',
+                  cursor: 'pointer'
                 }}
-                title="Local backend server is unreachable"
+                title="Local backend server is unreachable. Auto-retrying every 3s — click to retry now."
               >
                 <AlertTriangle size={12} />
-                <span>Engine Disconnected</span>
-              </div>
+                <span>Engine Disconnected • Reconnecting</span>
+              </button>
             ) : !systemStatus?.ready ? (
               <div
                 className="status-indicator-pill"
@@ -941,7 +971,7 @@ export default function App({ onNavigate }) {
                 <span>Engine Initializing...</span>
               </div>
             ) : (
-              <div className="status-indicator-pill" title="16-Stream Turbo Acceleration Active">
+              <div className="status-indicator-pill" title="Backend healthy • 16-Stream Turbo Acceleration Active">
                 <Zap size={12} fill="var(--spotify-green)" />
                 <span>Universal 16x Multi-Stream Active</span>
               </div>
@@ -973,7 +1003,7 @@ export default function App({ onNavigate }) {
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                   <AlertTriangle size={16} />
                   <span>
-                    <strong>Backend Offline:</strong> Cannot connect to local server on port 3001. Please run <code>start.bat</code> to launch the backend.
+                    <strong>Backend Offline:</strong> Cannot connect to local server on port 3001. Auto-reconnecting every 3s, or run <code>start.bat</code> to launch the backend.
                   </span>
                 </div>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>

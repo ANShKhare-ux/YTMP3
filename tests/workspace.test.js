@@ -218,6 +218,14 @@ test('workspace - converter studio AppDesktop integration and launcher integrity
   assert.ok(fs.existsSync(appDesktopPath), 'client/src/AppDesktop.jsx must exist');
   const appDesktopSrc = fs.readFileSync(appDesktopPath, 'utf8');
   assert.ok(appDesktopSrc.includes('export default function App'), 'AppDesktop.jsx must export App component');
+  assert.ok(
+    appDesktopSrc.includes('AbortController') && appDesktopSrc.includes("window.addEventListener('online'"),
+    'AppDesktop.jsx must implement adaptive health polling and online/focus auto-reconnect'
+  );
+  assert.ok(
+    appDesktopSrc.includes('Engine Disconnected') && appDesktopSrc.includes('onClick={checkStatus}'),
+    'AppDesktop.jsx must render clickable offline reconnect controls in the header and alert banner'
+  );
 
   // 2. Verify App.jsx is cleanly decoupled from AppDesktop (web is pure landing & marketing portal)
   const appSrc = fs.readFileSync(path.join(rootDir, 'client', 'src', 'App.jsx'), 'utf8');
