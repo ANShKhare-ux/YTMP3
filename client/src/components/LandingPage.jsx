@@ -273,22 +273,18 @@ export default function LandingPage({
   }, []);
 
   useGSAP(() => {
-    const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!prefersReducedMotion) {
-      gsap.fromTo(
-        ['.sw-hero-copy > *', wrapRef.current],
-        { y: 8, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.35,
-          stagger: 0.05,
-          ease: 'power2.out',
-          clearProps: 'opacity,transform'
-        }
-      );
-    }
+    gsap.fromTo(
+      ['.sw-hero-copy > *', wrapRef.current],
+      { y: 8, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.35,
+        stagger: 0.05,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform'
+      }
+    );
 
     if (knobRef.current && trackRef.current) {
       Draggable.create(knobRef.current, {

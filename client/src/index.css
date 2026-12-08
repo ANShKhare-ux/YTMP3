@@ -5551,43 +5551,6 @@ button:focus-visible {
   outline-offset: 2px !important;
 }
 
-/* Reduced Motion Preference */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --ease-page: linear;
-    --ease-modal: linear;
-    --ease-modal-backdrop: linear;
-    --ease-dropdown: linear;
-    --ease-accordion: linear;
-    --ease-button-spring: linear;
-    --ease-button-punch: linear;
-    --ease-card: linear;
-    --ease-hover: linear;
-    --ease-input: linear;
-    --ease-in-out: linear;
-    --cursor-ease: linear;
-  }
-
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .spotify-app-layout,
-  .cursor-landing-wrapper,
-  .landing-page-wrapper,
-  .cmd-palette-window,
-  .pricing-modal-window,
-  .cursor-modal-window,
-  .cursor-modal-card,
-  .cursor-mobile-menu-drawer {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
 /* =========================================================================
    FlipText (VengeanceUI)
    ========================================================================= */
@@ -7339,10 +7302,4 @@ button:focus-visible {
 
 .sw-slide-backward {
   animation-name: swPageSlideInLeft;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sw-page-transition {
-    animation: none;
-  }
 }

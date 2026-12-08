@@ -58,7 +58,6 @@ export function AudioGlyphField({ isPlaying = false }) {
 
     const chars = ['.', ':', '|', '~', '#', 'b'];
     const cell = 10;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -114,11 +113,6 @@ export function AudioGlyphField({ isPlaying = false }) {
 
     resize();
     drawFrame(phase);
-
-    if (reduced) {
-      window.addEventListener('resize', resize);
-      return () => window.removeEventListener('resize', resize);
-    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

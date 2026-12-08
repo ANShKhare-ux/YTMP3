@@ -185,9 +185,6 @@ const HWF_CSS = `
   .hwf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 18px; }
   .hwf-brand { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hwf-col a, .hwf-up { transition: none; }
-}
 `
 
 export default function HalftoneWordmarkFooter({
@@ -224,7 +221,7 @@ export default function HalftoneWordmarkFooter({
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reduced = false
     let w = 0
     let h = 0
     let dpr = 1
