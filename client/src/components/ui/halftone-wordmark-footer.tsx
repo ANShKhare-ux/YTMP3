@@ -82,7 +82,7 @@ export interface HalftoneWordmarkFooterProps {
 }
 
 const PRESETS: { [K in HalftonePreset]: HalftonePalette } = {
-  night: { background: "#05070d", ink: "#f1f5f9", warm: "#22d3ee" },
+  night: { background: "#0f0f10", ink: "#ededed", warm: "#1ed760" },
   paper: { background: "#f4f3ef", ink: "#16171a", warm: "#e85d26" },
   ember: { background: "#160a06", ink: "#f2c48c", warm: "#ff5a1f" },
   cobalt: { background: "#0d1b4d", ink: "#dfe7ff", warm: "#ffcd3c" },
@@ -157,28 +157,28 @@ const HWF_CSS = `
 .hwf-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
 .hwf-top {
   position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(4, minmax(0, 1fr));
-  gap: 24px; padding: clamp(22px, 3.4vw, 40px) clamp(20px, 3.4vw, 44px) 0;
-  font-family: var(--hwf-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.75;
+  gap: 24px; padding: clamp(24px, 3vw, 40px) clamp(20px, 3.2vw, 44px) 0;
+  font-family: var(--hwf-mono); font-size: 12px; letter-spacing: 0.01em; line-height: 1.6;
 }
 .hwf-brand strong { display: block; font-weight: 500; }
 .hwf-brand span { opacity: .75; }
-.hwf-col h3 { margin: 0; font: inherit; opacity: .75; font-weight: 600; }
+.hwf-col h3 { margin: 0 0 8px; font: inherit; opacity: .7; font-weight: 500; }
 .hwf-col ul { list-style: none; margin: 0; padding: 0; }
 .hwf-col a, .hwf-up, .hwf-text-item {
-  color: inherit; text-decoration: none; opacity: .9; background: none; border: 0; padding: 6px 0;
+  color: inherit; text-decoration: none; opacity: .88; background: none; border: 0; padding: 4px 0;
   display: inline-block; min-height: 28px;
-  font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+  font: inherit; letter-spacing: inherit; cursor: pointer;
   background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px;
-  background-repeat: no-repeat; background-position: 0 100%; transition: opacity .25s ease, background-size .35s cubic-bezier(.2,.7,.1,1);
+  background-repeat: no-repeat; background-position: 0 100%; transition: opacity 150ms cubic-bezier(.22,1,.36,1), background-size 220ms cubic-bezier(.22,1,.36,1);
 }
 .hwf-text-item { cursor: default; background-image: none; opacity: .75; }
 .hwf-col a:hover, .hwf-up:hover { opacity: 1; background-size: 100% 1px; }
-.hwf-col a:focus-visible, .hwf-up:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; opacity: 1; }
+.hwf-col a:focus-visible, .hwf-up:focus-visible { outline: 2px solid var(--hwf-warm); outline-offset: 3px; opacity: 1; }
 .hwf-rule {
   position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 16px;
-  margin: clamp(18px, 2.6vw, 30px) clamp(20px, 3.4vw, 44px) 0; padding-top: 12px;
-  border-top: 0.5px solid color-mix(in srgb, var(--hwf-ink) 16%, transparent);
-  font-family: var(--hwf-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+  margin: clamp(16px, 2.4vw, 28px) clamp(20px, 3.2vw, 44px) 0; padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--hwf-ink) 10%, transparent);
+  font-family: var(--hwf-mono); font-size: 12px; letter-spacing: 0.01em;
 }
 .hwf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 900px) {

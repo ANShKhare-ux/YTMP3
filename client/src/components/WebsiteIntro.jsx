@@ -129,13 +129,13 @@ export default function WebsiteIntro({ onFinish }) {
         position: 'fixed',
         inset: 0,
         zIndex: 999999,
-        backgroundColor: '#05070d',
+        backgroundColor: '#141415',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
         opacity: isFading ? 0 : 1,
-        transition: 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'opacity 300ms cubic-bezier(0.22, 1, 0.36, 1)',
         pointerEvents: isFading ? 'none' : 'auto',
         userSelect: 'none'
       }}
@@ -165,55 +165,32 @@ export default function WebsiteIntro({ onFinish }) {
           right: '24px',
           display: 'flex',
           alignItems: 'center',
-          gap: '12px',
+          gap: '8px',
           zIndex: 10
         }}
       >
-        {/* Sound Toggle Button */}
         <button
           type="button"
           onClick={toggleMute}
           aria-label={isMuted ? 'Unmute Audio' : 'Mute Audio'}
+          className="cursor-button-secondary cursor-btn-sm"
           style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '10px 18px',
-            backgroundColor: 'rgba(15, 23, 42, 0.72)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid rgba(255, 255, 255, 0.14)',
-            borderRadius: '100px',
-            color: isMuted ? '#94a3b8' : '#f1f5f9',
-            fontSize: '13px',
-            fontWeight: 600,
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = '#22d3ee';
-            e.currentTarget.style.backgroundColor = 'rgba(15, 23, 42, 0.92)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.14)';
-            e.currentTarget.style.backgroundColor = 'rgba(15, 23, 42, 0.72)';
+            color: isMuted ? 'var(--cursor-ink-subtle)' : 'var(--cursor-ink)'
           }}
         >
           {isMuted ? (
             <>
-              <VolumeX size={16} aria-hidden="true" />
-              <span>SOUND OFF</span>
+              <VolumeX size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>Sound off</span>
             </>
           ) : (
             <>
-              <Volume2 size={16} aria-hidden="true" />
-              <span>SOUND ON</span>
+              <Volume2 size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>Sound on</span>
             </>
           )}
         </button>
 
-        {/* Skip Button */}
         <button
           type="button"
           onClick={(e) => {
@@ -221,57 +198,30 @@ export default function WebsiteIntro({ onFinish }) {
             handleClose();
           }}
           aria-label="Skip Introduction"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '10px 20px',
-            backgroundColor: '#22d3ee',
-            border: '1px solid #22d3ee',
-            borderRadius: '100px',
-            color: '#041016',
-            fontSize: '13px',
-            fontWeight: 700,
-            letterSpacing: '0.04em',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease',
-            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = '#67e8f9';
-            e.currentTarget.style.borderColor = '#67e8f9';
-            e.currentTarget.style.transform = 'translateY(-1px)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = '#22d3ee';
-            e.currentTarget.style.borderColor = '#22d3ee';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
+          className="cursor-button-primary cursor-btn-sm"
         >
-          <span>SKIP</span>
-          <ArrowRight size={14} aria-hidden="true" />
+          <span>Skip</span>
+          <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
         </button>
       </div>
 
-      {/* Audio Hint Banner (shows only if browser policy gated initial sound on zero-interaction load) */}
+      {/* Audio Hint Banner */}
       {needsGestureForAudio && (
         <div
           style={{
             position: 'absolute',
             bottom: '24px',
-            padding: '8px 18px',
-            backgroundColor: 'rgba(15, 23, 42, 0.72)',
-            backdropFilter: 'blur(8px)',
-            borderRadius: '100px',
-            border: '1px solid rgba(255, 255, 255, 0.14)',
-            color: '#f1f5f9',
+            padding: '8px 16px',
+            backgroundColor: '#19191b',
+            borderRadius: '8px',
+            border: '1px solid rgba(237, 237, 237, 0.14)',
+            color: '#ededed',
             fontSize: '12px',
-            fontWeight: 500,
-            letterSpacing: '0.03em',
+            fontWeight: 400,
             pointerEvents: 'none'
           }}
         >
-          Click anywhere to enable sound &bull; Press <kbd style={{ padding: '2px 5px', borderRadius: '4px', background: 'rgba(255, 255, 255, 0.12)', color: '#f1f5f9' }}>Esc</kbd> to skip
+          Click anywhere to enable sound &bull; Press <kbd style={{ padding: '2px 6px', borderRadius: '4px', background: '#232325', border: '1px solid rgba(237, 237, 237, 0.14)', color: '#ededed', fontFamily: 'var(--cursor-font-mono)' }}>Esc</kbd> to skip
         </div>
       )}
     </div>

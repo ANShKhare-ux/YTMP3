@@ -4,20 +4,13 @@ import { useDocumentMetadata } from './useDocumentMetadata';
 import {
   Info,
   ShieldCheck,
-  Cpu,
-  Heart,
-  Globe,
   Terminal,
   Code2,
-  CheckCircle2,
   Users,
-  Sparkles,
   ArrowRight,
   ExternalLink,
-  Layers,
   Zap,
-  Lock,
-  BookOpen
+  Lock
 } from 'lucide-react';
 
 export default function AboutUs({ onNavigate }) {
@@ -126,7 +119,7 @@ export default function AboutUs({ onNavigate }) {
         <p>
           SonicWave was founded and is actively maintained by <strong>Ansh Khare</strong> (GitHub: <a href="https://github.com/ANShKhare-ux" target="_blank" rel="noopener noreferrer">@ANShKhare-ux</a>), a software engineer and UI/UX designer passionate about digital audio fidelity, developer tools, and open-source transparency.
         </p>
-        <div className="legal-callout-card" style={{ marginTop: '1rem', borderLeft: '3px solid var(--cursor-primary, #22d3ee)' }}>
+        <div className="legal-callout-card" style={{ marginTop: '16px' }}>
           <h4 style={{ color: 'var(--cursor-ink, #f1f5f9)', fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Users size={16} /> Open Source Collaboration
           </h4>

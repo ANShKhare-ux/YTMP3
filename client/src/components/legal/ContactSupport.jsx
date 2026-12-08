@@ -3,23 +3,17 @@ import LegalLayout from './LegalLayout';
 import { useDocumentMetadata } from './useDocumentMetadata';
 import {
   HelpCircle,
-  Bug,
   BookOpen,
   Terminal,
   ExternalLink,
   ChevronDown,
   ChevronUp,
-  Cpu,
-  RefreshCw,
-  FolderArchive,
   CheckCircle2,
-  AlertTriangle,
   Mail,
   Send,
   Copy,
   Check,
-  Clock,
-  ShieldAlert
+  Clock
 } from 'lucide-react';
 
 function GitHubIcon({ size = 20, className = '' }) {
@@ -169,8 +163,8 @@ export default function ContactSupport({ onNavigate }) {
         <p className="legal-callout-text">
           SonicWave is an open-source technical utility maintained on GitHub. We believe in total transparency and accessibility: whether you have questions about our software, need technical troubleshooting, have commercial or AdSense inquiries, or wish to report a bug, multiple verified communication channels are available below.
         </p>
-        <div style={{ marginTop: '0.8rem', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--cursor-primary-text, #67e8f9)', fontSize: '0.85rem' }}>
-          <Clock size={14} />
+        <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--cursor-primary-text)', fontSize: '13px' }}>
+          <Clock size={14} strokeWidth={1.5} />
           <span>Average response turnaround: <strong>24 to 48 hours</strong></span>
         </div>
       </div>
@@ -180,28 +174,28 @@ export default function ContactSupport({ onNavigate }) {
         <h2>1. Verified Communication Channels</h2>
         <div className="legal-grid-two">
           {/* Direct Email Channel */}
-          <div className="legal-contact-channel-card" style={{ borderLeft: '3px solid var(--cursor-primary, #22d3ee)' }}>
+          <div className="legal-contact-channel-card" style={{ borderLeft: '3px solid var(--cursor-primary)' }}>
             <div className="legal-channel-header">
-              <div className="legal-channel-icon-wrap" style={{ background: 'rgba(34, 211, 238, 0.12)', color: 'var(--cursor-primary-text, #67e8f9)' }}>
-                <Mail size={20} />
+              <div className="legal-channel-icon-wrap" style={{ color: 'var(--cursor-primary-text)' }}>
+                <Mail size={16} strokeWidth={1.5} />
               </div>
               <div>
                 <h3 className="legal-channel-title">Direct Maintainer Email</h3>
-                <span className="legal-channel-badge" style={{ background: '#22d3ee', color: '#041016' }}>Official Email</span>
+                <span className="legal-channel-badge" style={{ color: 'var(--cursor-primary-text)' }}>Official email</span>
               </div>
             </div>
             <p className="legal-channel-desc">
               For general inquiries, editorial questions, partnership or AdSense queries, and formal notices. Contact the project lead directly.
             </p>
-            <div style={{ background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255, 255, 255, 0.10)', padding: '10px 14px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-              <code style={{ color: '#f1f5f9', fontSize: '0.88rem', fontFamily: 'var(--cursor-font-mono)' }}>preetiansh16@gmail.com</code>
+            <div style={{ backgroundColor: 'var(--cursor-canvas-deep)', border: '1px solid var(--cursor-hairline)', padding: '10px 14px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+              <code style={{ color: 'var(--cursor-ink)', fontSize: '13px', fontFamily: 'var(--cursor-font-mono)' }}>preetiansh16@gmail.com</code>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                style={{ background: 'transparent', border: 'none', color: copied ? '#22d3ee' : '#94a3b8', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', fontFamily: 'var(--cursor-font-mono)' }}
+                style={{ background: 'transparent', border: 'none', color: copied ? 'var(--cursor-primary-text)' : 'var(--cursor-ink-subtle)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontFamily: 'var(--cursor-font-mono)' }}
                 aria-label="Copy email address"
               >
-                {copied ? <><Check size={14} /> Copied</> : <><Copy size={14} /> Copy</>}
+                {copied ? <><Check size={14} strokeWidth={1.5} /> Copied</> : <><Copy size={14} strokeWidth={1.5} /> Copy</>}
               </button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -277,8 +271,8 @@ export default function ContactSupport({ onNavigate }) {
           {/* About Us & Team Info */}
           <div className="legal-contact-channel-card">
             <div className="legal-channel-header">
-              <div className="legal-channel-icon-wrap" style={{ background: 'rgba(30, 41, 59, 0.64)', color: 'var(--cursor-ink, #f1f5f9)' }}>
-                <BookOpen size={20} />
+              <div className="legal-channel-icon-wrap">
+                <BookOpen size={16} strokeWidth={1.5} />
               </div>
               <div>
                 <h3 className="legal-channel-title">About the Project &amp; Team</h3>
@@ -311,21 +305,21 @@ export default function ContactSupport({ onNavigate }) {
         </p>
 
         {isSubmitted ? (
-          <div className="legal-callout-card" style={{ borderLeft: '3px solid var(--cursor-semantic-success, #2dd4bf)' }}>
-            <h4 style={{ color: 'var(--cursor-semantic-success, #2dd4bf)', display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
-              <CheckCircle2 size={18} /> Thank You for Your Message
+          <div className="legal-callout-card" style={{ borderLeft: '3px solid var(--cursor-semantic-success)' }}>
+            <h4 style={{ color: 'var(--cursor-semantic-success)', display: 'flex', alignItems: 'center', gap: '8px', margin: 0, fontWeight: 500 }}>
+              <CheckCircle2 size={16} strokeWidth={1.5} /> Thank You for Your Message
             </h4>
-            <p className="legal-callout-text" style={{ marginTop: '0.5rem' }}>
+            <p className="legal-callout-text" style={{ marginTop: '8px' }}>
               {popupBlocked
                 ? 'Your browser blocked the Gmail popup tab. Copy your formatted inquiry or use a fallback option below:'
                 : 'Your inquiry has been formatted. If your email composer did not open automatically, choose an option below:'}
             </p>
             {formError && (
-              <p role="alert" style={{ color: '#fca5a5', fontSize: '0.85rem', marginTop: '0.5rem' }}>
+              <p role="alert" style={{ color: 'var(--cursor-semantic-danger)', fontSize: '13px', marginTop: '8px' }}>
                 {formError}
               </p>
             )}
-            <div style={{ marginTop: '1rem', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <div style={{ marginTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <a
                 href={getInquiryPayload().gmailUrl}
                 target="_blank"
@@ -333,7 +327,7 @@ export default function ContactSupport({ onNavigate }) {
                 className="cursor-button-primary legal-channel-btn"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
-                <Mail size={13} /> Open in Gmail (Web) <ExternalLink size={12} />
+                <Mail size={14} strokeWidth={1.5} /> Open in Gmail (Web) <ExternalLink size={12} strokeWidth={1.5} />
               </a>
               <a
                 href={getInquiryPayload().mailtoUrl}
@@ -348,7 +342,7 @@ export default function ContactSupport({ onNavigate }) {
                 className="cursor-button-secondary legal-channel-btn"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
               >
-                {copiedInquiry ? 'Copied Inquiry!' : 'Copy Formatted Inquiry'}
+                {copiedInquiry ? 'Inquiry copied' : 'Copy Formatted Inquiry'}
               </button>
               <button
                 type="button"
@@ -364,42 +358,42 @@ export default function ContactSupport({ onNavigate }) {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmitForm} noValidate style={{ background: 'rgba(15, 23, 42, 0.56)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '1px solid rgba(255, 255, 255, 0.10)', borderRadius: '12px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px', color: '#f1f5f9' }}>
+          <form onSubmit={handleSubmitForm} noValidate style={{ backgroundColor: 'var(--cursor-surface-2)', border: '1px solid var(--cursor-hairline)', borderRadius: '12px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px', color: 'var(--cursor-ink)' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '6px' }} htmlFor="contact-name">Your Name</label>
+                <label style={{ display: 'block', fontSize: '13px', color: 'var(--cursor-ink-muted)', marginBottom: '6px' }} htmlFor="contact-name">Your Name</label>
                 <input
                   id="contact-name"
                   type="text"
                   required
-                  placeholder="e.g. Alex Morgan"
+                  placeholder="Alex Morgan"
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  style={{ width: '100%', padding: '10px 14px', background: 'rgba(5, 7, 13, 0.65)', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '8px', color: '#f1f5f9', fontSize: '0.9rem' }}
+                  style={{ width: '100%', padding: '10px 12px', backgroundColor: 'var(--cursor-canvas-deep)', border: '1px solid var(--cursor-hairline)', borderRadius: '8px', color: 'var(--cursor-ink)', fontSize: '14px' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '6px' }} htmlFor="contact-email">Your Email Address</label>
+                <label style={{ display: 'block', fontSize: '13px', color: 'var(--cursor-ink-muted)', marginBottom: '6px' }} htmlFor="contact-email">Your Email Address</label>
                 <input
                   id="contact-email"
                   type="email"
                   required
-                  placeholder="e.g. alex@example.com"
+                  placeholder="alex@example.com"
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  style={{ width: '100%', padding: '10px 14px', background: 'rgba(5, 7, 13, 0.65)', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '8px', color: '#f1f5f9', fontSize: '0.9rem' }}
+                  style={{ width: '100%', padding: '10px 12px', backgroundColor: 'var(--cursor-canvas-deep)', border: '1px solid var(--cursor-hairline)', borderRadius: '8px', color: 'var(--cursor-ink)', fontSize: '14px' }}
                 />
               </div>
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '6px' }} htmlFor="contact-category">Inquiry Subject / Category</label>
+              <label style={{ display: 'block', fontSize: '13px', color: 'var(--cursor-ink-muted)', marginBottom: '6px' }} htmlFor="contact-category">Inquiry Subject / Category</label>
               <select
                 id="contact-category"
                 value={formState.category}
                 onChange={(e) => setFormState({ ...formState, category: e.target.value })}
-                style={{ width: '100%', padding: '10px 14px', background: 'rgba(5, 7, 13, 0.65)', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '8px', color: '#f1f5f9', fontSize: '0.9rem' }}
+                style={{ width: '100%', padding: '10px 12px', backgroundColor: 'var(--cursor-canvas-deep)', border: '1px solid var(--cursor-hairline)', borderRadius: '8px', color: 'var(--cursor-ink)', fontSize: '14px' }}
               >
                 <option value="General Inquiry">General Question / Feedback</option>
                 <option value="Technical Support">Technical Support / Installation Help</option>
@@ -410,15 +404,15 @@ export default function ContactSupport({ onNavigate }) {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '6px' }} htmlFor="contact-message">Your Message</label>
+              <label style={{ display: 'block', fontSize: '13px', color: 'var(--cursor-ink-muted)', marginBottom: '6px' }} htmlFor="contact-message">Your Message</label>
               <textarea
                 id="contact-message"
                 required
                 rows={4}
-                placeholder="Describe your inquiry, question, or issue in detail..."
+                placeholder="Describe your inquiry or issue"
                 value={formState.message}
                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                style={{ width: '100%', padding: '10px 14px', background: 'rgba(5, 7, 13, 0.65)', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: '8px', color: '#f1f5f9', fontSize: '0.9rem', resize: 'vertical' }}
+                style={{ width: '100%', padding: '10px 12px', backgroundColor: 'var(--cursor-canvas-deep)', border: '1px solid var(--cursor-hairline)', borderRadius: '8px', color: 'var(--cursor-ink)', fontSize: '14px', resize: 'vertical' }}
               />
             </div>
 
@@ -428,40 +422,40 @@ export default function ContactSupport({ onNavigate }) {
                 style={{
                   padding: '10px 14px',
                   borderRadius: '8px',
-                  border: '1px solid rgba(248, 113, 113, 0.45)',
-                  background: 'rgba(239, 68, 68, 0.14)',
-                  color: '#fca5a5',
-                  fontSize: '0.85rem'
+                  border: '1px solid rgba(229, 72, 77, 0.4)',
+                  backgroundColor: 'rgba(229, 72, 77, 0.12)',
+                  color: 'var(--cursor-semantic-danger)',
+                  fontSize: '13px'
                 }}
               >
                 {formError}
               </div>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <button
                   type="button"
                   onClick={handleCopyInquiry}
                   className="cursor-button-secondary legal-channel-btn"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
                 >
-                  {copiedInquiry ? 'Copied Inquiry!' : 'Copy Formatted Inquiry'}
+                  {copiedInquiry ? 'Inquiry copied' : 'Copy Formatted Inquiry'}
                 </button>
                 <a
                   href={getInquiryPayload().mailtoUrl}
                   className="cursor-button-secondary legal-channel-btn"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                 >
-                  <Mail size={13} /> Default Mail App
+                  <Mail size={14} strokeWidth={1.5} /> Default Mail App
                 </a>
               </div>
               <button
                 type="submit"
                 className="cursor-button-primary"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px', fontSize: '0.9rem' }}
+                style={{ padding: '10px 20px', fontSize: '14px' }}
               >
-                <Send size={14} /> Send via Gmail
+                <Send size={14} strokeWidth={1.5} /> Send via Gmail
               </button>
             </div>
           </form>
@@ -526,7 +520,7 @@ export default function ContactSupport({ onNavigate }) {
             <strong>Security &amp; Legal Notices:</strong> Inquiries may also be submitted through our GitHub repository issue tracker at <a href="https://github.com/ANShKhare-ux/YTMP3/issues" target="_blank" rel="noopener noreferrer">https://github.com/ANShKhare-ux/YTMP3/issues</a> with the label <code>[Security]</code> or <code>[Legal]</code>.
           </p>
           <p className="legal-note-text">
-            <em>Note for rights holders: As SonicWave does not host or store files online, requests to remove third-party content must be directed to the third-party platform hosting that media.</em>
+            Note for rights holders: As SonicWave does not host or store files online, requests to remove third-party content must be directed to the third-party platform hosting that media.
           </p>
         </div>
       </section>

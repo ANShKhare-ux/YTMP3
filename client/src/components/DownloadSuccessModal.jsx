@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import confetti from 'canvas-confetti';
 import {
   CheckCircle2,
   Download,
@@ -59,42 +58,8 @@ export function triggerApkDownload() {
   triggerBinaryDownload('SonicWave.apk');
 }
 
-/**
- * Fires a celebratory confetti particle blast across the screen.
- */
 export function fireCelebrationConfetti() {
-  try {
-    // Primary upward burst from center
-    confetti({
-      particleCount: 65,
-      spread: 75,
-      origin: { y: 0.65 },
-      colors: ['#22d3ee', '#2dd4bf', '#38bdf8', '#f1f5f9', '#67e8f9'],
-      disableForReducedMotion: true
-    });
-
-    // Dual flank fireworks
-    setTimeout(() => {
-      try {
-        confetti({
-          particleCount: 35,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0.15, y: 0.7 },
-          colors: ['#22d3ee', '#2dd4bf', '#38bdf8'],
-          disableForReducedMotion: true
-        });
-        confetti({
-          particleCount: 35,
-          angle: 120,
-          spread: 55,
-          origin: { x: 0.85, y: 0.7 },
-          colors: ['#22d3ee', '#2dd4bf', '#38bdf8'],
-          disableForReducedMotion: true
-        });
-      } catch {}
-    }, 180);
-  } catch {}
+  // No-op: keep downloads calm without screen-wide confetti bursts.
 }
 
 export default function DownloadSuccessModal({
@@ -108,13 +73,6 @@ export default function DownloadSuccessModal({
   const isExe = downloadType === 'exe';
   const isMac = downloadType === 'mac';
   const isApk = downloadType === 'apk';
-
-  // Trigger celebration on dialog appearance
-  useEffect(() => {
-    if (isOpen) {
-      fireCelebrationConfetti();
-    }
-  }, [isOpen]);
 
   // Keyboard navigation & body scroll locking
   useEffect(() => {
@@ -166,12 +124,12 @@ export default function DownloadSuccessModal({
             <div className="cursor-success-header-text">
               <span className="cursor-success-kicker">
                 {isApk
-                  ? 'ANDROID 8.0+ \u2022 STANDALONE ON-DEVICE ENGINE \u2022 APK'
+                  ? 'Android 8.0+ · On-device engine · APK'
                   : isMac
-                  ? 'MACOS \u2022 APPLE SILICON & INTEL \u2022 PORTABLE'
+                  ? 'macOS · Apple Silicon & Intel · Portable'
                   : isExe
-                  ? 'WINDOWS 64-BIT \u2022 NATIVE GUI INSTALLER'
-                  : 'WINDOWS 64-BIT \u2022 PORTABLE UTILITY'}
+                  ? 'Windows 64-bit · Native installer'
+                  : 'Windows 64-bit · Portable package'}
               </span>
               <h2 id="download-success-title" className="cursor-success-title">
                 Download Started!
@@ -234,13 +192,13 @@ export default function DownloadSuccessModal({
           </div>
 
           {/* Alternative download switch row */}
-          <div style={{ marginTop: '12px', fontSize: '13px', color: 'var(--cursor-ink-muted, #cbd5e1)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', background: 'var(--cursor-surface-2, rgba(30, 41, 59, 0.64))', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', borderRadius: '8px', border: '1px solid var(--cursor-hairline, rgba(255, 255, 255, 0.10))' }}>
+          <div style={{ marginTop: '4px', fontSize: '13px', color: 'var(--cursor-ink-muted)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px', backgroundColor: 'var(--cursor-surface-2)', borderRadius: '8px', border: '1px solid var(--cursor-hairline)' }}>
             {isApk ? (
               <span>
                 Looking for the desktop version instead?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #67e8f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('exe');
                     triggerExeDownload();
@@ -251,7 +209,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #f1f5f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('mac');
                     triggerMacZipDownload();
@@ -265,7 +223,7 @@ export default function DownloadSuccessModal({
                 Need the Windows or Android version instead?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #67e8f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('exe');
                     triggerExeDownload();
@@ -276,7 +234,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #f1f5f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('apk');
                     triggerApkDownload();
@@ -290,7 +248,7 @@ export default function DownloadSuccessModal({
                 Looking for Android or portable zip?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #67e8f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('apk');
                     triggerApkDownload();
@@ -301,7 +259,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #f1f5f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('zip');
                     triggerZipDownload();
@@ -312,10 +270,10 @@ export default function DownloadSuccessModal({
               </span>
             ) : (
               <span>
-                Want the full native desktop or Android app?{' '}
+                Want the native desktop or Android app?{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text, #67e8f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-primary-text)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('exe');
                     triggerExeDownload();
@@ -326,7 +284,7 @@ export default function DownloadSuccessModal({
                 {' '}&bull;{' '}
                 <button
                   type="button"
-                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink, #f1f5f9)', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
+                  style={{ background: 'none', border: 'none', color: 'var(--cursor-ink)', fontWeight: 500, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}
                   onClick={() => {
                     if (onSwitchType) onSwitchType('apk');
                     triggerApkDownload();
@@ -338,21 +296,21 @@ export default function DownloadSuccessModal({
             )}
           </div>
 
-          {/* OS Security Notice (Android Play Protect / Gatekeeper on Mac / SmartScreen on Windows) */}
+          {/* OS Security Notice */}
           <div className="cursor-success-smartscreen-tip">
-            <ShieldCheck size={16} className="cursor-smartscreen-shield" aria-hidden="true" />
+            <ShieldCheck size={16} strokeWidth={1.5} className="cursor-smartscreen-shield" aria-hidden="true" />
             <div className="cursor-smartscreen-text">
               {isApk ? (
                 <>
-                  <strong>Android Play Protect Notice:</strong> If Android displays <em>&quot;Unrecognized app&quot;</em> or blocks installation, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>. SonicWave executes 100% on-device with zero ads, tracking, or cloud uploads.
+                  <strong>Android Play Protect notice:</strong> If Android displays &ldquo;Unrecognized app&rdquo; or blocks installation, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>. SonicWave executes locally with zero ads or cloud uploads.
                 </>
               ) : isMac ? (
                 <>
-                  <strong>macOS Gatekeeper Notice:</strong> If macOS displays <em>&quot;Unidentified Developer&quot;</em>, right-click <code>start.sh</code> and select <strong>Open</strong>, or run <code>chmod +x start.sh</code> in Terminal. SonicWave is 100% open-source with zero telemetry.
+                  <strong>macOS Gatekeeper notice:</strong> If macOS displays &ldquo;Unidentified Developer&rdquo;, right-click <code>start.sh</code> and select <strong>Open</strong>, or run <code>chmod +x start.sh</code> in Terminal.
                 </>
               ) : (
                 <>
-                  <strong>Windows Defender Notice:</strong> If Windows prompts <em>&quot;Windows protected your PC&quot;</em>, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>. SonicWave is 100% open source with zero telemetry or background daemons.
+                  <strong>Windows Defender notice:</strong> If Windows prompts &ldquo;Windows protected your PC&rdquo;, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>. SonicWave is open source with zero telemetry.
                 </>
               )}
             </div>
@@ -400,7 +358,6 @@ export default function DownloadSuccessModal({
                   else if (isMac) triggerMacZipDownload();
                   else if (isExe) triggerExeDownload();
                   else triggerZipDownload();
-                  fireCelebrationConfetti();
                 }}
               >
                 Click here to retry

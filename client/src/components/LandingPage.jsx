@@ -20,80 +20,16 @@ import {
 } from 'lucide-react';
 import FaqAccordion from './ui/FaqAccordion';
 import HalftoneWordmarkFooter from './ui/halftone-wordmark-footer';
+import { BrandLogo, WindowsIcon, AppleIcon, AndroidIcon, AudioGlyphField } from './ui/BrandIcons';
 import DownloadSuccessModal, { triggerZipDownload, triggerExeDownload, triggerMacZipDownload, triggerApkDownload } from './DownloadSuccessModal';
 import { PACKAGE_SPECS } from '../utils/packageSpecs';
 import { demoAudioSynth } from '../utils/demoAudioSynth';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { Draggable } from 'gsap/Draggable';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(useGSAP, Draggable, ScrollTrigger);
-}
-
-// Windows 4-Square SVG Icon
-function WindowsIcon({ size = 16, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.951-1.801" />
-    </svg>
-  );
-}
-
-// Apple Silhouette SVG Icon
-function AppleIcon({ size = 16, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.65 1.35-.58.66-1.09 1.73-.95 2.76.99.08 2.06-.51 2.68-1.26z" />
-    </svg>
-  );
-}
-
-// Android Robot SVG Icon
-function AndroidIcon({ size = 16, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4144 13.8533 8.082 12 8.082s-3.5902.3324-5.1368.8677L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396" />
-    </svg>
-  );
-}
-
-// Glassy 5-bar waveform mark on deep slate with electric cyan center peak
-function CursorBrandLogo({ size = 28 }) {
-  return (
-    <div className="cursor-brand-logo" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width={size} height={size}>
-        <rect width="32" height="32" rx="8" fill="#0b1220" stroke="rgba(255, 255, 255, 0.16)" strokeWidth="1" />
-        <rect x="7" y="13" width="2" height="6" rx="1" fill="#94a3b8" />
-        <rect x="11" y="9" width="2" height="14" rx="1" fill="#cbd5e1" />
-        <rect x="15" y="6" width="2" height="20" rx="1" fill="#22d3ee" />
-        <rect x="19" y="10" width="2" height="12" rx="1" fill="#cbd5e1" />
-        <rect x="23" y="14" width="2" height="4" rx="1" fill="#94a3b8" />
-      </svg>
-    </div>
-  );
+  gsap.registerPlugin(useGSAP, Draggable);
 }
 
 // Demo tracks for interactive preview
@@ -159,7 +95,7 @@ const FAQS = [
   },
   {
     q: 'Can I use SonicWave on my Android phone?',
-    a: 'Yes! SonicWave is available as a 100% standalone Android APK (Android 8.0+). It embeds Python 3.11, yt-dlp, FFmpeg, and aria2c right inside the app, performing media extraction directly on your phone hardware with zero PC or server required. It also supports Android Share Sheet — tap "Share" directly from YouTube, Instagram, or TikTok and pick SonicWave to convert instantly.'
+    a: 'Yes. SonicWave is available as a standalone Android APK (Android 8.0+). It embeds Python 3.11, yt-dlp, FFmpeg, and aria2c inside the app, running extraction on your device without a PC or server. Tap Share inside YouTube, Instagram, or TikTok and pick SonicWave to convert directly.'
   },
   {
     q: 'Which audio and video formats are supported?',
@@ -183,32 +119,32 @@ const FOOTER_COLUMNS = [
   {
     title: 'Product',
     links: [
-      { label: 'Installation Guide', href: '/install' },
-      { label: 'Supported Platforms', href: '/supported-platforms' },
+      { label: 'Installation guide', href: '/install' },
+      { label: 'Supported platforms', href: '/supported-platforms' },
       { label: 'Troubleshooting & FAQ', href: '/troubleshooting' },
       { label: 'Features', href: '#features' },
-      { label: 'Speed 16x', href: '#comparison' },
+      { label: 'Speed comparison', href: '#comparison' },
       { label: 'Specifications', href: '#specs' },
     ],
   },
   {
-    title: 'Engine & Specs',
+    title: 'Engine & specs',
     links: [
-      { label: 'Codec Specifications', href: '/supported-platforms' },
-      { label: 'yt-dlp 16-Stream', href: '#specs' },
-      { label: 'FFmpeg Mux Engine', href: '#specs' },
-      { label: 'Node.js Local', href: '#specs' },
-      { label: 'ID3 High-Res Art', href: '#features' },
+      { label: 'Codec specifications', href: '/supported-platforms' },
+      { label: 'yt-dlp 16-stream', href: '#specs' },
+      { label: 'FFmpeg mux engine', href: '#specs' },
+      { label: 'Local Node server', href: '#specs' },
+      { label: 'ID3 cover art', href: '#features' },
     ],
   },
   {
-    title: 'Company & Legal',
+    title: 'Company & legal',
     links: [
-      { label: 'About Us & Mission', href: '/about' },
-      { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms of Use', href: '/terms' },
-      { label: 'Copyright & Abuse', href: '/copyright-acceptable-use' },
-      { label: 'Contact & Support', href: '/contact' },
+      { label: 'About us', href: '/about' },
+      { label: 'Privacy policy', href: '/privacy' },
+      { label: 'Terms of use', href: '/terms' },
+      { label: 'Copyright & abuse', href: '/copyright-acceptable-use' },
+      { label: 'Contact & support', href: '/contact' },
     ],
   },
   {
@@ -219,7 +155,6 @@ const FOOTER_COLUMNS = [
       { label: 'Windows (.exe)', href: '/SonicWave-Custom-Installer.exe' },
       { label: 'Windows (.zip)', href: '/SonicWave-v1.0.0-Windows.zip' },
       { label: 'macOS (.zip)', href: '/SonicWave-v1.0.0-macOS.zip' },
-      { label: 'Install steps', href: '/install' },
       { label: 'Zero telemetry', href: '#features' },
       { label: 'Fair use', href: '/copyright-acceptable-use' },
     ],
@@ -339,101 +274,20 @@ export default function LandingPage({
 
   useGSAP(() => {
     const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cleanupHover = null;
 
     if (!prefersReducedMotion) {
       gsap.fromTo(
-        ['.cursor-hero-container > *', wrapRef.current],
-        { y: 12, opacity: 0, willChange: 'transform, opacity' },
+        ['.sw-hero-copy > *', wrapRef.current],
+        { y: 8, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.45,
+          duration: 0.35,
           stagger: 0.05,
           ease: 'power2.out',
-          clearProps: 'opacity,transform,willChange'
+          clearProps: 'opacity,transform'
         }
       );
-
-      // Subtle spatial depth parallax for hero background field
-      gsap.to('.spatial-hero-field', {
-        yPercent: 16,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-
-      // Staggered ScrollTrigger entrances for card grids
-      const gridConfigs = [
-        { grid: '.cursor-platforms-grid', items: '.cursor-platform-tile' },
-        { grid: '.cursor-steps-grid', items: '.cursor-step-card' },
-        { grid: '.cursor-features-grid', items: '.cursor-feature-card' },
-        { grid: '.cursor-specs-grid', items: '.cursor-spec-card' }
-      ];
-      gridConfigs.forEach(({ grid, items }) => {
-        const gridEl = containerRef.current?.querySelector(grid);
-        const cardEls = gridEl ? Array.from(gridEl.querySelectorAll(items)) : [];
-        if (gridEl && cardEls.length > 0) {
-          gsap.fromTo(
-            cardEls,
-            { y: 18, opacity: 0, rotateX: 4, transformPerspective: 1000, willChange: 'transform, opacity' },
-            {
-              y: 0,
-              opacity: 1,
-              rotateX: 0,
-              duration: 0.55,
-              stagger: 0.1,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity,willChange',
-              scrollTrigger: {
-                trigger: gridEl,
-                start: 'top 86%',
-                once: true
-              }
-            }
-          );
-        }
-      });
-
-      // Smooth 3D perspective hover tilt (max ±4deg) on studio preview card
-      const cardEl = cardRef.current;
-      const canHover = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: hover)').matches;
-      if (cardEl && canHover) {
-        const handlePointerMove = (e) => {
-          const rect = cardEl.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-          gsap.to(cardEl, {
-            rotateY: nx * 4,
-            rotateX: -ny * 4,
-            transformPerspective: 1200,
-            duration: 0.35,
-            ease: 'power2.out',
-            overwrite: 'auto'
-          });
-        };
-        const handlePointerLeave = () => {
-          gsap.to(cardEl, {
-            rotateX: 0,
-            rotateY: 0,
-            duration: 0.5,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            overwrite: 'auto'
-          });
-        };
-        cardEl.addEventListener('pointermove', handlePointerMove);
-        cardEl.addEventListener('pointerleave', handlePointerLeave);
-        cleanupHover = () => {
-          cardEl.removeEventListener('pointermove', handlePointerMove);
-          cardEl.removeEventListener('pointerleave', handlePointerLeave);
-        };
-      }
     }
 
     if (knobRef.current && trackRef.current) {
@@ -447,10 +301,6 @@ export default function LandingPage({
         }
       });
     }
-
-    return () => {
-      if (cleanupHover) cleanupHover();
-    };
   }, { scope: containerRef });
 
   // Subtle waveform bar response when playing
@@ -485,26 +335,10 @@ export default function LandingPage({
   };
 
   const handleSelectTrack = (track) => {
-    const trackContainer = document.querySelector('.cursor-demo-tracks');
-    const state = trackContainer ? Flip.getState('.cursor-track-row') : null;
     demoAudioSynth.start(track, isMuted);
     setSelectedDemoTrack(track);
     setDemoProgress(0);
     setIsPlayingDemo(true);
-    if (state) {
-      requestAnimationFrame(() => {
-        Flip.from(state, {
-          duration: 0.35,
-          ease: "power2.out",
-          fade: true
-        });
-      });
-    }
-    // Smooth GSAP punch on track switch
-    gsap.fromTo('.cursor-vis-head', 
-      { opacity: 0, y: 8 }, 
-      { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
-    );
   };
 
   const formatSeconds = (sec) => {
@@ -574,7 +408,7 @@ export default function LandingPage({
             }}
             title="SonicWave - Back to Top"
           >
-            <CursorBrandLogo size={24} />
+            <BrandLogo size={24} />
             <span className="cursor-brand-title">SonicWave</span>
             <span className="cursor-nav-version-badge">v1.0.0</span>
           </a>
@@ -662,7 +496,7 @@ export default function LandingPage({
               id="nav-download-btn"
               aria-label="Download SonicWave"
             >
-              <Download size={14} strokeWidth={1.75} />
+              <Download size={14} strokeWidth={1.5} aria-hidden="true" />
               <span className="cursor-nav-download-text">Download</span>
             </button>
 
@@ -673,7 +507,7 @@ export default function LandingPage({
               aria-expanded={isMobileMenuOpen}
               aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             >
-              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {isMobileMenuOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
             </button>
           </div>
         </div>
@@ -769,7 +603,7 @@ export default function LandingPage({
                 onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadClick(e); }}
                 aria-label="Download SonicWave"
               >
-                <Download size={16} strokeWidth={1.75} />
+                <Download size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span>Download SonicWave</span>
               </button>
               <button
@@ -785,7 +619,7 @@ export default function LandingPage({
                 className="cursor-button-secondary cursor-mobile-download-btn"
                 onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadZip(e); }}
               >
-                <FolderArchive size={16} />
+                <FolderArchive size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span>Web Portable (.zip)</span>
               </button>
               <button
@@ -813,117 +647,86 @@ export default function LandingPage({
       <main id="main-content" tabIndex={-1} aria-label="SonicWave Product Overview">
 
       {/* =========================================================================
-          HERO SECTION (Left-aligned studio lead above interactive Studio window)
+          HERO SECTION (Asymmetric studio split above interactive Studio deck)
           ========================================================================= */}
-      <section className="cursor-hero-section" id="hero" style={{ position: 'relative', overflow: 'hidden' }}>
-        <div
-          className="spatial-hero-field"
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            pointerEvents: 'none',
-            zIndex: 0,
-            background: 'radial-gradient(ellipse 75% 55% at 50% -5%, rgba(34, 211, 238, 0.14), transparent 70%), radial-gradient(circle at 82% 35%, rgba(45, 212, 191, 0.08), transparent 50%)'
-          }}
-        />
-        <div className="cursor-hero-container" style={{ position: 'relative', zIndex: 1 }}>
-          <h1 className="cursor-display-xl">
-            Download audio and 1080p video locally, with a built-in studio player
-          </h1>
+      <section className="cursor-hero-section" id="hero">
+        <div className="cursor-hero-container">
+          <div className="sw-hero-split">
+            <div className="sw-hero-copy">
+              <h1 className="cursor-display-xl">
+                Extract 320 kbps audio and 1080p video locally
+              </h1>
 
-          <p className="cursor-body-lg">
-            Extract 320 kbps MP3, lossless FLAC, or 1080p MP4 from YouTube, Instagram, TikTok,
-            and 1,000+ sites on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}. Runs locally with embedded FFmpeg and zero ads.
-          </p>
+              <p className="cursor-body-lg">
+                Save MP3, lossless FLAC, 1080p MP4, and photo galleries from YouTube, Instagram,
+                TikTok, and 1,000+ sites on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}. Runs offline with embedded FFmpeg and zero ads.
+              </p>
 
-          <div className="cursor-hero-cta-row">
-            <button
-              type="button"
-              className="cursor-button-primary cursor-btn-lg cursor-btn-download-now"
-              onClick={handleDownloadClick}
-              id="hero-download-btn"
-              aria-label="Download SonicWave"
-            >
-              <Download size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>Download SonicWave</span>
-            </button>
+              <div className="cursor-hero-cta-row">
+                <button
+                  type="button"
+                  className="cursor-button-primary cursor-btn-lg cursor-btn-download-now"
+                  onClick={handleDownloadClick}
+                  id="hero-download-btn"
+                  aria-label="Download SonicWave"
+                >
+                  <Download size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <span>Download SonicWave</span>
+                </button>
 
-            <a
-              href="#how-it-works"
-              className="cursor-button-secondary cursor-btn-lg"
-              onClick={(e) => handleSmoothScroll(e, '#how-it-works')}
-              aria-label="View 3-step installation guide"
-            >
-              <Terminal size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>Installation guide</span>
-            </a>
-          </div>
+                <a
+                  href="#how-it-works"
+                  className="cursor-button-secondary cursor-btn-lg"
+                  onClick={(e) => handleSmoothScroll(e, '#how-it-works')}
+                  aria-label="View 3-step installation guide"
+                >
+                  <Terminal size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <span>Installation guide</span>
+                </a>
+              </div>
 
-          <div className="cursor-hero-sub-formats">
-            <span className="cursor-hero-format-detected">
-              <span className="cursor-status-dot" aria-hidden="true" />
-              {userPlatform === 'android' ? 'Detected Android' : userPlatform === 'mac' ? 'Detected macOS' : 'Detected Windows'}
-            </span>
-            <span className="cursor-hero-format-divider">&middot;</span>
-            <button type="button" className="cursor-hero-format-link" onClick={handleDownloadExe}>
-              <WindowsIcon size={13} /> Windows (.exe)
-            </button>
-            <span className="cursor-hero-format-divider">&middot;</span>
-            <button type="button" className="cursor-hero-format-link" onClick={handleDownloadZip}>
-              <FolderArchive size={13} /> Portable (.zip)
-            </button>
-            <span className="cursor-hero-format-divider">&middot;</span>
-            <button type="button" className="cursor-hero-format-link" onClick={handleDownloadApk}>
-              <AndroidIcon size={13} /> Android (.apk)
-            </button>
-            <span className="cursor-hero-format-divider">&middot;</span>
-            <button type="button" className="cursor-hero-format-link" onClick={handleDownloadMac}>
-              <AppleIcon size={13} /> macOS (.zip)
-            </button>
-          </div>
-
-          {/* Quiet hairline spec strip */}
-          <div className="cursor-trust-strip">
-            <div className="cursor-trust-cell">
-              <ShieldCheck size={15} strokeWidth={1.5} className="cursor-trust-icon" aria-hidden="true" />
-              <span>Zero ads or telemetry</span>
+              <div className="cursor-hero-sub-formats">
+                <span className="cursor-hero-format-detected">
+                  <span className="cursor-status-dot" aria-hidden="true" />
+                  {userPlatform === 'android' ? 'Detected Android' : userPlatform === 'mac' ? 'Detected macOS' : 'Detected Windows'}
+                </span>
+                <span className="cursor-hero-format-divider">&middot;</span>
+                <button type="button" className="cursor-hero-format-link" onClick={handleDownloadExe}>
+                  <WindowsIcon size={14} /> Windows (.exe)
+                </button>
+                <span className="cursor-hero-format-divider">&middot;</span>
+                <button type="button" className="cursor-hero-format-link" onClick={handleDownloadZip}>
+                  <FolderArchive size={14} strokeWidth={1.5} aria-hidden="true" /> Portable (.zip)
+                </button>
+                <span className="cursor-hero-format-divider">&middot;</span>
+                <button type="button" className="cursor-hero-format-link" onClick={handleDownloadApk}>
+                  <AndroidIcon size={14} /> Android (.apk)
+                </button>
+                <span className="cursor-hero-format-divider">&middot;</span>
+                <button type="button" className="cursor-hero-format-link" onClick={handleDownloadMac}>
+                  <AppleIcon size={14} /> macOS (.zip)
+                </button>
+              </div>
             </div>
-            <span className="cursor-trust-sep">&middot;</span>
-            <div className="cursor-trust-cell">
-              <Zap size={15} strokeWidth={1.5} className="cursor-trust-icon" aria-hidden="true" />
-              <span>16-stream parallel engine</span>
-            </div>
-            <span className="cursor-trust-sep">&middot;</span>
-            <div className="cursor-trust-cell">
-              <HardDrive size={15} strokeWidth={1.5} className="cursor-trust-icon" aria-hidden="true" />
-              <span>Runs 100% locally</span>
-            </div>
-            <span className="cursor-trust-sep">&middot;</span>
-            <div className="cursor-trust-cell">
-              <Music2 size={15} strokeWidth={1.5} className="cursor-trust-icon" aria-hidden="true" />
-              <span>320 kbps &amp; 1080p HD</span>
+
+            <div className="sw-hero-visual" aria-hidden="true">
+              <AudioGlyphField isPlaying={isPlayingDemo} />
             </div>
           </div>
         </div>
 
         {/* Interactive app preview window */}
-        <div className="cursor-product-panel-wrap" ref={wrapRef} style={{ position: 'relative', zIndex: 1 }}>
+        <div className="cursor-product-panel-wrap" ref={wrapRef}>
           <div className="cursor-product-screenshot-card" ref={cardRef} aria-label="SonicWave Desktop Software Preview">
             {/* Window title bar */}
             <div className="cursor-window-bar">
               <div className="cursor-window-left">
-                <div className="cursor-window-dots" aria-hidden="true">
-                  <span className="cursor-window-dot dot-red" />
-                  <span className="cursor-window-dot dot-yellow" />
-                  <span className="cursor-window-dot dot-green" />
-                </div>
-                <span className="cursor-window-title">SonicWave Studio · 16-stream engine</span>
+                <span className="cursor-status-dot-sm" aria-hidden="true" />
+                <span className="cursor-window-title">SonicWave Studio &middot; 16-stream local engine</span>
               </div>
               <div className="cursor-window-right">
                 <span className="cursor-mono-status">
-                  <span className="cursor-status-dot-sm" aria-hidden="true" />
-                  <span>Port 3001 · {selectedDemoTrack.quality} · 44.1 kHz</span>
+                  <span>Port 3001 &middot; {selectedDemoTrack.quality} &middot; 44.1 kHz</span>
                 </span>
               </div>
             </div>
@@ -933,13 +736,13 @@ export default function LandingPage({
               {/* Internal header bar */}
               <div className="cursor-preview-top-strip">
                 <div className="cursor-preview-status">
-                  <span className="cursor-accent-indicator" />
+                  <span className="cursor-accent-indicator" aria-hidden="true" />
                   <span>
                     {showcaseMode === 'carousel'
-                      ? 'Multi-slide Instagram carousels, Reddit galleries & X photos'
+                      ? '4-item gallery extraction'
                       : showcaseMode === 'android'
-                      ? 'Android 8.0+ Share Sheet -> 1-tap on-device extraction'
-                      : 'Real-time audio extraction & frequency analyzer'}
+                      ? 'Android Share Sheet pipeline'
+                      : 'Audio extraction & analyzer'}
                   </span>
                 </div>
                 <div className="cursor-showcase-controls">
@@ -951,7 +754,7 @@ export default function LandingPage({
                       className={`cursor-showcase-tab ${showcaseMode === 'audio' ? 'active' : ''}`}
                       onClick={() => setShowcaseMode('audio')}
                     >
-                      Studio Audio
+                      Studio audio
                     </button>
                     <button
                       type="button"
@@ -960,7 +763,7 @@ export default function LandingPage({
                       className={`cursor-showcase-tab ${showcaseMode === 'carousel' ? 'active' : ''}`}
                       onClick={() => setShowcaseMode('carousel')}
                     >
-                      Carousel &amp; Photos
+                      Carousel &amp; photos
                     </button>
                     <button
                       type="button"
@@ -969,27 +772,24 @@ export default function LandingPage({
                       className={`cursor-showcase-tab ${showcaseMode === 'android' ? 'active' : ''}`}
                       onClick={() => setShowcaseMode('android')}
                     >
-                      Android App
+                      Android app
                     </button>
                   </div>
                   <div className="cursor-preview-tags">
                     {showcaseMode === 'carousel' ? (
                       <>
-                        <span className="cursor-spec-tag active">ORIGINAL JPG/PNG</span>
-                        <span className="cursor-spec-tag">BATCH ZIP</span>
-                        <span className="cursor-spec-tag">1080P HD</span>
+                        <span className="cursor-spec-tag active">Original JPG/PNG</span>
+                        <span className="cursor-spec-tag">Batch ZIP</span>
                       </>
                     ) : showcaseMode === 'android' ? (
                       <>
                         <span className="cursor-spec-tag active">ARM64 APK</span>
-                        <span className="cursor-spec-tag">SHARE SHEET</span>
                         <span className="cursor-spec-tag">{PACKAGE_SPECS.androidApk.sizeLabel}</span>
                       </>
                     ) : (
                       <>
                         <span className="cursor-spec-tag active">320 kbps MP3</span>
                         <span className="cursor-spec-tag">FLAC 24-bit</span>
-                        <span className="cursor-spec-tag">1080p MP4</span>
                       </>
                     )}
                   </div>
@@ -1000,7 +800,7 @@ export default function LandingPage({
                 <div className="cursor-showcase-panel" role="tabpanel" aria-label="Carousel and photo extraction preview">
                   <div className="cursor-carousel-grid">
                     <div className="cursor-carousel-sidebar">
-                      <div className="cursor-micro-label">Detected Gallery Items (4 Slides)</div>
+                      <div className="cursor-micro-label">Detected gallery items (4 slides)</div>
                       {[
                         { idx: 0, label: 'Slide 01 • Studio Session.jpg', res: '1080 × 1350 • 1.8 MB' },
                         { idx: 1, label: 'Slide 02 • Gear Chain.jpg', res: '1080 × 1350 • 2.1 MB' },
@@ -1014,7 +814,7 @@ export default function LandingPage({
                           onClick={() => setSelectedCarouselSlide(slide.idx)}
                         >
                           <div className="cursor-track-icon">
-                            <span style={{ fontSize: 11, fontFamily: 'var(--cursor-font-mono)' }}>0{slide.idx + 1}</span>
+                            <span style={{ fontSize: 12, fontFamily: 'var(--cursor-font-mono)' }}>0{slide.idx + 1}</span>
                           </div>
                           <div className="cursor-track-details">
                             <span className="cursor-track-title">{slide.label}</span>
@@ -1028,17 +828,17 @@ export default function LandingPage({
                         <div>
                           <div className="cursor-vis-title">
                             {[
-                              'Instagram Carousel • Slide 01',
-                              'Instagram Carousel • Slide 02',
-                              'Reddit / X High-Res Photo • Slide 03',
-                              'Instagram Reel HD Clip • Slide 04'
+                              'Instagram Carousel · Slide 01',
+                              'Instagram Carousel · Slide 02',
+                              'Reddit / X High-Res Photo · Slide 03',
+                              'Instagram Reel HD Clip · Slide 04'
                             ][selectedCarouselSlide]}
                           </div>
                           <div className="cursor-vis-sub">
-                            Zero watermark • EXIF preserved • One-click individual save or full gallery ZIP archive
+                            Zero watermark · EXIF preserved · Individual save or gallery ZIP archive
                           </div>
                         </div>
-                        <span className="cursor-vis-badge">BATCH ZIP READY</span>
+                        <span className="cursor-vis-badge">Batch ZIP ready</span>
                       </div>
                       <div className="cursor-carousel-stage">
                         {[0, 1, 2, 3].map((idx) => (
@@ -1050,14 +850,14 @@ export default function LandingPage({
                           >
                             <span className="cursor-carousel-card-num">0{idx + 1}</span>
                             <span className="cursor-carousel-card-kind">
-                              {idx === 3 ? '1080p MP4' : 'Original Photo'}
+                              {idx === 3 ? '1080p MP4' : 'Original photo'}
                             </span>
                           </button>
                         ))}
                       </div>
                       <div className="cursor-controls-row">
-                        <span className="cursor-mono-time">instagram.com/p/C9xSonicWave • 4 items extracted</span>
-                        <span className="cursor-spec-tag active">Save All (.zip)</span>
+                        <span className="cursor-mono-time">instagram.com/p/C9xSonicWave · 4 items</span>
+                        <span className="cursor-spec-tag active">Save all (.zip)</span>
                       </div>
                     </div>
                   </div>
@@ -1070,12 +870,12 @@ export default function LandingPage({
                     <div className="cursor-visualizer-surface">
                       <div className="cursor-vis-head">
                         <div>
-                          <div className="cursor-vis-title">On-Device Android Share Sheet Pipeline</div>
+                          <div className="cursor-vis-title">On-device Android Share Sheet pipeline</div>
                           <div className="cursor-vis-sub">
-                            Tap Share in YouTube, Instagram, X, or TikTok &rarr; pick SonicWave &rarr; saved offline to Music/Downloads
+                            Tap Share in YouTube, Instagram, X, or TikTok &rarr; pick SonicWave &rarr; saved to Downloads
                           </div>
                         </div>
-                        <span className="cursor-vis-badge">ANDROID 8.0–15</span>
+                        <span className="cursor-vis-badge">Android 8.0–15</span>
                       </div>
                       <div className="cursor-android-steps">
                         <div className="cursor-android-step">
@@ -1093,7 +893,7 @@ export default function LandingPage({
                       </div>
                     </div>
                     <div className="cursor-visualizer-surface cursor-mobile-sheet-mock">
-                      <div className="cursor-micro-label">Android Share Intent</div>
+                      <div className="cursor-micro-label">Android share intent</div>
                       <div className="cursor-mobile-sheet-card">
                         <div className="cursor-track-title">SonicWave Converter</div>
                         <div className="cursor-track-artist">URL detected &bull; Ready to extract</div>
@@ -1106,10 +906,11 @@ export default function LandingPage({
                       <a
                         href="/SonicWave.apk"
                         download="SonicWave.apk"
-                        className="cursor-btn-primary"
+                        className="cursor-button-primary"
                         style={{ justifyContent: 'center', marginTop: 'auto' }}
                       >
-                        Download Signed APK ({PACKAGE_SPECS.androidApk.sizeLabel})
+                        <Download size={14} strokeWidth={1.5} aria-hidden="true" />
+                        <span>Download APK ({PACKAGE_SPECS.androidApk.sizeLabel})</span>
                       </a>
                     </div>
                   </div>
@@ -1131,7 +932,7 @@ export default function LandingPage({
                       aria-label={`Audition sample preset: ${t.title} by ${t.artist} (${t.quality})`}
                     >
                       <div className="cursor-track-icon">
-                        {t.format === 'MP4' ? <Video size={13} aria-hidden="true" /> : <Music2 size={13} aria-hidden="true" />}
+                        {t.format === 'MP4' ? <Video size={14} strokeWidth={1.5} aria-hidden="true" /> : <Music2 size={14} strokeWidth={1.5} aria-hidden="true" />}
                       </div>
                       <div className="cursor-track-details">
                         <span className="cursor-track-title">{t.title}</span>
@@ -1171,7 +972,7 @@ export default function LandingPage({
                           className={`cursor-waveform-col ${isActive ? 'active' : ''}`}
                           style={{
                             height: `${animatedHeight}%`,
-                            transition: 'height 0.18s var(--ease-hover)'
+                            transition: 'height 160ms var(--cursor-ease)'
                           }}
                           aria-hidden="true"
                         />
@@ -1284,7 +1085,7 @@ export default function LandingPage({
           </div>
 
           <div className="cursor-callout-panel">
-            <Zap size={15} className="cursor-accent-icon" />
+            <Zap size={16} strokeWidth={1.5} className="cursor-accent-icon" aria-hidden="true" />
             <span>
               Supports YouTube Shorts, 4K, Playlists, Instagram Reels, TikTok Sounds, Twitter/X Clips, Facebook, SoundCloud Sets, Vimeo, and Reddit video track fusion with zero cloud proxies.
             </span>
@@ -1308,7 +1109,7 @@ export default function LandingPage({
             </p>
 
             {/* Platform switcher tabs */}
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px', background: 'var(--cursor-surface-1)', border: '1px solid var(--cursor-hairline)', borderRadius: '10px', marginTop: '16px', flexWrap: 'wrap' }}>
+            <div className="cursor-setup-tabs">
               {[
                 { id: 'win', label: 'Windows (start.bat)', Icon: WindowsIcon },
                 { id: 'mac', label: 'macOS (start.sh)', Icon: AppleIcon },
@@ -1320,22 +1121,9 @@ export default function LandingPage({
                     key={id}
                     type="button"
                     onClick={() => setSetupTab(id)}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '6px 14px',
-                      borderRadius: '7px',
-                      border: 'none',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease',
-                      background: active ? '#22d3ee' : 'transparent',
-                      color: active ? '#041016' : 'var(--cursor-ink-muted)'
-                    }}
+                    className={`cursor-setup-tab ${active ? 'active' : ''}`}
                   >
-                    <Icon size={13} />
+                    <Icon size={14} />
                     <span>{label}</span>
                   </button>
                 );
@@ -1350,23 +1138,23 @@ export default function LandingPage({
                 <div className="cursor-step-header">
                   <div className="cursor-step-index">01</div>
                   <div className="cursor-step-icon-badge">
-                    <Download size={15} className="step-icon-download" aria-hidden="true" />
+                    <Download size={16} strokeWidth={1.5} className="step-icon-download" aria-hidden="true" />
                   </div>
                 </div>
                 <h3 className="cursor-card-title">{setupTab === 'android' ? 'Download APK' : 'Download & extract'}</h3>
                 <p className="cursor-card-body">
                   {setupTab === 'android'
-                    ? 'Download the standalone SonicWave.apk directly to your Android device and tap Install (enable "Allow unknown apps" if prompted).'
+                    ? 'Download SonicWave.apk directly to your Android device and tap Install (enable unknown sources if prompted).'
                     : setupTab === 'mac'
-                    ? 'Download the lightweight SonicWave macOS ZIP package and extract it to any directory or your Applications folder.'
-                    : 'Download the lightweight SonicWave Windows ZIP package or Custom Installer and extract it to any directory.'}
+                    ? 'Download the SonicWave macOS ZIP package and extract it to your Applications or home folder.'
+                    : 'Download the SonicWave Windows ZIP package or Custom Installer and extract it to any folder.'}
                 </p>
                 <div className="cursor-mono-snippet" title={setupTab === 'android' ? 'Android APK installer' : setupTab === 'mac' ? 'macOS portable zip archive' : 'Windows portable zip archive'}>
                   <div className="cursor-snippet-left">
-                    <FolderArchive size={13} className="cursor-snippet-icon" aria-hidden="true" />
-                    <code>{setupTab === 'android' ? 'SonicWave.apk : On-Device' : setupTab === 'mac' ? 'SonicWave-v1.0.0-macOS.zip' : 'SonicWave-v1.0.0-Windows.zip'}</code>
+                    <FolderArchive size={14} strokeWidth={1.5} className="cursor-snippet-icon" aria-hidden="true" />
+                    <code>{setupTab === 'android' ? 'SonicWave.apk' : setupTab === 'mac' ? 'SonicWave-v1.0.0-macOS.zip' : 'SonicWave-v1.0.0-Windows.zip'}</code>
                   </div>
-                  <span className="cursor-snippet-tag">{setupTab === 'android' ? `${PACKAGE_SPECS.androidApk.sizeLabel} APK` : setupTab === 'mac' ? PACKAGE_SPECS.macZip.sizeLabel : PACKAGE_SPECS.windowsZip.sizeLabel}</span>
+                  <span className="cursor-snippet-tag">{setupTab === 'android' ? PACKAGE_SPECS.androidApk.sizeLabel : setupTab === 'mac' ? PACKAGE_SPECS.macZip.sizeLabel : PACKAGE_SPECS.windowsZip.sizeLabel}</span>
                 </div>
               </div>
 
@@ -1375,26 +1163,25 @@ export default function LandingPage({
                 <div className="cursor-step-header">
                   <div className="cursor-step-index">02</div>
                   <div className="cursor-step-icon-badge">
-                    <Terminal size={15} className="step-icon-terminal" aria-hidden="true" />
+                    <Terminal size={16} strokeWidth={1.5} className="step-icon-terminal" aria-hidden="true" />
                   </div>
                 </div>
-                <h3 className="cursor-card-title">{setupTab === 'android' ? 'Share or Paste URL' : setupTab === 'mac' ? 'Run start.sh' : 'Launch start.bat'}</h3>
+                <h3 className="cursor-card-title">{setupTab === 'android' ? 'Share or paste link' : setupTab === 'mac' ? 'Run start.sh' : 'Launch start.bat'}</h3>
                 <p className="cursor-card-body">
                   {setupTab === 'android' ? (
-                    <>Tap <strong>Share</strong> inside YouTube, Instagram, or TikTok and pick <strong>SonicWave</strong>, or paste any video link directly into the app.</>
+                    <>Tap <strong>Share</strong> inside YouTube, Instagram, or TikTok and pick <strong>SonicWave</strong>, or paste any link in the app.</>
                   ) : setupTab === 'mac' ? (
-                    <>Open Terminal in the extracted folder and run <strong>./start.sh</strong>. The launcher boots the server, provisions yt-dlp &amp; FFmpeg, and launches the app.</>
+                    <>Open Terminal in the extracted folder and run <strong>./start.sh</strong> to verify yt-dlp &amp; FFmpeg and open the app.</>
                   ) : (
-                    <>Double-click <strong>start.bat</strong>. The launcher boots the local server, provisions yt-dlp &amp; FFmpeg executables, and launches the desktop interface.</>
+                    <>Double-click <strong>start.bat</strong>. The launcher boots the local server, fetches yt-dlp &amp; FFmpeg, and opens the studio.</>
                   )}
                 </p>
                 <div className="cursor-mono-snippet" title={setupTab === 'android' ? 'System Share Sheet' : 'Self-bootstrapping script'}>
                   <div className="cursor-snippet-left">
-                    <Terminal size={13} className="cursor-snippet-icon" aria-hidden="true" />
-                    <code>{setupTab === 'android' ? 'ACTION_SEND : Share Sheet' : setupTab === 'mac' ? './start.sh : auto-bootstraps' : '.\\start.bat : auto-bootstraps'}</code>
-                    <span className="cursor-cursor-blink">_</span>
+                    <Terminal size={14} strokeWidth={1.5} className="cursor-snippet-icon" aria-hidden="true" />
+                    <code>{setupTab === 'android' ? 'ACTION_SEND · Share sheet' : setupTab === 'mac' ? './start.sh' : '.\\start.bat'}</code>
                   </div>
-                  <span className="cursor-snippet-tag status-live">READY</span>
+                  <span className="cursor-snippet-tag status-live">Auto-setup</span>
                 </div>
               </div>
 
@@ -1403,14 +1190,14 @@ export default function LandingPage({
                 <div className="cursor-step-header">
                   <div className="cursor-step-index">03</div>
                   <div className="cursor-step-icon-badge">
-                    <Music2 size={15} className="step-icon-music" aria-hidden="true" />
+                    <Music2 size={16} strokeWidth={1.5} className="step-icon-music" aria-hidden="true" />
                   </div>
                 </div>
-                <h3 className="cursor-card-title">{setupTab === 'android' ? 'Convert On-Device' : 'Convert and stream'}</h3>
+                <h3 className="cursor-card-title">{setupTab === 'android' ? 'Convert on-device' : 'Convert and stream'}</h3>
                 <p className="cursor-card-body">
                   {setupTab === 'android'
-                    ? 'Embedded yt-dlp & FFmpeg extract 320 kbps MP3 or 1080p MP4 directly on your phone hardware into Downloads/SonicWave/.'
-                    : 'Paste any social media URL. Convert to 320 kbps MP3 or 1080p MP4 with 16-stream parallel acceleration, stream in-browser, and save directly to disk.'}
+                    ? 'Embedded yt-dlp & FFmpeg save 320 kbps MP3 or 1080p MP4 directly into Downloads/SonicWave/.'
+                    : 'Paste any media URL, pick 320 kbps MP3 or 1080p MP4 with 16-stream downloads, preview locally, and save to disk.'}
                 </p>
                 <div className="cursor-mono-snippet" title="Supported audio and video codecs">
                   <div className="cursor-snippet-formats">
@@ -1419,11 +1206,6 @@ export default function LandingPage({
                     <span className="format-chip">WAV</span>
                     <span className="format-chip">FLAC</span>
                     <span className="format-chip">M4A</span>
-                  </div>
-                  <div className="cursor-snippet-eq" aria-hidden="true">
-                    <span className="seq-bar b1" />
-                    <span className="seq-bar b2" />
-                    <span className="seq-bar b3" />
                   </div>
                 </div>
               </div>
@@ -1448,62 +1230,74 @@ export default function LandingPage({
           <div className="cursor-features-grid">
             <div className="cursor-feature-card">
               <div className="cursor-card-icon-box">
-                <Zap size={18} strokeWidth={1.5} />
+                <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="cursor-card-title">16-stream parallel download</h3>
-              <p className="cursor-card-body">
-                Splits downloads across 16 parallel TCP connections to bypass single-stream server throttling on long tracks and mixes.
-              </p>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">16-stream parallel download</h3>
+                <p className="cursor-card-body">
+                  Splits downloads across 16 parallel TCP connections to bypass single-stream throttling on long tracks and mixes.
+                </p>
+              </div>
             </div>
 
             <div className="cursor-feature-card">
               <div className="cursor-card-icon-box">
-                <Music2 size={18} strokeWidth={1.5} />
+                <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="cursor-card-title">True 320 kbps and lossless audio</h3>
-              <p className="cursor-card-body">
-                No fake upscaling. Extract genuine 320 kbps CBR/VBR MP3, or export uncompressed WAV and lossless FLAC.
-              </p>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">True 320 kbps and lossless audio</h3>
+                <p className="cursor-card-body">
+                  No fake upscaling. Extract genuine 320 kbps CBR/VBR MP3, or export uncompressed WAV and lossless FLAC.
+                </p>
+              </div>
             </div>
 
             <div className="cursor-feature-card">
               <div className="cursor-card-icon-box">
-                <Video size={18} strokeWidth={1.5} />
+                <Video size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="cursor-card-title">1080p Full HD video merge</h3>
-              <p className="cursor-card-body">
-                Downloads the highest video stream and muxes it with stereo audio via local FFmpeg.
-              </p>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">1080p Full HD video merge</h3>
+                <p className="cursor-card-body">
+                  Downloads the highest video stream and muxes it with stereo audio via local FFmpeg.
+                </p>
+              </div>
             </div>
 
             <div className="cursor-feature-card">
               <div className="cursor-card-icon-box">
-                <ShieldCheck size={18} strokeWidth={1.5} />
+                <ShieldCheck size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="cursor-card-title">100% local, zero telemetry</h3>
-              <p className="cursor-card-body">
-                No third-party servers between you and the source. All extraction, conversion, and tagging happen on your device.
-              </p>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Local execution, zero telemetry</h3>
+                <p className="cursor-card-body">
+                  No third-party servers between you and the source. Extraction, conversion, and tagging happen on your device.
+                </p>
+              </div>
             </div>
 
             <div className="cursor-feature-card">
               <div className="cursor-card-icon-box">
-                <Tag size={18} strokeWidth={1.5} />
+                <Tag size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="cursor-card-title">Automatic ID3 tags and cover art</h3>
-              <p className="cursor-card-body">
-                Every converted track embeds title, artist, and high-resolution cover artwork directly into the audio file.
-              </p>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Automatic ID3 tags and cover art</h3>
+                <p className="cursor-card-body">
+                  Every converted track embeds title, artist, and high-resolution cover artwork directly into the audio file.
+                </p>
+              </div>
             </div>
 
             <div className="cursor-feature-card">
               <div className="cursor-card-icon-box">
-                <Play size={18} strokeWidth={1.5} />
+                <Play size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <h3 className="cursor-card-title">Studio player and local library</h3>
-              <p className="cursor-card-body">
-                Audition converted tracks in the docked player with waveform playback, local history, and 1-click re-downloading.
-              </p>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Studio player and local library</h3>
+                <p className="cursor-card-body">
+                  Audition converted tracks in the docked player with waveform playback, local history, and 1-click saving.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -1539,8 +1333,8 @@ export default function LandingPage({
                   </td>
                   <td className="td-sonic">
                     <div className="status-cell good">
-                      <CheckCircle2 size={16} />
-                      <span>16-Stream parallel turbo (Instant)</span>
+                      <CheckCircle2 size={16} strokeWidth={1.5} />
+                      <span>16-stream parallel download</span>
                     </div>
                   </td>
                   <td className="td-others">
@@ -1735,7 +1529,7 @@ export default function LandingPage({
                 id="bottom-download-btn"
                 aria-label="Download SonicWave"
               >
-                <Download size={16} strokeWidth={1.75} aria-hidden="true" />
+                <Download size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span>Download SonicWave</span>
               </button>
             </div>
@@ -1771,14 +1565,14 @@ export default function LandingPage({
       <HalftoneWordmarkFooter
         wordmark="sonicwave"
         label="SonicWave Media"
-        meta="©2026 · Windows, Android & macOS · 16x Turbo"
+        meta="©2026 · Windows, Android & macOS · 16-stream local"
         columns={FOOTER_COLUMNS}
         backToTop={true}
         height="560px"
-        crop={0.2}
+        crop={0.04}
         dotGap={6}
         radius={85}
-        grain={0.4}
+        grain={0.35}
         preset="night"
         onNavigate={(href) => {
           if (href === '/SonicWave-Custom-Installer.exe') {
@@ -1805,9 +1599,9 @@ export default function LandingPage({
           }
         }}
         palette={{
-          background: '#05070d',
-          ink: '#f1f5f9',
-          warm: '#22d3ee',
+          background: '#0f0f10',
+          ink: '#ededed',
+          warm: '#1ed760',
         }}
       />
 

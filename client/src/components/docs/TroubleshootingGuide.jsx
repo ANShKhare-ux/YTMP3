@@ -1,18 +1,6 @@
 import React from 'react';
 import DocsLayout from './DocsLayout';
 import { useDocumentMetadata } from '../legal/useDocumentMetadata';
-import {
-  AlertTriangle,
-  Terminal,
-  CheckCircle2,
-  RefreshCw,
-  HelpCircle,
-  ExternalLink,
-  ShieldCheck,
-  Zap,
-  Server,
-  Key
-} from 'lucide-react';
 
 export default function TroubleshootingGuide({ onNavigate }) {
   useDocumentMetadata({
@@ -48,7 +36,7 @@ export default function TroubleshootingGuide({ onNavigate }) {
       {/* Issue 1: SmartScreen */}
       <section className="legal-section">
         <h2>1. &ldquo;Windows protected your PC&rdquo; (Microsoft Defender SmartScreen)</h2>
-        <div className="legal-callout-card" style={{ borderLeftColor: '#22d3ee', background: 'rgba(15, 23, 42, 0.56)' }}>
+        <div className="legal-callout-card">
           <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
             <strong>Symptom:</strong> A blue dialog appears when double-clicking <code>start.bat</code> or launching binaries on Windows 10 or Windows 11.
           </p>
@@ -67,7 +55,7 @@ export default function TroubleshootingGuide({ onNavigate }) {
       {/* Issue 2: Extraction Failed / Bot Checks */}
       <section className="legal-section">
         <h2>2. &ldquo;Extraction Failed&rdquo; or &ldquo;Sign in to confirm you&apos;re not a bot&rdquo;</h2>
-        <div className="legal-callout-card" style={{ borderLeftColor: '#ef4444', background: 'rgba(239, 68, 68, 0.10)' }}>
+        <div className="legal-callout-card" style={{ borderLeftColor: 'var(--cursor-semantic-danger)' }}>
           <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
             <strong>Symptom:</strong> Pasting a media link results in an immediate red error stating extraction failed, or the console shows <code>HTTP 403 Forbidden</code> or <code>Sign in to confirm you&apos;re not a bot</code>.
           </p>
@@ -99,7 +87,7 @@ export default function TroubleshootingGuide({ onNavigate }) {
       {/* Issue 3: Missing Binaries */}
       <section className="legal-section">
         <h2>3. Local FFmpeg or yt-dlp Binary Missing or Corrupt</h2>
-        <div className="legal-callout-card" style={{ borderLeftColor: '#22d3ee', background: 'rgba(34, 211, 238, 0.08)' }}>
+        <div className="legal-callout-card">
           <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
             <strong>Symptom:</strong> The terminal reports <code>yt-dlp not found</code> or <code>ffmpeg conversion failed: spawn ENOENT</code>.
           </p>
@@ -118,7 +106,7 @@ export default function TroubleshootingGuide({ onNavigate }) {
       {/* Issue 4: Port Conflicts */}
       <section className="legal-section">
         <h2>4. Port Conflict (&ldquo;EADDRINUSE: address already in use :::3001&rdquo;)</h2>
-        <div className="legal-callout-card" style={{ borderLeftColor: '#22d3ee', background: 'rgba(15, 23, 42, 0.56)' }}>
+        <div className="legal-callout-card">
           <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
             <strong>Symptom:</strong> The terminal window closes immediately upon launch or prints <code>Error: listen EADDRINUSE: address already in use :::3001</code>.
           </p>
@@ -130,8 +118,8 @@ export default function TroubleshootingGuide({ onNavigate }) {
         <ol>
           <li>Open Windows PowerShell.</li>
           <li>Run the following command to terminate any lingering Node.js tasks:
-            <pre style={{ background: '#0b1220', color: '#f1f5f9', padding: '12px 16px', borderRadius: 6, fontSize: 13, fontFamily: 'var(--cursor-font-mono, monospace)', border: '1px solid rgba(255, 255, 255, 0.12)', margin: '10px 0', overflowX: 'auto' }}>
-              <code style={{ color: '#f1f5f9', background: 'transparent' }}>Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force</code>
+            <pre style={{ backgroundColor: 'var(--cursor-canvas-deep)', color: 'var(--cursor-ink)', padding: '12px 16px', borderRadius: 8, fontSize: 13, fontFamily: 'var(--cursor-font-mono)', border: '1px solid var(--cursor-hairline)', margin: '8px 0', overflowX: 'auto' }}>
+              <code style={{ color: 'var(--cursor-ink)', background: 'transparent' }}>Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force</code>
             </pre>
           </li>
           <li>Relaunch <code>start.bat</code>.</li>
@@ -155,9 +143,9 @@ export default function TroubleshootingGuide({ onNavigate }) {
       {/* Issue 6: Android APK Sideloading & Installation */}
       <section className="legal-section">
         <h2>6. Android Sideloading: &ldquo;Install Unknown Apps&rdquo; &amp; Package Validation</h2>
-        <div className="legal-callout-card" style={{ borderLeftColor: 'var(--cursor-semantic-success, #2dd4bf)', background: 'rgba(45, 212, 191, 0.08)' }}>
+        <div className="legal-callout-card">
           <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
-            <strong>Symptom:</strong> Android displays <em>&ldquo;For your security, your phone is not allowed to install unknown apps from this source&rdquo;</em>, Google Play Protect warning, or <em>&ldquo;App not installed as package appears to be invalid&rdquo;</em>.
+            <strong>Symptom:</strong> Android displays &ldquo;For your security, your phone is not allowed to install unknown apps from this source&rdquo;, a Google Play Protect warning, or &ldquo;App not installed as package appears to be invalid&rdquo;.
           </p>
         </div>
         <p>
@@ -170,7 +158,7 @@ export default function TroubleshootingGuide({ onNavigate }) {
             <strong>Allow from this source:</strong> When downloading via Chrome, Samsung Internet, or opening from Files, tap <strong>Settings</strong> on the prompt and toggle on <strong>&ldquo;Allow from this source&rdquo;</strong>. Tap Back and continue installation.
           </li>
           <li>
-            <strong>Play Protect Prompt:</strong> If Play Protect shows <em>&ldquo;Unrecognized App&rdquo;</em>, tap <strong>&ldquo;More details&rdquo;</strong> then <strong>&ldquo;Install anyway&rdquo;</strong>. SonicWave is 100% open-source and signed with the official SonicWave release certificate.
+            <strong>Play Protect Prompt:</strong> If Play Protect shows &ldquo;Unrecognized App&rdquo;, tap <strong>&ldquo;More details&rdquo;</strong> then <strong>&ldquo;Install anyway&rdquo;</strong>. SonicWave is open-source and signed with the official SonicWave release certificate.
           </li>
           <li>
             <strong>Device Architecture (ARM64-v8a):</strong> SonicWave targets modern 64-bit ARM Android devices running Android 8.0 through Android 14+. Ensure your device runs a 64-bit CPU (standard on 99%+ of smartphones made since 2018).

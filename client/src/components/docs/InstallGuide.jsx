@@ -2,20 +2,14 @@ import React, { useState } from 'react';
 import DocsLayout from './DocsLayout';
 import DownloadSuccessModal, { triggerZipDownload, triggerExeDownload, triggerMacZipDownload, triggerApkDownload } from '../DownloadSuccessModal';
 import { useDocumentMetadata } from '../legal/useDocumentMetadata';
+import { PACKAGE_SPECS } from '../../utils/packageSpecs';
 import {
   Download,
   Terminal,
-  ShieldCheck,
   AlertTriangle,
-  CheckCircle2,
-  FolderArchive,
   HardDrive,
   Cpu,
-  Monitor,
-  ExternalLink,
-  ArrowRight,
-  HelpCircle,
-  Smartphone
+  Monitor
 } from 'lucide-react';
 
 export default function InstallGuide({ onNavigate }) {
@@ -46,7 +40,7 @@ export default function InstallGuide({ onNavigate }) {
           SonicWave is distributed as a clean, portable Windows archive that runs locally on your PC. It does not write to the Windows Registry, does not bundle third-party adware, and requires no administrative privileges to extract and run.
         </p>
         <ul className="legal-summary-points">
-          <li><strong>Distribution package:</strong> Standalone portable ZIP archive (1.49 MB) or custom EXE installer (1.56 MB).</li>
+          <li><strong>Distribution package:</strong> Standalone portable ZIP archive ({PACKAGE_SPECS.windowsZip.sizeLabel}) or custom EXE installer ({PACKAGE_SPECS.windowsExe.sizeLabel}).</li>
           <li><strong>Self-bootstrapping engine:</strong> Automatically verifies and provisions local <code>yt-dlp</code> and <code>ffmpeg</code> binaries on first run.</li>
           <li><strong>Zero registry pollution:</strong> Simply delete the folder when you wish to remove it.</li>
         </ul>
@@ -68,8 +62,8 @@ export default function InstallGuide({ onNavigate }) {
             <p>
               <strong>Windows:</strong> Windows 11 (64-bit), Windows 10 (64-bit, Version 1903 or later).<br />
               <strong>macOS:</strong> macOS 12+ Monterey, Ventura, Sonoma, Sequoia (Apple Silicon M1/M2/M3/M4 &amp; Intel x64).<br />
-              <strong>Android:</strong> Android 8.0 (Oreo) or later &mdash; fully standalone, zero PC required.<br />
-              <em>Note: 32-bit (x86) legacy Windows editions are not supported.</em>
+              <strong>Android:</strong> Android 8.0 (Oreo) or later &mdash; standalone, no PC required.<br />
+              32-bit (x86) legacy Windows editions are not supported.
             </p>
           </div>
 
@@ -115,17 +109,16 @@ export default function InstallGuide({ onNavigate }) {
         </p>
 
         {/* Method 1: Custom GUI Installer */}
-        <div className="legal-card-box" style={{ marginBottom: 24, border: '1px solid rgba(34, 211, 238, 0.35)', background: 'var(--cursor-surface-1, rgba(15, 23, 42, 0.56))', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
+        <div className="legal-card-box" style={{ marginBottom: 24, border: '1px solid var(--cursor-primary)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ background: 'var(--cursor-primary, #22d3ee)', color: '#041016', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.04em' }}>RECOMMENDED</span>
+              <span style={{ color: 'var(--cursor-primary-text)', fontFamily: 'var(--cursor-font-mono)', fontSize: 12, fontWeight: 500 }}>Recommended</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 1: Custom Native GUI Installer (.exe)</h3>
             </div>
             <a
               href="/SonicWave-Custom-Installer.exe"
               download="SonicWave-Custom-Installer.exe"
               className="cursor-button-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', color: '#041016', background: 'var(--cursor-primary, #22d3ee)', fontWeight: 600, fontSize: 13 }}
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('exe');
@@ -133,7 +126,7 @@ export default function InstallGuide({ onNavigate }) {
                 setIsDownloadSuccessOpen(true);
               }}
             >
-              <Download size={14} /> Download Windows Native Installer (.exe)
+              <Download size={14} strokeWidth={1.5} /> Download Windows Native Installer (.exe)
             </a>
           </div>
           <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
@@ -169,7 +162,7 @@ export default function InstallGuide({ onNavigate }) {
                   setIsDownloadSuccessOpen(true);
                 }}
               >
-                <Download size={14} /> Download SonicWave v1.0.0 for Windows (.zip) &mdash; 1.49 MB
+                <Download size={14} strokeWidth={1.5} /> Download SonicWave v1.0.0 for Windows (.zip) &mdash; {PACKAGE_SPECS.windowsZip.sizeLabel}
               </a>
             </div>
           </li>
@@ -197,17 +190,16 @@ export default function InstallGuide({ onNavigate }) {
         </ol>
 
         {/* Method 3: macOS Standalone Package */}
-        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid var(--cursor-hairline-strong, rgba(255, 255, 255, 0.18))', background: 'var(--cursor-surface-1, rgba(15, 23, 42, 0.56))', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
+        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid var(--cursor-hairline-strong)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ background: 'rgba(30, 41, 59, 0.85)', color: '#f1f5f9', border: '1px solid rgba(255, 255, 255, 0.14)', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.04em' }}>MACOS</span>
+              <span style={{ color: 'var(--cursor-ink-subtle)', fontFamily: 'var(--cursor-font-mono)', fontSize: 12 }}>macOS</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 3: macOS Standalone Package (.zip with start.sh)</h3>
             </div>
             <a
               href="/SonicWave-v1.0.0-macOS.zip"
               download="SonicWave-v1.0.0-macOS.zip"
               className="cursor-button-secondary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', fontWeight: 600, fontSize: 13 }}
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('mac');
@@ -215,7 +207,7 @@ export default function InstallGuide({ onNavigate }) {
                 setIsDownloadSuccessOpen(true);
               }}
             >
-              <Download size={14} /> Download SonicWave for macOS (.zip) &mdash; 1.49 MB
+              <Download size={14} strokeWidth={1.5} /> Download SonicWave for macOS (.zip) &mdash; {PACKAGE_SPECS.macZip.sizeLabel}
             </a>
           </div>
           <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
@@ -225,7 +217,7 @@ export default function InstallGuide({ onNavigate }) {
             <li><strong>Download &amp; Unzip:</strong> Download <code>SonicWave-v1.0.0-macOS.zip</code> and double-click to unzip it into your Applications or user folder.</li>
             <li><strong>Open Terminal:</strong> Right-click the extracted <code>SonicWave</code> folder and select <strong>New Terminal at Folder</strong> (or navigate with <code>cd ~/Downloads/SonicWave</code>).</li>
             <li><strong>Launch start.sh:</strong> Make the script executable and launch by running:
-              <div style={{ margin: '8px 0', padding: '10px 14px', background: '#0b1220', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: 6, fontFamily: 'var(--cursor-font-mono, monospace)', fontSize: 13, color: '#f1f5f9' }}>
+              <div style={{ margin: '8px 0', padding: '12px 16px', backgroundColor: 'var(--cursor-canvas-deep)', border: '1px solid var(--cursor-hairline)', borderRadius: 8, fontFamily: 'var(--cursor-font-mono)', fontSize: 13, color: 'var(--cursor-ink)' }}>
                 chmod +x start.sh &amp;&amp; ./start.sh
               </div>
               The launcher verifies Node.js, auto-provisions yt-dlp &amp; FFmpeg for macOS, and launches the interface.
@@ -235,17 +227,16 @@ export default function InstallGuide({ onNavigate }) {
         </div>
 
         {/* Method 4: Android Standalone App (.apk) */}
-        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid var(--cursor-hairline-strong, rgba(255, 255, 255, 0.18))', background: 'var(--cursor-surface-1, rgba(15, 23, 42, 0.56))', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
+        <div className="legal-card-box" style={{ marginTop: 24, border: '1px solid var(--cursor-hairline-strong)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ background: 'rgba(30, 41, 59, 0.85)', color: '#f1f5f9', border: '1px solid rgba(255, 255, 255, 0.14)', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.04em' }}>ANDROID ONLY</span>
+              <span style={{ color: 'var(--cursor-ink-subtle)', fontFamily: 'var(--cursor-font-mono)', fontSize: 12 }}>Android</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 4: Android Standalone App (.apk)</h3>
             </div>
             <a
               href="/SonicWave.apk"
               download="SonicWave.apk"
               className="cursor-button-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', color: '#041016', background: 'var(--cursor-primary, #22d3ee)', fontWeight: 600, fontSize: 13 }}
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('apk');
@@ -253,7 +244,7 @@ export default function InstallGuide({ onNavigate }) {
                 setIsDownloadSuccessOpen(true);
               }}
             >
-              <Download size={14} /> Download SonicWave for Android (.apk) &mdash; Standalone
+              <Download size={14} strokeWidth={1.5} /> Download SonicWave for Android (.apk) &mdash; {PACKAGE_SPECS.androidApk.sizeLabel}
             </a>
           </div>
           <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
@@ -280,9 +271,9 @@ export default function InstallGuide({ onNavigate }) {
           When double-clicking <code>start.bat</code> or running binaries for the first time on Windows 10 or 11, you may encounter a blue Microsoft Defender SmartScreen popup stating:
         </p>
 
-        <div className="legal-callout-card" style={{ borderLeftColor: 'var(--cursor-primary, #22d3ee)', background: 'rgba(34, 211, 238, 0.08)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--cursor-primary-text, #67e8f9)', fontWeight: 600, marginBottom: 8 }}>
-            <AlertTriangle size={18} />
+        <div className="legal-callout-card">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--cursor-primary-text)', fontWeight: 500, marginBottom: 8 }}>
+            <AlertTriangle size={16} strokeWidth={1.5} />
             <span>Why Does Windows Show This Prompt?</span>
           </div>
           <p style={{ margin: 0, fontSize: 13.5, color: 'var(--cursor-ink-muted)', lineHeight: 1.6 }}>
@@ -303,7 +294,7 @@ export default function InstallGuide({ onNavigate }) {
         <ol>
           <li><strong>Quick Finder Bypass:</strong> In Finder, right-click (or Control-click) <code>start.sh</code> and choose <strong>Open</strong>. When macOS prompts with &ldquo;Are you sure you want to open it?&rdquo;, click <strong>Open</strong>.</li>
           <li><strong>Terminal Command:</strong> Alternatively, run this single terminal command to remove the quarantine flag:
-            <div style={{ margin: '8px 0', padding: '10px 14px', background: '#0b1220', border: '1px solid rgba(255, 255, 255, 0.12)', borderRadius: 6, fontFamily: 'var(--cursor-font-mono, monospace)', fontSize: 12.5, color: '#f1f5f9' }}>
+            <div style={{ margin: '8px 0', padding: '12px 16px', backgroundColor: 'var(--cursor-canvas-deep)', border: '1px solid var(--cursor-hairline)', borderRadius: 8, fontFamily: 'var(--cursor-font-mono)', fontSize: 13, color: 'var(--cursor-ink)' }}>
               xattr -d com.apple.quarantine start.sh
             </div>
           </li>

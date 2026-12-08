@@ -1,58 +1,24 @@
 import React, { useState } from 'react';
 import { useDocumentMetadata } from './legal/useDocumentMetadata';
 import DownloadSuccessModal, { triggerZipDownload } from './DownloadSuccessModal';
+import { BrandLogo, WindowsIcon } from './ui/BrandIcons';
+import { PACKAGE_SPECS } from '../utils/packageSpecs';
 import {
   Home,
-  Zap,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   HelpCircle,
   Cpu,
   ShieldCheck,
-  ExternalLink,
   FileQuestion,
   Download
 } from 'lucide-react';
 
-function CursorBrandLogo({ size = 20, className = '' }) {
-  return (
-    <div
-      className={`cursor-brand-logo ${className}`}
-      style={{ width: size, height: size }}
-      aria-hidden="true"
-    >
-      <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-        <rect width="32" height="32" rx="8" fill="#0b1220" stroke="rgba(255, 255, 255, 0.16)" strokeWidth="1" />
-        <rect x="7" y="13" width="2" height="6" rx="1" fill="#94a3b8" />
-        <rect x="11" y="9" width="2" height="14" rx="1" fill="#cbd5e1" />
-        <rect x="15" y="6" width="2" height="20" rx="1" fill="#22d3ee" />
-        <rect x="19" y="10" width="2" height="12" rx="1" fill="#cbd5e1" />
-        <rect x="23" y="14" width="2" height="4" rx="1" fill="#94a3b8" />
-      </svg>
-    </div>
-  );
-}
-
-function WindowsIcon({ size = 16, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.951-1.801" />
-    </svg>
-  );
-}
-
 const DESTINATION_CARDS = [
   {
     title: 'Download Windows Package',
-    desc: 'Get SonicWave v1.0.0 (1.49 MB portable zip) with 1-click start.bat launcher and zero telemetry.',
+    desc: `Get SonicWave v1.0.0 (${PACKAGE_SPECS.windowsZip.sizeLabel} portable zip) with 1-click start.bat launcher and zero telemetry.`,
     href: '/install',
     view: 'install',
     icon: Download,
@@ -136,7 +102,7 @@ export default function NotFound({ onNavigate }) {
             onClick={(e) => handleLinkClick(e, '/', 'landing')}
             aria-label="SonicWave Home"
           >
-            <CursorBrandLogo size={24} />
+            <BrandLogo size={24} />
             <span className="cursor-brand-title">SonicWave</span>
             <span className="cursor-nav-version-badge">404</span>
           </a>
@@ -167,7 +133,7 @@ export default function NotFound({ onNavigate }) {
           {/* Status Badge */}
           <div className="not-found-badge">
             <span className="not-found-dot" aria-hidden="true" />
-            <span>HTTP 404 &bull; FREQUENCY UNRESOLVED</span>
+            <span>HTTP 404 &bull; Route not found</span>
           </div>
 
           {/* Decorative Waveform */}
@@ -224,8 +190,8 @@ export default function NotFound({ onNavigate }) {
         {/* Directory of Suggested Destinations */}
         <section className="not-found-directory" aria-label="Suggested Destinations">
           <div className="not-found-directory-header">
-            <h3 className="not-found-directory-title">Popular Destinations</h3>
-            <p className="not-found-directory-sub">Find what you were looking for across SonicWave:</p>
+            <h3 className="not-found-directory-title">Popular destinations</h3>
+            <p className="not-found-directory-sub">Jump directly to a section across SonicWave</p>
           </div>
 
           <div className="not-found-grid">

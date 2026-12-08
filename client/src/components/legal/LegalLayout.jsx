@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import DownloadSuccessModal, { triggerZipDownload, triggerExeDownload } from '../DownloadSuccessModal';
+import React, { useState } from 'react';
+import DownloadSuccessModal, { triggerExeDownload } from '../DownloadSuccessModal';
+import { BrandLogo, WindowsIcon } from '../ui/BrandIcons';
 import {
   ShieldCheck,
   FileText,
@@ -7,41 +8,8 @@ import {
   HelpCircle,
   Info,
   ArrowLeft,
-  ExternalLink,
-  ChevronRight,
-  Download,
-  CheckCircle2
+  ExternalLink
 } from 'lucide-react';
-
-function WindowsIcon({ size = 16, className = '' }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.951-1.801" />
-    </svg>
-  );
-}
-
-function CursorBrandLogo({ size = 26 }) {
-  return (
-    <div className="cursor-brand-logo" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width={size} height={size}>
-        <rect width="32" height="32" rx="8" fill="#0b1220" stroke="rgba(255, 255, 255, 0.16)" strokeWidth="1" />
-        <rect x="7" y="13" width="2" height="6" rx="1" fill="#94a3b8" />
-        <rect x="11" y="9" width="2" height="14" rx="1" fill="#cbd5e1" />
-        <rect x="15" y="6" width="2" height="20" rx="1" fill="#22d3ee" />
-        <rect x="19" y="10" width="2" height="12" rx="1" fill="#cbd5e1" />
-        <rect x="23" y="14" width="2" height="4" rx="1" fill="#94a3b8" />
-      </svg>
-    </div>
-  );
-}
 
 const LEGAL_TABS = [
   { id: 'about', label: 'About Us', path: '/about', icon: Info },
@@ -86,23 +54,20 @@ export default function LegalLayout({
             onClick={(e) => handleLinkClick(e, '/', 'landing')}
             aria-label="SonicWave Home"
           >
-            <CursorBrandLogo size={24} />
+            <BrandLogo size={24} />
             <span className="cursor-brand-title">SonicWave</span>
             <span className="cursor-nav-version-badge">Legal</span>
           </a>
 
-          <nav className="cursor-nav-links" aria-label="Legal Navigation">
+          <div className="cursor-nav-actions">
             <a
               href="/"
-              className="cursor-nav-link"
+              className="cursor-button-secondary cursor-btn-sm"
               onClick={(e) => handleLinkClick(e, '/', 'landing')}
             >
-              <ArrowLeft size={13} style={{ marginRight: 4 }} aria-hidden="true" />
-              Back to Home
+              <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
+              <span>Back to home</span>
             </a>
-          </nav>
-
-          <div className="cursor-nav-actions">
             <button
               type="button"
               className="cursor-button-primary cursor-nav-download-btn"
@@ -110,7 +75,7 @@ export default function LegalLayout({
               aria-label="Download SonicWave for Windows"
             >
               <WindowsIcon size={14} />
-              <span className="cursor-nav-download-text">Download (.zip)</span>
+              <span className="cursor-nav-download-text">Download (.exe)</span>
             </button>
           </div>
         </div>

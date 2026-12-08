@@ -1,18 +1,7 @@
 import React from 'react';
 import DocsLayout from './DocsLayout';
 import { useDocumentMetadata } from '../legal/useDocumentMetadata';
-import {
-  Music2,
-  Video,
-  Layers,
-  Sparkles,
-  Zap,
-  CheckCircle2,
-  ExternalLink,
-  ShieldAlert,
-  Terminal,
-  RefreshCw
-} from 'lucide-react';
+import { Video } from 'lucide-react';
 
 export default function SupportedPlatforms({ onNavigate }) {
   useDocumentMetadata({
@@ -33,26 +22,16 @@ export default function SupportedPlatforms({ onNavigate }) {
       </div>
 
       {/* Summary Callout Card */}
-      <div
-        className="legal-callout-card"
-        style={{
-          background: 'rgba(15, 23, 42, 0.56)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          color: '#f1f5f9',
-          border: '1px solid rgba(255, 255, 255, 0.10)',
-          borderLeft: '3px solid #22d3ee'
-        }}
-      >
-        <h2 className="legal-callout-title" style={{ color: '#f1f5f9' }}>Architectural Summary: Lossless Extraction &amp; Local Multiplexing</h2>
-        <p className="legal-callout-text" style={{ color: '#cbd5e1' }}>
+      <div className="legal-callout-card">
+        <h2 className="legal-callout-title">Architectural Summary: Lossless Extraction &amp; Local Multiplexing</h2>
+        <p className="legal-callout-text">
           SonicWave bypasses cloud server bottlenecks by running the media extraction and transcode pipeline locally on your machine. All audio encoding is performed by an embedded FFmpeg binary using <code>libmp3lame</code>, <code>flac</code>, and native stream copy demuxers.
         </p>
-        <ul className="legal-summary-points" style={{ color: '#cbd5e1' }}>
-          <li><strong style={{ color: '#f1f5f9' }}>Audio formats:</strong> MP3 (128k to 320k CBR/VBR), AAC (M4A stream copy), Lossless FLAC, and Uncompressed WAV.</li>
-          <li><strong style={{ color: '#f1f5f9' }}>Video formats:</strong> MP4 in 1080p Full HD, 720p HD, and 480p SD with stereo AAC/MP3 multiplexing.</li>
-          <li><strong style={{ color: '#f1f5f9' }}>ID3 Metadata:</strong> Automated embedding of track title, artist name, and high-resolution album cover art.</li>
-          <li><strong style={{ color: '#f1f5f9' }}>Platform coverage:</strong> Over 1,000 websites supported via modular upstream extraction rules.</li>
+        <ul className="legal-summary-points">
+          <li><strong>Audio formats:</strong> MP3 (128k to 320k CBR/VBR), AAC (M4A stream copy), Lossless FLAC, and Uncompressed WAV.</li>
+          <li><strong>Video formats:</strong> MP4 in 1080p Full HD, 720p HD, and 480p SD with stereo AAC/MP3 multiplexing.</li>
+          <li><strong>ID3 Metadata:</strong> Automated embedding of track title, artist name, and high-resolution album cover art.</li>
+          <li><strong>Platform coverage:</strong> Over 1,000 websites supported via modular upstream extraction rules.</li>
         </ul>
       </div>
 
