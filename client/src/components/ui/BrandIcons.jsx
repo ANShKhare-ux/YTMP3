@@ -57,7 +57,7 @@ export function AudioGlyphField({ isPlaying = false }) {
     if (!ctx) return;
 
     const chars = ['.', ':', '|', '~', '#', 'b'];
-    const cell = 10;
+    const cell = 13;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = 0;
     let height = 0;
@@ -83,7 +83,7 @@ export function AudioGlyphField({ isPlaying = false }) {
 
     const drawFrame = (t) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.font = '500 13px "IBM Plex Mono", ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -136,9 +136,9 @@ export function AudioGlyphField({ isPlaying = false }) {
 
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || now - lastDraw < 75) return;
+      if (!visible || now - lastDraw < 58) return;
       lastDraw = now;
-      phase += playingRef.current ? 0.12 : 0.04;
+      phase += playingRef.current ? 0.135 : 0.045;
       drawFrame(phase);
     };
     raf = requestAnimationFrame(loop);

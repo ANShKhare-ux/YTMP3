@@ -3183,7 +3183,7 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 
 .sw-hero-visual {
   position: relative;
-  height: 280px;
+  height: 360px;
   width: 100%;
   display: flex;
   align-items: center;
