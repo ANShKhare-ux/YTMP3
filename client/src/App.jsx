@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import LandingPage from './components/LandingPage';
-import WebsiteIntro from './components/WebsiteIntro';
 import DownloadPage from './components/DownloadPage';
 import NotFound from './components/NotFound';
 import AboutUs from './components/legal/AboutUs';
@@ -49,19 +48,6 @@ export default function App() {
       ? window.history.state.__swIdx
       : 0
   );
-  const [showIntro, setShowIntro] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('intro') === '1') return true;
-    if (urlParams.get('intro') === '0') return false;
-    try {
-      if (sessionStorage.getItem('sonicwave_intro_seen')) return false;
-    } catch {
-      // ignore storage restriction
-    }
-    const pathname = window.location.pathname.replace(/\/$/, '') || '/';
-    return pathname === '/' || pathname === '/landing';
-  });
 
   const navigateTo = (view, path) => {
     const dir = view === 'landing' && currentView !== 'landing' ? 'backward' : 'forward';
@@ -150,7 +136,6 @@ export default function App() {
     }
     return (
       <div className="cursor-landing-wrapper">
-        {showIntro && <WebsiteIntro onFinish={() => setShowIntro(false)} />}
         <LandingPage onNavigate={navigateTo} />
       </div>
     );
