@@ -136,7 +136,7 @@ export function AudioGlyphField({ isPlaying = false }) {
 
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || now - lastDraw < 90) return;
+      if (!visible || now - lastDraw < 75) return;
       lastDraw = now;
       phase += playingRef.current ? 0.12 : 0.04;
       drawFrame(phase);
