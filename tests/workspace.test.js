@@ -398,6 +398,48 @@ test('workspace - download methods 4-card single-row alignment integrity', () =>
   assert.strictEqual(downloadSrc.includes('TipJarModal'), false, 'DownloadPage must not include TipJarModal');
 });
 
+test('workspace - web tools, engineering guides, changelog, and prerender setup integrity', () => {
+  const requiredFiles = [
+    path.join(rootDir, 'client', 'src', 'routeMeta.js'),
+    path.join(rootDir, 'client', 'src', 'entry-server.jsx'),
+    path.join(rootDir, 'client', 'src', 'utils', 'audioAnalyzer.js'),
+    path.join(rootDir, 'client', 'src', 'components', 'tools', 'AudioAnalyzer.jsx'),
+    path.join(rootDir, 'client', 'src', 'components', 'guides', 'guidesData.js'),
+    path.join(rootDir, 'client', 'src', 'components', 'guides', 'GuidesHub.jsx'),
+    path.join(rootDir, 'client', 'src', 'components', 'guides', 'GuideArticle.jsx'),
+    path.join(rootDir, 'client', 'src', 'components', 'guides', 'ChangelogPage.jsx'),
+    path.join(rootDir, 'scripts', 'prerender.mjs')
+  ];
+  for (const f of requiredFiles) {
+    assert.ok(fs.existsSync(f), `${path.relative(rootDir, f)} must exist`);
+  }
+
+  const sitemapSrc = fs.readFileSync(path.join(rootDir, 'client', 'public', 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapSrc.includes('/tools/audio-analyzer'), 'sitemap.xml must include /tools/audio-analyzer');
+  assert.ok(sitemapSrc.includes('/guides'), 'sitemap.xml must include /guides');
+  assert.ok(sitemapSrc.includes('/changelog'), 'sitemap.xml must include /changelog');
+
+  const vercelConfig = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8'));
+  assert.strictEqual(vercelConfig.cleanUrls, true, 'vercel.json must enable cleanUrls for pre-rendered routes');
+
+  const appSrc = fs.readFileSync(path.join(rootDir, 'client', 'src', 'App.jsx'), 'utf8');
+  assert.ok(appSrc.includes('/tools/audio-analyzer'), 'App.jsx must route /tools/audio-analyzer');
+  assert.ok(appSrc.includes('/guides'), 'App.jsx must route /guides');
+  assert.ok(appSrc.includes('/changelog'), 'App.jsx must route /changelog');
+
+  // Verify pre-rendered dist outputs when client/dist exists
+  const distAbout = path.join(rootDir, 'client', 'dist', 'about.html');
+  const distAnalyzer = path.join(rootDir, 'client', 'dist', 'tools', 'audio-analyzer.html');
+  if (fs.existsSync(distAbout) && fs.existsSync(distAnalyzer)) {
+    const aboutHtml = fs.readFileSync(distAbout, 'utf8');
+    const analyzerHtml = fs.readFileSync(distAnalyzer, 'utf8');
+    assert.ok(aboutHtml.includes('About SonicWave'), 'dist/about.html must contain pre-rendered About content inside #root');
+    assert.ok(aboutHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/about" />'), 'dist/about.html must have self-referencing canonical');
+    assert.ok(analyzerHtml.includes('Audio Inspector'), 'dist/tools/audio-analyzer.html must contain pre-rendered Audio Inspector markup');
+    assert.ok(analyzerHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/tools/audio-analyzer" />'), 'dist/tools/audio-analyzer.html must have self-referencing canonical');
+  }
+});
+
 
 
 

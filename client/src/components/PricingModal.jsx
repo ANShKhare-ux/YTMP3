@@ -205,7 +205,7 @@ export default function PricingModal({ isOpen, onClose }) {
         <div className="pricing-modal-footer">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={16} style={{ color: 'var(--spotify-green)' }} />
-            <span>100% Private, Localhost Native &amp; Ad-Free</span>
+            <span>100% Private, Localhost Native &amp; Ad-Free Desktop App</span>
           </div>
           <span>Powered by yt-dlp &amp; FFmpeg 6.1</span>
         </div>

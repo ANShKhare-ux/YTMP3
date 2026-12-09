@@ -8,14 +8,20 @@ import {
   ArrowLeft,
   ExternalLink,
   HelpCircle,
-  Music2
+  Music2,
+  Activity,
+  BookOpen,
+  History
 } from 'lucide-react';
 
 const DOCS_TABS = [
-  { id: 'install', label: 'Installation Guide', path: '/install', icon: Download },
-  { id: 'platforms', label: 'Supported Platforms & Formats', path: '/supported-platforms', icon: Layers },
-  { id: 'converters', label: 'Conversion Guides', path: '/convert/youtube-to-mp3', icon: Music2 },
-  { id: 'troubleshooting', label: 'Troubleshooting & FAQ', path: '/troubleshooting', icon: Terminal },
+  { id: 'analyzer', label: 'Audio Analyzer', path: '/tools/audio-analyzer', view: 'audio-analyzer', icon: Activity },
+  { id: 'guides', label: 'Engineering Guides', path: '/guides', view: 'guides', icon: BookOpen },
+  { id: 'install', label: 'Installation Guide', path: '/install', view: 'install', icon: Download },
+  { id: 'platforms', label: 'Platforms & Codecs', path: '/supported-platforms', view: 'platforms-guide', icon: Layers },
+  { id: 'converters', label: 'Format Guides', path: '/convert/youtube-to-mp3', view: 'convert-youtube-to-mp3', icon: Music2 },
+  { id: 'troubleshooting', label: 'Troubleshooting', path: '/troubleshooting', view: 'troubleshooting', icon: Terminal },
+  { id: 'changelog', label: 'Changelog', path: '/changelog', view: 'changelog', icon: History },
 ];
 
 export default function DocsLayout({
@@ -88,17 +94,12 @@ export default function DocsLayout({
             {DOCS_TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
-              const viewName = tab.id === 'platforms'
-                ? 'platforms-guide'
-                : tab.id === 'converters'
-                  ? 'convert-youtube-to-mp3'
-                  : tab.id;
               return (
                 <a
                   key={tab.id}
                   href={tab.path}
                   className={`legal-tab-item ${isActive ? 'active' : ''}`}
-                  onClick={(e) => handleLinkClick(e, tab.path, viewName)}
+                  onClick={(e) => handleLinkClick(e, tab.path, tab.view)}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   <Icon size={14} aria-hidden="true" />
@@ -115,22 +116,21 @@ export default function DocsLayout({
 
           {/* Cross-Navigation Cards */}
           <div className="legal-crossnav-grid">
-            {DOCS_TABS.filter((t) => t.id !== activeTab).map((t) => {
+            {DOCS_TABS.filter((t) => t.id !== activeTab).slice(0, 3).map((t) => {
               const Icon = t.icon;
-              const viewName = t.id === 'platforms' ? 'platforms-guide' : t.id;
               return (
                 <a
                   key={t.id}
                   href={t.path}
                   className="legal-crossnav-card"
-                  onClick={(e) => handleLinkClick(e, t.path, viewName)}
+                  onClick={(e) => handleLinkClick(e, t.path, t.view)}
                 >
                   <div className="legal-crossnav-icon-wrap">
                     <Icon size={16} />
                   </div>
                   <div>
                     <h4 className="legal-crossnav-title">{t.label}</h4>
-                    <span className="legal-crossnav-desc">Read guide &rarr;</span>
+                    <span className="legal-crossnav-desc">Open resource &rarr;</span>
                   </div>
                 </a>
               );
@@ -162,9 +162,13 @@ export default function DocsLayout({
             </div>
             <div className="legal-footer-links">
               <a href="/" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
+              <a href="/tools/audio-analyzer" onClick={(e) => handleLinkClick(e, '/tools/audio-analyzer', 'audio-analyzer')}>Audio Analyzer</a>
+              <a href="/guides" onClick={(e) => handleLinkClick(e, '/guides', 'guides')}>Guides</a>
+              <a href="/changelog" onClick={(e) => handleLinkClick(e, '/changelog', 'changelog')}>Changelog</a>
               <a href="/install" onClick={(e) => handleLinkClick(e, '/install', 'install')}>Installation</a>
               <a href="/supported-platforms" onClick={(e) => handleLinkClick(e, '/supported-platforms', 'platforms-guide')}>Platforms &amp; Formats</a>
               <a href="/troubleshooting" onClick={(e) => handleLinkClick(e, '/troubleshooting', 'troubleshooting')}>Troubleshooting</a>
+              <a href="/about" onClick={(e) => handleLinkClick(e, '/about', 'about')}>About</a>
               <a href="/privacy" onClick={(e) => handleLinkClick(e, '/privacy', 'privacy')}>Privacy</a>
               <a href="/terms" onClick={(e) => handleLinkClick(e, '/terms', 'terms')}>Terms</a>
               <a href="/copyright-acceptable-use" onClick={(e) => handleLinkClick(e, '/copyright-acceptable-use', 'copyright')}>Copyright</a>

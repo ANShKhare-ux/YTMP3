@@ -12,24 +12,34 @@ import {
   Cpu,
   ShieldCheck,
   FileQuestion,
-  Download
+  Download,
+  Activity,
+  ExternalLink
 } from 'lucide-react';
 
 const DESTINATION_CARDS = [
   {
-    title: 'Download Windows Package',
-    desc: `Get SonicWave v1.0.0 (${PACKAGE_SPECS.windowsZip.sizeLabel} portable zip) with 1-click start.bat launcher and zero telemetry.`,
-    href: '/install',
-    view: 'install',
-    icon: Download,
-    badge: 'Desktop'
+    title: 'Browser Audio Analyzer',
+    desc: 'Inspect MP3, WAV, FLAC, and M4A files locally in your browser to verify spectral cutoffs and ID3 tags.',
+    href: '/tools/audio-analyzer',
+    view: 'audio-analyzer',
+    icon: Activity,
+    badge: 'Web Tool'
   },
   {
-    title: 'Installation Guide',
-    desc: 'Step-by-step setup guide for the Windows 10 & 11 portable desktop edition.',
-    href: '/install',
-    view: 'install',
+    title: 'Engineering Guides',
+    desc: 'Deep technical articles on spotting upscaled 320k MP3s, codec selection, and FFmpeg DASH muxing.',
+    href: '/guides',
+    view: 'guides',
     icon: BookOpen,
+    badge: 'Articles'
+  },
+  {
+    title: 'Download Center',
+    desc: `Get SonicWave v1.0.0 (${PACKAGE_SPECS.windowsZip.sizeLabel} portable zip or ${PACKAGE_SPECS.windowsExe.sizeLabel} installer) with zero telemetry.`,
+    href: '/download',
+    view: 'download',
+    icon: Download,
     badge: 'Desktop'
   },
   {
@@ -47,14 +57,6 @@ const DESTINATION_CARDS = [
     view: 'troubleshooting',
     icon: HelpCircle,
     badge: 'Help'
-  },
-  {
-    title: 'Privacy Policy',
-    desc: 'Zero telemetry, no server retention, and client-first privacy architecture.',
-    href: '/privacy',
-    view: 'privacy',
-    icon: ShieldCheck,
-    badge: 'Security'
   },
   {
     title: 'Contact & Support',
@@ -109,8 +111,10 @@ export default function NotFound({ onNavigate }) {
 
           <nav className="cursor-nav-links" aria-label="Quick Navigation">
             <a href="/" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
+            <a href="/tools/audio-analyzer" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/tools/audio-analyzer', 'audio-analyzer')}>Audio Analyzer</a>
+            <a href="/guides" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/guides', 'guides')}>Guides</a>
             <a href="/install" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/install', 'install')}>Docs</a>
-            <a href="/supported-platforms" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/supported-platforms', 'platforms-guide')}>Platforms</a>
+            <a href="/about" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/about', 'about')}>About</a>
             <a href="/contact" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/contact', 'contact')}>Support</a>
           </nav>
 
@@ -228,7 +232,7 @@ export default function NotFound({ onNavigate }) {
         <div className="legal-footer-container">
           <div className="legal-footer-top">
             <div className="legal-footer-brand">
-              <CursorBrandLogo size={20} />
+              <BrandLogo size={20} />
               <span className="legal-footer-name">SonicWave</span>
             </div>
             <div className="legal-footer-nav" aria-label="Footer Navigation">

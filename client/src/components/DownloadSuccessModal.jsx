@@ -302,7 +302,7 @@ export default function DownloadSuccessModal({
             <div className="cursor-smartscreen-text">
               {isApk ? (
                 <>
-                  <strong>Android Play Protect notice:</strong> If Android displays &ldquo;Unrecognized app&rdquo; or blocks installation, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>. SonicWave executes locally with zero ads or cloud uploads.
+                  <strong>Android Play Protect notice:</strong> If Android displays &ldquo;Unrecognized app&rdquo; or blocks installation, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>. The SonicWave mobile app executes locally with zero in-app ads or cloud uploads.
                 </>
               ) : isMac ? (
                 <>

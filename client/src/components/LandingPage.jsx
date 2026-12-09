@@ -83,7 +83,7 @@ const PLATFORMS = [
 const FAQS = [
   {
     q: 'Why choose local software over web-based online converters?',
-    a: 'Cloud converter websites throttle download speeds to a single thread, introduce security risks via ad redirects, and frequently compress audio down to 128 kbps. SonicWave executes locally on your PC or Mac with a 16-stream parallel turbo engine, local FFmpeg & yt-dlp extraction, zero advertisements, and authentic 320 kbps MP3 and 1080p MP4 output.'
+    a: 'Cloud converter websites throttle download speeds to a single thread, introduce security risks via popup redirects, and frequently compress audio down to 128 kbps. SonicWave executes locally on your PC or Mac with a 16-stream parallel turbo engine, local FFmpeg & yt-dlp extraction, zero popups in the desktop client, and authentic 320 kbps MP3 and 1080p MP4 output.'
   },
   {
     q: 'Do I need to install Python, FFmpeg, or modify system environment variables?',
@@ -117,7 +117,17 @@ const FAQS = [
 
 const FOOTER_COLUMNS = [
   {
-    title: 'Product',
+    title: 'Web Tools & Guides',
+    links: [
+      { label: 'Browser Audio Analyzer', href: '/tools/audio-analyzer' },
+      { label: 'Engineering Guides', href: '/guides' },
+      { label: 'Spot Fake 320k MP3s', href: '/guides/mp3-320kbps-vs-128kbps-spectral-analysis' },
+      { label: 'Codec Comparison', href: '/guides/opus-aac-flac-wav-codec-comparison' },
+      { label: 'Changelog', href: '/changelog' },
+    ],
+  },
+  {
+    title: 'Product & Docs',
     links: [
       { label: 'Installation guide', href: '/install' },
       { label: 'Supported platforms', href: '/supported-platforms' },
@@ -125,16 +135,6 @@ const FOOTER_COLUMNS = [
       { label: 'Features', href: '#features' },
       { label: 'Speed comparison', href: '#comparison' },
       { label: 'Specifications', href: '#specs' },
-    ],
-  },
-  {
-    title: 'Engine & specs',
-    links: [
-      { label: 'Codec specifications', href: '/supported-platforms' },
-      { label: 'yt-dlp 16-stream', href: '#specs' },
-      { label: 'FFmpeg mux engine', href: '#specs' },
-      { label: 'Local Node server', href: '#specs' },
-      { label: 'ID3 cover art', href: '#features' },
     ],
   },
   {
@@ -155,7 +155,6 @@ const FOOTER_COLUMNS = [
       { label: 'Windows (.exe)', href: '/SonicWave-Custom-Installer.exe' },
       { label: 'Windows (.zip)', href: '/SonicWave-v1.0.0-Windows.zip' },
       { label: 'macOS (.zip)', href: '/SonicWave-v1.0.0-macOS.zip' },
-      { label: 'Zero telemetry', href: '#features' },
       { label: 'Fair use', href: '/copyright-acceptable-use' },
     ],
   },
@@ -421,54 +420,28 @@ export default function LandingPage({
               Features
             </a>
             <a
-              href="#how-it-works"
-              className={`cursor-nav-link ${activeSection === 'how-it-works' ? 'is-active' : ''}`}
+              href="/tools/audio-analyzer"
+              className="cursor-nav-link"
               onClick={(e) => {
-                setActiveSection('how-it-works');
-                handleSmoothScroll(e, '#how-it-works');
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('audio-analyzer', '/tools/audio-analyzer');
+                }
               }}
             >
-              How it works
+              Audio Analyzer
             </a>
             <a
-              href="#platforms"
-              className={`cursor-nav-link ${activeSection === 'platforms' ? 'is-active' : ''}`}
+              href="/guides"
+              className="cursor-nav-link"
               onClick={(e) => {
-                setActiveSection('platforms');
-                handleSmoothScroll(e, '#platforms');
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('guides', '/guides');
+                }
               }}
             >
-              Platforms
-            </a>
-            <a
-              href="#comparison"
-              className={`cursor-nav-link ${activeSection === 'comparison' ? 'is-active' : ''}`}
-              onClick={(e) => {
-                setActiveSection('comparison');
-                handleSmoothScroll(e, '#comparison');
-              }}
-            >
-              Comparison
-            </a>
-            <a
-              href="#specs"
-              className={`cursor-nav-link ${activeSection === 'specs' ? 'is-active' : ''}`}
-              onClick={(e) => {
-                setActiveSection('specs');
-                handleSmoothScroll(e, '#specs');
-              }}
-            >
-              Specs
-            </a>
-            <a
-              href="#faq"
-              className={`cursor-nav-link ${activeSection === 'faq' ? 'is-active' : ''}`}
-              onClick={(e) => {
-                setActiveSection('faq');
-                handleSmoothScroll(e, '#faq');
-              }}
-            >
-              FAQ
+              Guides
             </a>
             <a
               href="/install"
@@ -481,6 +454,30 @@ export default function LandingPage({
               }}
             >
               Docs
+            </a>
+            <a
+              href="/about"
+              className="cursor-nav-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('about', '/about');
+                }
+              }}
+            >
+              About
+            </a>
+            <a
+              href="/contact"
+              className="cursor-nav-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('contact', '/contact');
+                }
+              }}
+            >
+              Contact
             </a>
           </nav>
 
@@ -579,6 +576,32 @@ export default function LandingPage({
                 FAQ
               </a>
               <a
+                href="/tools/audio-analyzer"
+                className="cursor-mobile-nav-link"
+                onClick={(e) => {
+                  setIsMobileMenuOpen(false);
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('audio-analyzer', '/tools/audio-analyzer');
+                  }
+                }}
+              >
+                Audio Analyzer Tool
+              </a>
+              <a
+                href="/guides"
+                className="cursor-mobile-nav-link"
+                onClick={(e) => {
+                  setIsMobileMenuOpen(false);
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('guides', '/guides');
+                  }
+                }}
+              >
+                Engineering Guides
+              </a>
+              <a
                 href="/install"
                 className="cursor-mobile-nav-link"
                 onClick={(e) => {
@@ -590,6 +613,32 @@ export default function LandingPage({
                 }}
               >
                 Docs &amp; Guide
+              </a>
+              <a
+                href="/about"
+                className="cursor-mobile-nav-link"
+                onClick={(e) => {
+                  setIsMobileMenuOpen(false);
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('about', '/about');
+                  }
+                }}
+              >
+                About Us
+              </a>
+              <a
+                href="/contact"
+                className="cursor-mobile-nav-link"
+                onClick={(e) => {
+                  setIsMobileMenuOpen(false);
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('contact', '/contact');
+                  }
+                }}
+              >
+                Contact &amp; Support
               </a>
             </nav>
             <div className="cursor-mobile-menu-actions">
@@ -655,7 +704,7 @@ export default function LandingPage({
 
               <p className="cursor-body-lg">
                 Save MP3, lossless FLAC, 1080p MP4, and photo galleries from YouTube, Instagram,
-                TikTok, and 1,000+ sites on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}. Runs offline with embedded FFmpeg and zero ads.
+                TikTok, and 1,000+ sites on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}. Desktop &amp; mobile software runs offline with embedded FFmpeg and zero tracking.
               </p>
 
               <div className="cursor-hero-cta-row">
@@ -1349,7 +1398,7 @@ export default function LandingPage({
                   <td className="td-sonic">
                     <div className="status-cell good">
                       <CheckCircle2 size={16} />
-                      <span>100% Ad-Free (Zero popups or redirects)</span>
+                      <span>Zero popups or redirects (ad-free desktop app)</span>
                     </div>
                   </td>
                   <td className="td-others">
@@ -1483,6 +1532,155 @@ export default function LandingPage({
       </section>
 
       {/* =========================================================================
+          WEB TOOLS & TECHNICAL KNOWLEDGE BASE
+          ========================================================================= */}
+      <section className="cursor-section" id="knowledge-base">
+        <div className="cursor-container">
+          <div className="cursor-section-header">
+            <span className="cursor-eyebrow">Browser tools &amp; guides</span>
+            <h2 className="cursor-display-lg">Audio engineering tools &amp; technical articles</h2>
+            <p className="cursor-subhead">
+              Inspect local audio files directly in your browser or read deep dives on codecs, spectral forensics, and metadata framing.
+            </p>
+          </div>
+
+          <div className="cursor-features-grid">
+            <a
+              href="/tools/audio-analyzer"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('audio-analyzer', '/tools/audio-analyzer');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Browser Audio Inspector &amp; FFT Analyzer</h3>
+                <p className="cursor-card-body">
+                  Check MP3, WAV, FLAC, and M4A headers, peak/RMS dBFS, ID3 tags, and 16 kHz spectral shelves offline with zero uploads.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="/guides/mp3-320kbps-vs-128kbps-spectral-analysis"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('guide-mp3-320kbps-vs-128kbps-spectral-analysis', '/guides/mp3-320kbps-vs-128kbps-spectral-analysis');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">How to Spot Fake 320 kbps MP3s</h3>
+                <p className="cursor-card-body">
+                  Learn how perceptual low-pass filters work and why upscaled 128k files reveal a brick-wall cutoff near 16 kHz.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="/guides/opus-aac-flac-wav-codec-comparison"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('guide-opus-aac-flac-wav-codec-comparison', '/guides/opus-aac-flac-wav-codec-comparison');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <Tag size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Opus vs. AAC vs. FLAC vs. WAV</h3>
+                <p className="cursor-card-body">
+                  Compare compression models, generation loss, and when direct M4A stream copy outperforms transcoding.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="/guides/id3v2-metadata-album-art-architecture"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('guide-id3v2-metadata-album-art-architecture', '/guides/id3v2-metadata-album-art-architecture');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <HardDrive size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Inside ID3v2.4, Vorbis &amp; MP4 Tags</h3>
+                <p className="cursor-card-body">
+                  How syncsafe headers, APIC cover frames, and Vorbis comment blocks embed album art reliably across devices.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="/guides"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('guides', '/guides');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <Terminal size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">All Engineering Guides</h3>
+                <p className="cursor-card-body">
+                  Browse the full technical knowledge base covering DASH stream muxing, faststart atoms, and archiving.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="/changelog"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('changelog', '/changelog');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <ShieldCheck size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Engineering Changelog</h3>
+                <p className="cursor-card-body">
+                  Review ongoing releases, security audits, mobile engine milestones, and web platform updates.
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           FAQ ACCORDION (VengeanceUI Style with Cursor & Spotify Theme)
           ========================================================================= */}
       <section className="cursor-section cursor-section-alt" id="faq">
@@ -1515,7 +1713,7 @@ export default function LandingPage({
               Download SonicWave for {userPlatform === 'android' ? 'Android, Windows & macOS' : userPlatform === 'mac' ? 'macOS, Windows & Android' : 'Windows, Android & macOS'}
             </h2>
             <p className="cursor-subhead">
-              Extract 320 kbps audio and 1080p video locally with zero ads or limits.
+              Extract 320 kbps audio and 1080p video locally with zero popups or subscription limits.
             </p>
             <div className="cursor-cta-actions">
               <button
@@ -1581,6 +1779,10 @@ export default function LandingPage({
             handleDownloadApk();
           } else if (onNavigate) {
             if (href === '/download') onNavigate('download', '/download');
+            else if (href === '/tools/audio-analyzer') onNavigate('audio-analyzer', '/tools/audio-analyzer');
+            else if (href === '/guides') onNavigate('guides', '/guides');
+            else if (href.startsWith('/guides/')) onNavigate(`guide-${href.slice('/guides/'.length)}`, href);
+            else if (href === '/changelog') onNavigate('changelog', '/changelog');
             else if (href === '/about' || href === '/about-us') onNavigate('about', '/about');
             else if (href === '/install') onNavigate('install', '/install');
             else if (href === '/supported-platforms') onNavigate('platforms-guide', '/supported-platforms');

@@ -153,7 +153,10 @@
   - Distribution Packaging: Optimized release binary (`69.66 MB`) placed at `client/public/SonicWave.apk` and `client/dist/SonicWave.apk`. Created `scripts/build-android-apk.mjs` for 1-command release packaging.
 - **Organic Visibility Growth Plan & Technical Documentation Architecture**:
   - Three dedicated, indexable technical documentation hubs: Installation Guide (`/install`), Supported Platforms & Codecs (`/supported-platforms`), and Troubleshooting & FAQ Hub (`/troubleshooting`).
-  - Pre-rendered semantic footer navigation inside `<div id="root">` in `client/index.html` allowing crawlers to discover all 7 subpages on the very first byte without waiting for JavaScript execution.
+  - Interactive Browser Audio Inspector & Bitrate Forensics Tool (`/tools/audio-analyzer` via `client/src/components/tools/AudioAnalyzer.jsx` and `client/src/utils/audioAnalyzer.js`): 100% client-side RIFF/FLAC/MP3/ID3v2/M4A header parsing, Cooley-Tukey FFT spectral cutoff analysis (detecting upscaled 16 kHz shelves), Peak/RMS dBFS, Crest Factor, and zero-upload synthetic test samples.
+  - Five original Audio & Media Engineering Guides (`/guides`, `/guides/:slug` via `guidesData.js`, `GuidesHub.jsx`, `GuideArticle.jsx`) plus Engineering Changelog (`/changelog` via `ChangelogPage.jsx`).
+  - Build-time static HTML pre-rendering (`scripts/prerender.mjs` + `client/src/entry-server.jsx` + `client/src/routeMeta.js` + `vercel.json` `cleanUrls: true`) producing unique `<title>`, `<meta description>`, canonical URLs, and full populated `<div id="root">` markup across all 23 routes (skipping automatically during `AppDesktop.jsx` desktop builds).
+  - Pre-rendered semantic footer navigation inside `<noscript>` in `client/index.html` alongside pre-rendered static HTML files in `client/dist/`.
   - Schema.org structured data expansions (`HowTo`, `TechArticle`, `FAQPage`) with explicit step and diagnostic definitions.
   - Full sitemap coverage in `client/public/sitemap.xml` with priority weighting (1.0, 0.9, 0.8) and `client/public/llms.txt` synchronization.
   - Standardized honest file size claims across all UI components and metadata to **1.3 MB** (matching the actual `SonicWave-v1.0.0-Windows.zip`).
@@ -261,7 +264,8 @@
 | `tests/binManager.test.js` | Path validation, binary existence, and binary execution tests. |
 | `tests/security.test.js` | SSRF prevention, URL normalization, and path confinement tests. |
 | `tests/server.test.js` | Express API endpoints, SSE streams, range streaming, and error handling tests. |
-| `tests/workspace.test.js` | Package manifests, routing, and workspace configuration integrity tests. |
+| `tests/workspace.test.js` | Package manifests, routing, web tools/guides, pre-rendering, and workspace configuration integrity tests. |
+| `tests/audioAnalyzer.test.js` | Binary RIFF/ID3v2/MP3 header parser and FFT spectral ceiling forensics unit tests. |
 
 ---
 

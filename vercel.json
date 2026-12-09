@@ -3,6 +3,14 @@
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
   "framework": "vite",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/downloads", "destination": "/download", "permanent": true },
+    { "source": "/landing", "destination": "/", "permanent": true },
+    { "source": "/convert", "destination": "/convert/youtube-to-mp3", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -64,12 +72,6 @@
           "value": "nosniff"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!assets/).*)",
-      "destination": "/index.html"
     }
   ]
 }

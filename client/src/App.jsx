@@ -11,8 +11,20 @@ import InstallGuide from './components/docs/InstallGuide';
 import SupportedPlatforms from './components/docs/SupportedPlatforms';
 import TroubleshootingGuide from './components/docs/TroubleshootingGuide';
 import ConverterGuide from './components/convert/ConverterGuide';
+import AudioAnalyzer from './components/tools/AudioAnalyzer';
+import GuidesHub from './components/guides/GuidesHub';
+import GuideArticle from './components/guides/GuideArticle';
+import ChangelogPage from './components/guides/ChangelogPage';
+import { ENGINEERING_GUIDES } from './components/guides/guidesData';
 
 function resolveRoute(pathname, hash) {
+  if (pathname === '/tools/audio-analyzer' || hash === '#tools/audio-analyzer' || hash === '#/tools/audio-analyzer') return 'audio-analyzer';
+  if (pathname === '/guides' || hash === '#guides' || hash === '#/guides') return 'guides';
+  if (pathname === '/changelog' || hash === '#changelog' || hash === '#/changelog') return 'changelog';
+  if (pathname.startsWith('/guides/')) {
+    const slug = pathname.slice('/guides/'.length);
+    if (ENGINEERING_GUIDES.some((g) => g.slug === slug)) return `guide-${slug}`;
+  }
   if (pathname === '/about' || pathname === '/about-us' || hash === '#about' || hash === '#/about' || hash === '#about-us' || hash === '#/about-us') return 'about';
   if (pathname === '/download' || pathname === '/downloads' || hash === '#download' || hash === '#/download' || hash === '#downloads' || hash === '#/downloads') return 'download';
   if (pathname === '/install' || hash === '#install' || hash === '#/install') return 'install';
@@ -34,14 +46,19 @@ function resolveRoute(pathname, hash) {
   return 'not-found';
 }
 
-function getInitialRoute() {
+function getInitialRoute(initialPath) {
+  if (initialPath) {
+    const clean = initialPath.replace(/\/$/, '') || '/';
+    return resolveRoute(clean, '');
+  }
+  if (typeof window === 'undefined') return 'landing';
   const pathname = window.location.pathname.replace(/\/$/, '') || '/';
   const hash = window.location.hash;
   return resolveRoute(pathname, hash);
 }
 
-export default function App() {
-  const [currentView, setCurrentView] = useState(getInitialRoute);
+export default function App({ initialPath }) {
+  const [currentView, setCurrentView] = useState(() => getInitialRoute(initialPath));
   const [transitionDir, setTransitionDir] = useState('none');
   const historyIdxRef = useRef(
     typeof window !== 'undefined' && typeof window.history.state?.__swIdx === 'number'
@@ -92,6 +109,18 @@ export default function App() {
   }, []);
 
   const renderCurrentView = () => {
+    if (currentView === 'audio-analyzer') {
+      return <AudioAnalyzer onNavigate={navigateTo} />;
+    }
+    if (currentView === 'guides') {
+      return <GuidesHub onNavigate={navigateTo} />;
+    }
+    if (currentView.startsWith('guide-')) {
+      return <GuideArticle slug={currentView.slice('guide-'.length)} onNavigate={navigateTo} />;
+    }
+    if (currentView === 'changelog') {
+      return <ChangelogPage onNavigate={navigateTo} />;
+    }
     if (currentView === 'download') {
       return <DownloadPage onNavigate={navigateTo} />;
     }

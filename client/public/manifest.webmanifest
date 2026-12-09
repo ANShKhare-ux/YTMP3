@@ -1,7 +1,7 @@
 {
   "name": "SonicWave — Media Downloader & Offline Player",
   "short_name": "SonicWave",
-  "description": "Free, ad-free desktop and Android media downloader, photo carousel extractor, and offline audio player.",
+  "description": "Browser audio bitrate forensics tool, media engineering guides, and desktop/Android offline media utility.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

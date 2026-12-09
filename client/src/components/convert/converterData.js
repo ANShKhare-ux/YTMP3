@@ -10,10 +10,10 @@ export const CONVERTER_GUIDES = {
     title: 'YouTube to MP3 320kbps Converter',
     eyebrow: 'STUDIO FIDELITY • 320 KBPS CBR • 16-STREAM TURBO',
     metaTitle: 'YouTube to MP3 320kbps Converter : Free Windows Downloader | SonicWave',
-    metaDescription: 'Extract true 320 kbps MP3 audio from YouTube videos with local FFmpeg. 16-thread turbo speed, embedded ID3 cover artwork, zero ads, and 100% privacy on Windows.',
+    metaDescription: 'Extract true 320 kbps MP3 audio from YouTube videos with local FFmpeg. 16-thread turbo speed, embedded ID3 cover artwork, popup-free desktop app, and 100% local privacy on Windows.',
     canonical: 'https://ytmp-3-five.vercel.app/convert/youtube-to-mp3',
     badge: '16-Stream Turbo • 320k CBR • ID3 Album Art',
-    summary: 'SonicWave extracts authentic 320 kbps MP3 audio from YouTube videos locally on your Windows PC using yt-dlp and FFmpeg libmp3lame. Unlike online web converters that throttle downloads and recompress 128 kbps streams, SonicWave downloads 16 fragments in parallel with zero ads, zero telemetry, and automatic ID3v2.4 cover art embedding.',
+    summary: 'SonicWave extracts authentic 320 kbps MP3 audio from YouTube videos locally on your Windows PC using yt-dlp and FFmpeg libmp3lame. Unlike online web converters that throttle downloads and recompress 128 kbps streams, SonicWave downloads 16 fragments in parallel with zero popups in the desktop client, zero telemetry, and automatic ID3v2.4 cover art embedding.',
     leadParagraph: 'Most online "320 kbps" converters merely pad low-bitrate 128k audio streams with empty data while bombarding your browser with pop-ups and malware redirects. SonicWave processes everything directly on your machine with 16 parallel download streams and genuine constant-bitrate MP3 encoding.',
     techSpecs: [
       { label: 'Audio Codec', value: 'MPEG Layer-3 (.mp3)' },
@@ -27,7 +27,7 @@ export const CONVERTER_GUIDES = {
     comparison: [
       { feature: 'Audio Bitrate', sonicWave: 'True 320 kbps CBR (FFmpeg)', cloud: 'Faux 320k (Padded 128k stream)' },
       { feature: 'Download Speed', sonicWave: 'Up to 45 MB/s (16 parallel threads)', cloud: 'Throttled single-thread (1–2 MB/s)' },
-      { feature: 'Advertisements', sonicWave: 'Zero ads, zero redirects', cloud: 'Pop-unders, push notifications, redirects' },
+      { feature: 'Popups & Redirects', sonicWave: 'Zero popups or redirects (ad-free desktop app)', cloud: 'Pop-unders, push notifications, redirects' },
       { feature: 'Album Artwork', sonicWave: 'Embedded high-res ID3 thumbnail', cloud: 'Missing or generic placeholder' },
       { feature: 'Privacy & Security', sonicWave: '100% local PC execution', cloud: 'URLs & IP logged on remote proxies' },
       { feature: 'Video Duration', sonicWave: 'Unlimited (10+ hr mixes supported)', cloud: 'Capped at 15–30 minutes' }
@@ -145,7 +145,7 @@ export const CONVERTER_GUIDES = {
     title: 'SoundCloud to MP3 320kbps Downloader',
     eyebrow: 'DJ SETS • INDIE TRACKS • AUTOMATIC ARTIST TAGGING',
     metaTitle: 'SoundCloud to MP3 320kbps Downloader : Fast & Private | SonicWave',
-    metaDescription: 'Download SoundCloud tracks, remixes, and 2-hour DJ sets to 320 kbps MP3 with local FFmpeg. Fast 16-stream parallel downloading with embedded artwork and zero ads.',
+    metaDescription: 'Download SoundCloud tracks, remixes, and 2-hour DJ sets to 320 kbps MP3 with local FFmpeg. Fast 16-stream parallel downloading with embedded artwork and popup-free desktop execution.',
     canonical: 'https://ytmp-3-five.vercel.app/convert/soundcloud-to-mp3',
     badge: 'Full DJ Sets • Embedded Art • 16-Stream Turbo',
     summary: 'SonicWave downloads tracks, remixes, and multi-hour DJ sets from SoundCloud directly to 320 kbps MP3 on Windows. Featuring 16-stream parallel extraction and local FFmpeg processing, SonicWave handles private links, long sets, and indie uploads with embedded high-resolution artwork and accurate artist tags.',
@@ -208,7 +208,7 @@ export const CONVERTER_GUIDES = {
     title: 'Instagram Reels & Audio Downloader',
     eyebrow: 'CLEAN 1080P MP4 • AUDIO STEM EXTRACTION • ZERO WATERMARK',
     metaTitle: 'Instagram Reels to MP4 Downloader : Clean 1080p Video | SonicWave',
-    metaDescription: 'Download Instagram Reels, stories, and public videos to clean 1080p MP4 or isolated 320 kbps MP3 audio. Fast, watermark-free local extraction on Windows with zero ads.',
+    metaDescription: 'Download Instagram Reels, stories, and public videos to clean 1080p MP4 or isolated 320 kbps MP3 audio. Fast, watermark-free local extraction on Windows with popup-free desktop UX.',
     canonical: 'https://ytmp-3-five.vercel.app/convert/instagram-reels-to-mp4',
     badge: '1080p Clean MP4 • Audio Stems • No Watermark',
     summary: 'SonicWave extracts clean 1080p MP4 videos and isolated 320 kbps MP3 audio stems from Instagram Reels and public video posts. With zero watermarks, zero re-compression artifacts, and 100% local processing on Windows, you get pristine video and audio for offline viewing and editing.',
@@ -225,7 +225,7 @@ export const CONVERTER_GUIDES = {
       { feature: 'Video Resolution', sonicWave: 'Original 1080p Full HD source quality', cloud: 'Compressed down to 720p or 480p' },
       { feature: 'Audio Extraction', sonicWave: 'Isolate original audio stem to 320k MP3', cloud: 'Video only or low-quality mono audio' },
       { feature: 'Watermarks', sonicWave: 'Zero added watermarks or logos', cloud: 'Often stamps site logo onto video' },
-      { feature: 'Intrusive Ads', sonicWave: 'Zero ads, zero browser notifications', cloud: 'Excessive ads and captcha verifications' }
+      { feature: 'Intrusive Redirects', sonicWave: 'Zero popups, zero browser notifications', cloud: 'Excessive popups and captcha verifications' }
     ],
     steps: [
       {

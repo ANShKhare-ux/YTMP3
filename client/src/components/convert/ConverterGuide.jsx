@@ -162,7 +162,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
               Convert locally on Windows
             </h3>
             <p style={{ margin: 0, fontSize: 13, color: 'var(--cursor-ink-muted)' }}>
-              Portable {PACKAGE_SPECS.windowsZip.sizeLabel} ZIP &bull; Self-bootstrapping FFmpeg &bull; Zero ads
+              Portable {PACKAGE_SPECS.windowsZip.sizeLabel} ZIP &bull; Self-bootstrapping FFmpeg &bull; Ad-free desktop app
             </p>
           </div>
           <button

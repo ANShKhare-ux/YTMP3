@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   resolve: {
     alias: {
@@ -17,13 +17,15 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 700,
     rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          gsap: ['gsap', '@gsap/react'],
-          icons: ['lucide-react']
-        }
-      }
+      output: isSsrBuild
+        ? {}
+        : {
+            manualChunks: {
+              vendor: ['react', 'react-dom'],
+              gsap: ['gsap', '@gsap/react'],
+              icons: ['lucide-react']
+            }
+          }
     }
   },
   server: {
@@ -39,4 +41,4 @@ export default defineConfig({
       }
     }
   }
-})
+}))

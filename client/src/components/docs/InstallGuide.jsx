@@ -306,7 +306,7 @@ export default function InstallGuide({ onNavigate }) {
         </p>
         <ol>
           <li><strong>Install Unknown Apps Prompt:</strong> When opening <code>SonicWave.apk</code>, if Android prompts &ldquo;For your security, your phone is not allowed to install unknown apps from this source&rdquo;, tap <strong>Settings</strong> and toggle on <strong>Allow from this source</strong> for Chrome, Brave, or your Files app.</li>
-          <li><strong>Google Play Protect Notice:</strong> If Google Play Protect displays &ldquo;Unrecognized app&rdquo;, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>. SonicWave is open-source, contains zero ads, and never uploads your personal data or downloaded media.</li>
+          <li><strong>Google Play Protect Notice:</strong> If Google Play Protect displays &ldquo;Unrecognized app&rdquo;, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>. The SonicWave Android app is open-source, contains zero in-app ads, and never uploads your personal data or downloaded media.</li>
         </ol>
 
         <p>
