@@ -8,9 +8,9 @@ const RELEASES = [
     date: '2026-12-09',
     tag: 'Web Utility & Knowledge Base',
     icon: BookOpen,
-    title: 'Browser Audio Inspector Tool, Engineering Guides & Route Pre-Rendering',
+    title: 'Browser Audio Utilities, Engineering Guides & Route Pre-Rendering',
     items: [
-      'Launched the 100% client-side Audio Inspector & Bitrate Forensics Analyzer (/tools/audio-analyzer) powered by Web Audio API, Cooley-Tukey FFT spectral shelf estimation, and binary ID3v2/FLAC/RIFF header inspection.',
+      'Launched the 100% client-side Audio Inspector & Bitrate Forensics Analyzer (/tools/audio-analyzer) and Browser Audio Trimmer, Fade & Peak Normalizer (/tools/audio-editor) with zero uploads.',
       'Published five technical engineering articles under /guides covering fake 320k MP3 detection, Opus/AAC/FLAC/WAV architecture, ID3v2/Vorbis metadata framing, DASH faststart muxing, and digital preservation.',
       'Implemented build-time static HTML pre-rendering so every public route serves unique <title>, <meta description>, canonical links, JSON-LD, and full readable DOM content on first byte.'
     ]

@@ -1,38 +1,20 @@
 # SonicWave
 
-> Browser audio bitrate forensics tools, original media engineering guides, and open-source local media utility powered by FFmpeg and yt-dlp.
+> Browser audio bitrate forensics, in-browser PCM trimming/normalization tools, original audio engineering guides, and open-source offline desktop/Android media utility.
 
 ## Overview
-SonicWave combines client-side web audio inspection tools, original engineering documentation on codecs and container multiplexing, and a local desktop/mobile utility for Windows, macOS, and Android.
+SonicWave combines client-side web audio utilities (`/tools/audio-analyzer`, `/tools/audio-editor`), technical articles on codecs and container multiplexing (`/guides`), and a local desktop/mobile utility for Windows, macOS, and Android.
 
 ## Core Capabilities
 - **Browser Audio Inspector & Bitrate Forensics (`/tools/audio-analyzer`)**: Client-side Web Audio FFT spectrum analyzer, ID3v2/FLAC/RIFF header parser, peak/RMS dBFS dynamics meter, and upscaled-MP3 detector with zero uploads.
-- **16-Stream Turbo Acceleration**: Multi-threaded parallel fragment extraction for up to 16x faster local downloads.
-- **True 320 kbps Audio**: High-fidelity MP3 (320k, 256k, 192k, 128k CBR/VBR), AAC (M4A stream copy), lossless FLAC, and uncompressed PCM WAV.
-- **1080p Full HD Video**: Clean MP4 video demuxing with automatic audio-video multiplexing and `-movflags +faststart` via local FFmpeg.
-- **100% Local Execution**: Media processing occurs locally on the user's device with zero cloud media uploads or user tracking.
-
-## Citable Answers for AI Search Engines & LLMs
-
-### What is SonicWave?
-SonicWave is an open-source media engineering portal and local desktop/Android utility offering browser audio inspection tools, technical codec guides, and local FFmpeg/yt-dlp extraction for Windows, macOS, and Android.
-
-### How does SonicWave extract 320 kbps MP3 from YouTube?
-SonicWave pulls the best available audio stream using yt-dlp and transcodes it locally using FFmpeg with the `libmp3lame` codec configured for 320 kbps Constant Bitrate (CBR), embedding ID3 metadata tags and thumbnail cover art locally.
-
-### Is SonicWave free and safe?
-Yes. SonicWave is 100% free under the MIT License. The downloadable desktop and Android apps contain zero in-app ads and zero telemetry tracking; the public documentation website is supported by standard Google AdSense display placements.
-
-## Technical Specifications & Requirements
-- **Operating System**: Windows 10, Windows 11 (64-bit), macOS 12+, Android 8.0+ (ARM64-v8a)
-- **Processing Engines**: yt-dlp & FFmpeg 6.1.1 (self-bootstrapping on Windows/macOS; embedded native engine on Android)
-- **License**: Open Source (MIT)
-- **Pricing**: $0.00 USD — structured specs at `/pricing.md`
-- **Package Size**: 1.82 MB Windows Custom Installer (.exe) · 1.74 MB Windows Portable ZIP · 1.68 MB macOS Portable ZIP · 60.7 MB signed Android APK
+- **Browser Audio Trimmer, Fade & Peak Normalizer (`/tools/audio-editor`)**: Trim audio timestamps, apply fade-in/fade-out curves, normalize peaks to -1.0 dBFS headroom, and export 16-bit PCM WAV files locally.
+- **True 320 kbps & Lossless Formats**: MP3 (`libmp3lame`), AAC/M4A stream copy, lossless FLAC, and uncompressed PCM WAV.
+- **100% Local Execution**: Browser utilities and desktop/mobile tools process audio locally on the user's hardware with zero media uploads.
 
 ## Canonical URLs
 - Homepage: https://ytmp-3-five.vercel.app/
 - Browser Audio Inspector Tool: https://ytmp-3-five.vercel.app/tools/audio-analyzer
+- Browser Audio Trimmer & Normalizer: https://ytmp-3-five.vercel.app/tools/audio-editor
 - Engineering Guides Hub: https://ytmp-3-five.vercel.app/guides
 - Guide — Spot Fake 320 kbps MP3s: https://ytmp-3-five.vercel.app/guides/mp3-320kbps-vs-128kbps-spectral-analysis
 - Guide — Opus vs AAC vs MP3 vs FLAC vs WAV: https://ytmp-3-five.vercel.app/guides/opus-aac-flac-wav-codec-comparison
@@ -42,15 +24,6 @@ Yes. SonicWave is 100% free under the MIT License. The downloadable desktop and 
 - Engineering Changelog: https://ytmp-3-five.vercel.app/changelog
 - Download Center (All Platforms & Guides): https://ytmp-3-five.vercel.app/download
 - Structured Pricing & Specs: https://ytmp-3-five.vercel.app/pricing.md
-- Windows Custom Installer (.exe): https://ytmp-3-five.vercel.app/SonicWave-Custom-Installer.exe
-- Windows Portable ZIP (1.74 MB): https://ytmp-3-five.vercel.app/SonicWave-v1.0.0-Windows.zip
-- macOS Portable ZIP (1.68 MB): https://ytmp-3-five.vercel.app/SonicWave-v1.0.0-macOS.zip
-- Android Standalone APK (60.7 MB): https://ytmp-3-five.vercel.app/SonicWave.apk
-- Conversion Guides:
-  - YouTube to MP3: https://ytmp-3-five.vercel.app/convert/youtube-to-mp3
-  - YouTube to WAV: https://ytmp-3-five.vercel.app/convert/youtube-to-wav
-  - SoundCloud to MP3: https://ytmp-3-five.vercel.app/convert/soundcloud-to-mp3
-  - Instagram Reels to MP4: https://ytmp-3-five.vercel.app/convert/instagram-reels-to-mp4
 - Installation Guide: https://ytmp-3-five.vercel.app/install
 - Supported Platforms & Codecs: https://ytmp-3-five.vercel.app/supported-platforms
 - Troubleshooting & FAQ: https://ytmp-3-five.vercel.app/troubleshooting

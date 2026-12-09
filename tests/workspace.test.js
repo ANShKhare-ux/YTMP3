@@ -264,7 +264,9 @@ test('workspace - AI-SEO machine-readable files and programmatic conversion guid
   assert.ok(fs.existsSync(llmsPath), 'client/public/llms.txt must exist');
   const llmsContent = fs.readFileSync(llmsPath, 'utf8');
   assert.ok(llmsContent.includes('/pricing.md'), 'llms.txt must link to /pricing.md');
-  assert.ok(llmsContent.includes('/convert/youtube-to-mp3'), 'llms.txt must link to programmatic conversion guides');
+  assert.ok(llmsContent.includes('/tools/audio-analyzer'), 'llms.txt must link to /tools/audio-analyzer');
+  assert.ok(llmsContent.includes('/tools/audio-editor'), 'llms.txt must link to /tools/audio-editor');
+  assert.ok(llmsContent.includes('/guides'), 'llms.txt must link to /guides');
 
   // 3. Verify robots.txt AI bots
   const robotsPath = path.join(rootDir, 'client', 'public', 'robots.txt');
@@ -275,30 +277,30 @@ test('workspace - AI-SEO machine-readable files and programmatic conversion guid
   assert.ok(robotsContent.includes('PerplexityBot'), 'robots.txt must allow PerplexityBot');
   assert.ok(robotsContent.includes('ClaudeBot'), 'robots.txt must allow ClaudeBot');
 
-  // 4. Verify programmatic conversion components
-  const converterDataPath = path.join(rootDir, 'client', 'src', 'components', 'convert', 'converterData.js');
-  const converterGuidePath = path.join(rootDir, 'client', 'src', 'components', 'convert', 'ConverterGuide.jsx');
-  assert.ok(fs.existsSync(converterDataPath), 'converterData.js must exist');
-  assert.ok(fs.existsSync(converterGuidePath), 'ConverterGuide.jsx must exist');
+  // 4. Verify engineering guides and web tools exist
+  const guideDataPath = path.join(rootDir, 'client', 'src', 'components', 'guides', 'guidesData.js');
+  const guideArticlePath = path.join(rootDir, 'client', 'src', 'components', 'guides', 'GuideArticle.jsx');
+  assert.ok(fs.existsSync(guideDataPath), 'guidesData.js must exist');
+  assert.ok(fs.existsSync(guideArticlePath), 'GuideArticle.jsx must exist');
 
-  // 5. Verify sitemap.xml coverage for all 4 conversion guides
+  // 5. Verify sitemap.xml covers web tools & engineering guides while excluding /convert/* pages
   const sitemapPath = path.join(rootDir, 'client', 'public', 'sitemap.xml');
   const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
-  assert.ok(sitemapContent.includes('/convert/youtube-to-mp3'), 'sitemap.xml must include /convert/youtube-to-mp3');
-  assert.ok(sitemapContent.includes('/convert/youtube-to-wav'), 'sitemap.xml must include /convert/youtube-to-wav');
-  assert.ok(sitemapContent.includes('/convert/soundcloud-to-mp3'), 'sitemap.xml must include /convert/soundcloud-to-mp3');
-  assert.ok(sitemapContent.includes('/convert/instagram-reels-to-mp4'), 'sitemap.xml must include /convert/instagram-reels-to-mp4');
+  assert.ok(sitemapContent.includes('/tools/audio-analyzer'), 'sitemap.xml must include /tools/audio-analyzer');
+  assert.ok(sitemapContent.includes('/tools/audio-editor'), 'sitemap.xml must include /tools/audio-editor');
+  assert.ok(sitemapContent.includes('/guides/mp3-320kbps-vs-128kbps-spectral-analysis'), 'sitemap.xml must include engineering guide articles');
+  assert.strictEqual(sitemapContent.includes('/convert/youtube-to-mp3'), false, 'sitemap.xml must exclude /convert/youtube-to-mp3');
 
-  // 6. Verify App.jsx router includes conversion routes
+  // 6. Verify App.jsx router handles web tools, guides, and /convert redirect fallback
   const appJsx = fs.readFileSync(path.join(rootDir, 'client', 'src', 'App.jsx'), 'utf8');
-  assert.ok(appJsx.includes('/convert/youtube-to-mp3'), 'App.jsx must route /convert/youtube-to-mp3');
-  assert.ok(appJsx.includes('/convert/youtube-to-wav'), 'App.jsx must route /convert/youtube-to-wav');
-  assert.ok(appJsx.includes('/convert/soundcloud-to-mp3'), 'App.jsx must route /convert/soundcloud-to-mp3');
-  assert.ok(appJsx.includes('/convert/instagram-reels-to-mp4'), 'App.jsx must route /convert/instagram-reels-to-mp4');
+  assert.ok(appJsx.includes('/tools/audio-analyzer'), 'App.jsx must route /tools/audio-analyzer');
+  assert.ok(appJsx.includes('/tools/audio-editor'), 'App.jsx must route /tools/audio-editor');
+  assert.ok(appJsx.includes("pathname.startsWith('/convert')"), 'App.jsx must fall back /convert routes to guides');
 
   // 7. Verify index.html includes pre-rendered crawlable links
   const indexHtml = fs.readFileSync(path.join(rootDir, 'client', 'index.html'), 'utf8');
-  assert.ok(indexHtml.includes('href="/convert/youtube-to-mp3"'), 'index.html must link to /convert/youtube-to-mp3');
+  assert.ok(indexHtml.includes('href="/tools/audio-analyzer"'), 'index.html must link to /tools/audio-analyzer');
+  assert.ok(indexHtml.includes('href="/tools/audio-editor"'), 'index.html must link to /tools/audio-editor');
   assert.ok(indexHtml.includes('href="/pricing.md"'), 'index.html must link to /pricing.md');
 });
 
@@ -403,7 +405,9 @@ test('workspace - web tools, engineering guides, changelog, and prerender setup 
     path.join(rootDir, 'client', 'src', 'routeMeta.js'),
     path.join(rootDir, 'client', 'src', 'entry-server.jsx'),
     path.join(rootDir, 'client', 'src', 'utils', 'audioAnalyzer.js'),
+    path.join(rootDir, 'client', 'src', 'utils', 'audioEditor.js'),
     path.join(rootDir, 'client', 'src', 'components', 'tools', 'AudioAnalyzer.jsx'),
+    path.join(rootDir, 'client', 'src', 'components', 'tools', 'AudioEditor.jsx'),
     path.join(rootDir, 'client', 'src', 'components', 'guides', 'guidesData.js'),
     path.join(rootDir, 'client', 'src', 'components', 'guides', 'GuidesHub.jsx'),
     path.join(rootDir, 'client', 'src', 'components', 'guides', 'GuideArticle.jsx'),
@@ -430,13 +434,17 @@ test('workspace - web tools, engineering guides, changelog, and prerender setup 
   // Verify pre-rendered dist outputs when client/dist exists
   const distAbout = path.join(rootDir, 'client', 'dist', 'about.html');
   const distAnalyzer = path.join(rootDir, 'client', 'dist', 'tools', 'audio-analyzer.html');
-  if (fs.existsSync(distAbout) && fs.existsSync(distAnalyzer)) {
+  const distEditor = path.join(rootDir, 'client', 'dist', 'tools', 'audio-editor.html');
+  if (fs.existsSync(distAbout) && fs.existsSync(distAnalyzer) && fs.existsSync(distEditor)) {
     const aboutHtml = fs.readFileSync(distAbout, 'utf8');
     const analyzerHtml = fs.readFileSync(distAnalyzer, 'utf8');
+    const editorHtml = fs.readFileSync(distEditor, 'utf8');
     assert.ok(aboutHtml.includes('About SonicWave'), 'dist/about.html must contain pre-rendered About content inside #root');
     assert.ok(aboutHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/about" />'), 'dist/about.html must have self-referencing canonical');
     assert.ok(analyzerHtml.includes('Audio Inspector'), 'dist/tools/audio-analyzer.html must contain pre-rendered Audio Inspector markup');
     assert.ok(analyzerHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/tools/audio-analyzer" />'), 'dist/tools/audio-analyzer.html must have self-referencing canonical');
+    assert.ok(editorHtml.includes('Peak Normalizer'), 'dist/tools/audio-editor.html must contain pre-rendered Audio Editor markup');
+    assert.ok(editorHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/tools/audio-editor" />'), 'dist/tools/audio-editor.html must have self-referencing canonical');
   }
 });
 

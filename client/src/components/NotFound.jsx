@@ -35,12 +35,12 @@ const DESTINATION_CARDS = [
     badge: 'Articles'
   },
   {
-    title: 'Download Center',
-    desc: `Get SonicWave v1.0.0 (${PACKAGE_SPECS.windowsZip.sizeLabel} portable zip or ${PACKAGE_SPECS.windowsExe.sizeLabel} installer) with zero telemetry.`,
-    href: '/download',
-    view: 'download',
+    title: 'Browser Audio Editor',
+    desc: 'Trim timestamps, add fade-in/out envelopes, normalize peaks to -1.0 dBFS, and export WAV locally.',
+    href: '/tools/audio-editor',
+    view: 'audio-editor',
     icon: Download,
-    badge: 'Desktop'
+    badge: 'Web Tool'
   },
   {
     title: 'Supported Platforms',

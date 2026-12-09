@@ -107,3 +107,36 @@ test('audioAnalyzer - detects frequency ceiling difference and flags upscaled 32
   assert.ok(fake320Analysis.frequencyCeilingHz <= 16000, `Expected <= 16000 Hz, got ${fake320Analysis.frequencyCeilingHz}`);
   assert.ok(fake320Analysis.verdict.startsWith('Suspected upscaled 320k file'), `Unexpected verdict: ${fake320Analysis.verdict}`);
 });
+
+test('audioEditor - trims, applies fades, normalizes peak to -1 dBFS, and encodes valid WAV', async () => {
+  const editorUrl = pathToFileURL(
+    path.resolve(__dirname, '..', 'client', 'src', 'utils', 'audioEditor.js')
+  ).href;
+  const { processPcmEdit, encodeWavFromChannels } = await import(editorUrl);
+  const { parseAudioHeaders } = await loadAnalyzer();
+
+  const sr = 44100;
+  const src = new Float32Array(sr * 2);
+  for (let i = 0; i < src.length; i++) {
+    src[i] = 0.25 * Math.sin((2 * Math.PI * 440 * i) / sr);
+  }
+
+  const res = processPcmEdit([src], sr, {
+    startSec: 0.5,
+    endSec: 1.5,
+    fadeInSec: 0.1,
+    fadeOutSec: 0.1,
+    targetPeakDbfs: -1.0
+  });
+
+  assert.strictEqual(res.durationSec, 1);
+  assert.ok(Math.abs(res.peakDbfs - (-1.0)) < 0.05, `Expected ~ -1.0 dBFS, got ${res.peakDbfs}`);
+  assert.strictEqual(res.editedChannels[0][0], 0, 'Fade-in start sample should be 0');
+  assert.strictEqual(res.editedChannels[0][res.editedChannels[0].length - 1], 0, 'Fade-out end sample should be 0');
+
+  const wav = encodeWavFromChannels(res.editedChannels, sr);
+  const parsed = parseAudioHeaders(new Uint8Array(wav), 'edited.wav', wav.byteLength);
+  assert.strictEqual(parsed.container, 'RIFF WAVE (.wav)');
+  assert.strictEqual(parsed.sampleRate, sr);
+  assert.strictEqual(parsed.channels, 1);
+});

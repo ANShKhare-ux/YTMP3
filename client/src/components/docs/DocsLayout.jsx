@@ -8,18 +8,18 @@ import {
   ArrowLeft,
   ExternalLink,
   HelpCircle,
-  Music2,
   Activity,
   BookOpen,
-  History
+  History,
+  Scissors
 } from 'lucide-react';
 
 const DOCS_TABS = [
   { id: 'analyzer', label: 'Audio Analyzer', path: '/tools/audio-analyzer', view: 'audio-analyzer', icon: Activity },
+  { id: 'editor', label: 'Audio Editor', path: '/tools/audio-editor', view: 'audio-editor', icon: Scissors },
   { id: 'guides', label: 'Engineering Guides', path: '/guides', view: 'guides', icon: BookOpen },
   { id: 'install', label: 'Installation Guide', path: '/install', view: 'install', icon: Download },
   { id: 'platforms', label: 'Platforms & Codecs', path: '/supported-platforms', view: 'platforms-guide', icon: Layers },
-  { id: 'converters', label: 'Format Guides', path: '/convert/youtube-to-mp3', view: 'convert-youtube-to-mp3', icon: Music2 },
   { id: 'troubleshooting', label: 'Troubleshooting', path: '/troubleshooting', view: 'troubleshooting', icon: Terminal },
   { id: 'changelog', label: 'Changelog', path: '/changelog', view: 'changelog', icon: History },
 ];
@@ -163,6 +163,7 @@ export default function DocsLayout({
             <div className="legal-footer-links">
               <a href="/" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
               <a href="/tools/audio-analyzer" onClick={(e) => handleLinkClick(e, '/tools/audio-analyzer', 'audio-analyzer')}>Audio Analyzer</a>
+              <a href="/tools/audio-editor" onClick={(e) => handleLinkClick(e, '/tools/audio-editor', 'audio-editor')}>Audio Editor</a>
               <a href="/guides" onClick={(e) => handleLinkClick(e, '/guides', 'guides')}>Guides</a>
               <a href="/changelog" onClick={(e) => handleLinkClick(e, '/changelog', 'changelog')}>Changelog</a>
               <a href="/install" onClick={(e) => handleLinkClick(e, '/install', 'install')}>Installation</a>

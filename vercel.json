@@ -9,7 +9,8 @@
     { "source": "/about-us", "destination": "/about", "permanent": true },
     { "source": "/downloads", "destination": "/download", "permanent": true },
     { "source": "/landing", "destination": "/", "permanent": true },
-    { "source": "/convert", "destination": "/convert/youtube-to-mp3", "permanent": true }
+    { "source": "/convert", "destination": "/guides", "permanent": true },
+    { "source": "/convert/:path*", "destination": "/guides", "permanent": true }
   ],
   "headers": [
     {

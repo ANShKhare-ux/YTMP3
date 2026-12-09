@@ -120,6 +120,7 @@ const FOOTER_COLUMNS = [
     title: 'Web Tools & Guides',
     links: [
       { label: 'Browser Audio Analyzer', href: '/tools/audio-analyzer' },
+      { label: 'Browser Audio Editor', href: '/tools/audio-editor' },
       { label: 'Engineering Guides', href: '/guides' },
       { label: 'Spot Fake 320k MP3s', href: '/guides/mp3-320kbps-vs-128kbps-spectral-analysis' },
       { label: 'Codec Comparison', href: '/guides/opus-aac-flac-wav-codec-comparison' },
@@ -589,6 +590,19 @@ export default function LandingPage({
                 Audio Analyzer Tool
               </a>
               <a
+                href="/tools/audio-editor"
+                className="cursor-mobile-nav-link"
+                onClick={(e) => {
+                  setIsMobileMenuOpen(false);
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('audio-editor', '/tools/audio-editor');
+                  }
+                }}
+              >
+                Audio Trimmer &amp; Normalizer
+              </a>
+              <a
                 href="/guides"
                 className="cursor-mobile-nav-link"
                 onClick={(e) => {
@@ -699,35 +713,52 @@ export default function LandingPage({
           <div className="sw-hero-split">
             <div className="sw-hero-copy">
               <h1 className="cursor-display-xl">
-                Extract 320 kbps audio and 1080p video locally
+                Browser audio tools, forensics &amp; local media studio
               </h1>
 
               <p className="cursor-body-lg">
-                Save MP3, lossless FLAC, 1080p MP4, and photo galleries from YouTube, Instagram,
-                TikTok, and 1,000+ sites on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}. Desktop &amp; mobile software runs offline with embedded FFmpeg and zero tracking.
+                Inspect MP3 bitrates and FFT spectra, trim and normalize WAV tracks directly in your browser, read FFmpeg codec engineering guides, or run our open-source offline desktop utility on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}.
               </p>
 
               <div className="cursor-hero-cta-row">
+                <a
+                  href="/tools/audio-analyzer"
+                  className="cursor-button-primary cursor-btn-lg"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate('audio-analyzer', '/tools/audio-analyzer');
+                    }
+                  }}
+                >
+                  <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <span>Open Audio Analyzer</span>
+                </a>
+
+                <a
+                  href="/tools/audio-editor"
+                  className="cursor-button-secondary cursor-btn-lg"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate('audio-editor', '/tools/audio-editor');
+                    }
+                  }}
+                >
+                  <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <span>Trim &amp; Normalize Audio</span>
+                </a>
+
                 <button
                   type="button"
-                  className="cursor-button-primary cursor-btn-lg cursor-btn-download-now"
+                  className="cursor-button-secondary cursor-btn-lg cursor-btn-download-now"
                   onClick={handleDownloadClick}
                   id="hero-download-btn"
                   aria-label="Download SonicWave"
                 >
                   <Download size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span>Download SonicWave</span>
+                  <span>Desktop App</span>
                 </button>
-
-                <a
-                  href="#how-it-works"
-                  className="cursor-button-secondary cursor-btn-lg"
-                  onClick={(e) => handleSmoothScroll(e, '#how-it-works')}
-                  aria-label="View 3-step installation guide"
-                >
-                  <Terminal size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span>Installation guide</span>
-                </a>
               </div>
 
               <div className="cursor-hero-sub-formats">
@@ -1568,6 +1599,28 @@ export default function LandingPage({
             </a>
 
             <a
+              href="/tools/audio-editor"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('audio-editor', '/tools/audio-editor');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">Browser Audio Trimmer &amp; Normalizer</h3>
+                <p className="cursor-card-body">
+                  Trim clips, apply fade-in/out curves, normalize peaks to -1.0 dBFS, and export clean 16-bit WAV locally.
+                </p>
+              </div>
+            </a>
+
+            <a
               href="/guides/mp3-320kbps-vs-128kbps-spectral-analysis"
               className="cursor-feature-card"
               style={{ textDecoration: 'none' }}
@@ -1780,6 +1833,7 @@ export default function LandingPage({
           } else if (onNavigate) {
             if (href === '/download') onNavigate('download', '/download');
             else if (href === '/tools/audio-analyzer') onNavigate('audio-analyzer', '/tools/audio-analyzer');
+            else if (href === '/tools/audio-editor') onNavigate('audio-editor', '/tools/audio-editor');
             else if (href === '/guides') onNavigate('guides', '/guides');
             else if (href.startsWith('/guides/')) onNavigate(`guide-${href.slice('/guides/'.length)}`, href);
             else if (href === '/changelog') onNavigate('changelog', '/changelog');

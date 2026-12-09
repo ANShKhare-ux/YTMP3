@@ -1,4 +1,3 @@
-import { CONVERTER_GUIDES } from './components/convert/converterData.js';
 import { ENGINEERING_GUIDES } from './components/guides/guidesData.js';
 
 const BASE_URL = 'https://ytmp-3-five.vercel.app';
@@ -7,8 +6,8 @@ export const STATIC_ROUTES = [
   {
     path: '/',
     view: 'landing',
-    title: 'SonicWave — Audio Tools, Engineering Guides & Local Media Utility',
-    description: 'Browser-based audio bitrate forensics analyzer, original codec & ID3v2 engineering guides, and open-source local media converter for Windows, macOS, and Android.',
+    title: 'SonicWave — Browser Audio Forensics, Trim Studio & Engineering Guides',
+    description: 'Inspect MP3 bitrates and FFT spectra, trim and normalize audio locally in your browser, explore FFmpeg codec engineering guides, or run our open-source offline desktop studio.',
     canonical: `${BASE_URL}/`
   },
   {
@@ -17,6 +16,13 @@ export const STATIC_ROUTES = [
     title: 'Browser Audio Inspector & Bitrate Forensics Tool | SonicWave',
     description: 'Inspect MP3, WAV, FLAC, M4A, and Ogg/Opus files locally in your browser. Verify true frequency cutoff, detect upscaled 320 kbps MP3s, check ID3v2 cover tags, peak dBFS, and crest factor.',
     canonical: `${BASE_URL}/tools/audio-analyzer`
+  },
+  {
+    path: '/tools/audio-editor',
+    view: 'audio-editor',
+    title: 'Browser Audio Trimmer, Fade & Peak Normalizer | SonicWave',
+    description: 'Trim audio clips, apply smooth fade-in and fade-out curves, normalize peak headroom to -1.0 dBFS, and export clean PCM WAV files directly in your browser with zero uploads.',
+    canonical: `${BASE_URL}/tools/audio-editor`
   },
   {
     path: '/guides',
@@ -54,7 +60,7 @@ export const STATIC_ROUTES = [
     path: '/download',
     view: 'download',
     title: 'Download SonicWave : Official Windows, Android & macOS Installers',
-    description: 'Download SonicWave v1.0.0 for Windows (Custom Native Installer & Portable ZIP), Android (Embedded Engine APK), and macOS. Free, open-source, 16-stream local media utility.',
+    description: 'Download SonicWave v1.0.0 for Windows (Custom Native Installer & Portable ZIP), Android (Embedded Engine APK), and macOS. Free, open-source offline audio utility.',
     canonical: `${BASE_URL}/download`
   },
   {
@@ -68,41 +74,34 @@ export const STATIC_ROUTES = [
     path: '/supported-platforms',
     view: 'platforms-guide',
     title: 'Supported Platforms & Media Formats : SonicWave Audio & Video Specs',
-    description: 'Technical guide to supported platforms (YouTube, SoundCloud, TikTok, Instagram, and 1,000+ sources), 320 kbps MP3, FLAC, WAV, AAC, and 1080p MP4 specs in SonicWave.',
+    description: 'Technical guide to supported audio/video containers, 320 kbps MP3, FLAC, WAV, AAC, and 1080p MP4 FFmpeg specifications in SonicWave.',
     canonical: `${BASE_URL}/supported-platforms`
   },
   {
     path: '/troubleshooting',
     view: 'troubleshooting',
     title: 'SonicWave Troubleshooting & Diagnostic Guide : Fix Common Issues',
-    description: 'Diagnose and resolve common issues in SonicWave for Windows and Android, including SmartScreen popups, Android APK sideloading permissions, extraction timeouts, and FFmpeg binary checks.',
+    description: 'Diagnose and resolve common issues in SonicWave for Windows and Android, including SmartScreen popups, Android APK sideloading permissions, and FFmpeg binary checks.',
     canonical: `${BASE_URL}/troubleshooting`
   },
-  ...Object.values(CONVERTER_GUIDES).map((guide) => ({
-    path: `/convert/${guide.slug}`,
-    view: `convert-${guide.slug}`,
-    title: guide.metaTitle,
-    description: guide.metaDescription,
-    canonical: guide.canonical
-  })),
   {
     path: '/about',
     view: 'about',
     title: 'About Us : SonicWave Open-Source Media Project',
-    description: 'Learn about SonicWave, our mission to provide clean local media conversion, our open-source philosophy, engineering standards, and the team behind the software.',
+    description: 'Learn about SonicWave, our mission to provide clean local media tools, our open-source philosophy, engineering standards, and the team behind the software.',
     canonical: `${BASE_URL}/about`
   },
   {
     path: '/privacy',
     view: 'privacy',
-    title: 'Privacy Policy : SonicWave Windows Media Converter',
-    description: 'Learn how data, local media conversion, storage, and device privacy are handled across the SonicWave website and Windows utility.',
+    title: 'Privacy Policy : SonicWave Media Utility',
+    description: 'Learn how data, local audio processing, browser tools, storage, and device privacy are handled across the SonicWave website and desktop utility.',
     canonical: `${BASE_URL}/privacy`
   },
   {
     path: '/terms',
     view: 'terms',
-    title: 'Terms of Use : SonicWave Windows Media Converter',
+    title: 'Terms of Use : SonicWave Media Utility',
     description: 'Review the terms of use for SonicWave. Understand permitted personal use, software licensing under MIT, disclaimers, and user responsibilities.',
     canonical: `${BASE_URL}/terms`
   },
@@ -110,7 +109,7 @@ export const STATIC_ROUTES = [
     path: '/copyright-acceptable-use',
     view: 'copyright',
     title: 'Copyright & Acceptable Use Policy : SonicWave',
-    description: 'Guidelines on authorized media downloading, personal archiving, copyright compliance, and acceptable use of the SonicWave conversion utility.',
+    description: 'Guidelines on authorized personal archiving, Creative Commons media, copyright compliance, and acceptable use of the SonicWave software.',
     canonical: `${BASE_URL}/copyright-acceptable-use`
   },
   {

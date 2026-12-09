@@ -12,6 +12,7 @@ import SupportedPlatforms from './components/docs/SupportedPlatforms';
 import TroubleshootingGuide from './components/docs/TroubleshootingGuide';
 import ConverterGuide from './components/convert/ConverterGuide';
 import AudioAnalyzer from './components/tools/AudioAnalyzer';
+import AudioEditor from './components/tools/AudioEditor';
 import GuidesHub from './components/guides/GuidesHub';
 import GuideArticle from './components/guides/GuideArticle';
 import ChangelogPage from './components/guides/ChangelogPage';
@@ -19,6 +20,7 @@ import { ENGINEERING_GUIDES } from './components/guides/guidesData';
 
 function resolveRoute(pathname, hash) {
   if (pathname === '/tools/audio-analyzer' || hash === '#tools/audio-analyzer' || hash === '#/tools/audio-analyzer') return 'audio-analyzer';
+  if (pathname === '/tools/audio-editor' || hash === '#tools/audio-editor' || hash === '#/tools/audio-editor') return 'audio-editor';
   if (pathname === '/guides' || hash === '#guides' || hash === '#/guides') return 'guides';
   if (pathname === '/changelog' || hash === '#changelog' || hash === '#/changelog') return 'changelog';
   if (pathname.startsWith('/guides/')) {
@@ -30,11 +32,7 @@ function resolveRoute(pathname, hash) {
   if (pathname === '/install' || hash === '#install' || hash === '#/install') return 'install';
   if (pathname === '/supported-platforms' || hash === '#supported-platforms' || hash === '#/supported-platforms') return 'platforms-guide';
   if (pathname === '/troubleshooting' || hash === '#troubleshooting' || hash === '#/troubleshooting') return 'troubleshooting';
-  if (pathname === '/convert/youtube-to-mp3' || hash === '#convert/youtube-to-mp3' || hash === '#/convert/youtube-to-mp3') return 'convert-youtube-to-mp3';
-  if (pathname === '/convert/youtube-to-wav' || hash === '#convert/youtube-to-wav' || hash === '#/convert/youtube-to-wav') return 'convert-youtube-to-wav';
-  if (pathname === '/convert/soundcloud-to-mp3' || hash === '#convert/soundcloud-to-mp3' || hash === '#/convert/soundcloud-to-mp3') return 'convert-soundcloud-to-mp3';
-  if (pathname === '/convert/instagram-reels-to-mp4' || hash === '#convert/instagram-reels-to-mp4' || hash === '#/convert/instagram-reels-to-mp4') return 'convert-instagram-reels-to-mp4';
-  if (pathname === '/convert' || hash === '#convert' || hash === '#/convert') return 'convert-youtube-to-mp3';
+  if (pathname.startsWith('/convert')) return 'guides';
   if (pathname === '/privacy' || hash === '#privacy' || hash === '#/privacy') return 'privacy';
   if (pathname === '/terms' || hash === '#terms' || hash === '#/terms') return 'terms';
   if (pathname === '/copyright-acceptable-use' || hash === '#copyright-acceptable-use' || hash === '#/copyright-acceptable-use') return 'copyright';
@@ -111,6 +109,9 @@ export default function App({ initialPath }) {
   const renderCurrentView = () => {
     if (currentView === 'audio-analyzer') {
       return <AudioAnalyzer onNavigate={navigateTo} />;
+    }
+    if (currentView === 'audio-editor') {
+      return <AudioEditor onNavigate={navigateTo} />;
     }
     if (currentView === 'guides') {
       return <GuidesHub onNavigate={navigateTo} />;
