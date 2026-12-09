@@ -19,7 +19,7 @@ export default function InstallGuide({ onNavigate }) {
   useDocumentMetadata({
     title: 'SonicWave Installation Guide : Windows, macOS & Android Setup',
     description: 'Step-by-step installation instructions for SonicWave on Windows 11/10, macOS (Apple Silicon & Intel), and Android phones. Learn how to extract packages, launch start scripts, or sideload the standalone APK.',
-    canonical: 'https://ytmp-3-five.vercel.app/install'
+    canonical: 'https://sonicwave.js.org/install'
   });
 
   return (
@@ -369,25 +369,25 @@ export default function InstallGuide({ onNavigate }) {
               "@type": "HowToStep",
               "name": "Download the Portable ZIP",
               "text": "Download SonicWave-v1.0.0-Windows.zip from the official website.",
-              "url": "https://ytmp-3-five.vercel.app/install#step1"
+              "url": "https://sonicwave.js.org/install#step1"
             },
             {
               "@type": "HowToStep",
               "name": "Extract Archive",
               "text": "Right-click the ZIP and extract files to a chosen directory like C:\\SonicWave.",
-              "url": "https://ytmp-3-five.vercel.app/install#step2"
+              "url": "https://sonicwave.js.org/install#step2"
             },
             {
               "@type": "HowToStep",
               "name": "Launch start.bat",
               "text": "Double click start.bat to bootstrap yt-dlp and FFmpeg and launch local servers.",
-              "url": "https://ytmp-3-five.vercel.app/install#step3"
+              "url": "https://sonicwave.js.org/install#step3"
             },
             {
               "@type": "HowToStep",
               "name": "Start Converting",
               "text": "Open your browser to http://localhost:5173 to convert and audition media.",
-              "url": "https://ytmp-3-five.vercel.app/install#step4"
+              "url": "https://sonicwave.js.org/install#step4"
             }
           ]
         })

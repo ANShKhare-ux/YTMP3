@@ -7,7 +7,7 @@ export default function PrivacyPolicy({ onNavigate }) {
   useDocumentMetadata({
     title: 'Privacy Policy : SonicWave Windows Media Converter',
     description: 'Learn how data, local media conversion, storage, and device privacy are handled across the SonicWave website and Windows utility.',
-    canonical: 'https://ytmp-3-five.vercel.app/privacy'
+    canonical: 'https://sonicwave.js.org/privacy'
   });
 
   return (
@@ -38,7 +38,7 @@ export default function PrivacyPolicy({ onNavigate }) {
       <section className="legal-section">
         <h2>1. Scope &amp; Architecture Overview</h2>
         <p>
-          This Privacy Policy applies to the SonicWave website located at <code>https://ytmp-3-five.vercel.app/</code> (the &ldquo;Website&rdquo;) and the SonicWave desktop application and local conversion server (the &ldquo;Application&rdquo;).
+          This Privacy Policy applies to the SonicWave website located at <code>https://sonicwave.js.org/</code> (the &ldquo;Website&rdquo;) and the SonicWave desktop application and local conversion server (the &ldquo;Application&rdquo;).
         </p>
         <p>
           SonicWave is built with a dual architecture. Understanding where and how your data moves depends on which component you interact with:
@@ -143,7 +143,7 @@ export default function PrivacyPolicy({ onNavigate }) {
       <section className="legal-section">
         <h2>4. Third-Party Advertising, Cookies &amp; Google AdSense Compliance</h2>
         <p>
-          To maintain free web hosting, automated build testing, and continuous open-source documentation updates, our public website (<code>https://ytmp-3-five.vercel.app/</code>) delivers non-intrusive standard web advertising served through Google AdSense.
+          To maintain free web hosting, automated build testing, and continuous open-source documentation updates, our public website (<code>https://sonicwave.js.org/</code>) delivers non-intrusive standard web advertising served through Google AdSense.
         </p>
 
         <h3>4.1 Google AdSense &amp; Third-Party Cookies</h3>

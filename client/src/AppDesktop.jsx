@@ -1223,14 +1223,14 @@ export default function App({ onNavigate }) {
               SonicWave &bull; Spotify-Vibe Studio Converter &bull; Powered by yt-dlp &amp; FFmpeg
             </p>
             <div className="spotify-footer-links" style={{ display: 'flex', gap: '16px', justifyContent: 'center', marginTop: '10px', flexWrap: 'wrap' }}>
-              <a href="https://ytmp-3-five.vercel.app/" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('landing', '/landing'); } }}>Overview</a>
-              <a href="https://ytmp-3-five.vercel.app/install" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('install', '/install'); } }}>Setup Guide</a>
-              <a href="https://ytmp-3-five.vercel.app/supported-platforms" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('platforms-guide', '/supported-platforms'); } }}>Platforms</a>
-              <a href="https://ytmp-3-five.vercel.app/troubleshooting" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('troubleshooting', '/troubleshooting'); } }}>Troubleshooting</a>
-              <a href="https://ytmp-3-five.vercel.app/about" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('about', '/about'); } }}>About</a>
-              <a href="https://ytmp-3-five.vercel.app/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('privacy', '/privacy'); } }}>Privacy</a>
-              <a href="https://ytmp-3-five.vercel.app/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('terms', '/terms'); } }}>Terms</a>
-              <a href="https://ytmp-3-five.vercel.app/contact" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('contact', '/contact'); } }}>Contact</a>
+              <a href="https://sonicwave.js.org/" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('landing', '/landing'); } }}>Overview</a>
+              <a href="https://sonicwave.js.org/install" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('install', '/install'); } }}>Setup Guide</a>
+              <a href="https://sonicwave.js.org/supported-platforms" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('platforms-guide', '/supported-platforms'); } }}>Platforms</a>
+              <a href="https://sonicwave.js.org/troubleshooting" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('troubleshooting', '/troubleshooting'); } }}>Troubleshooting</a>
+              <a href="https://sonicwave.js.org/about" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('about', '/about'); } }}>About</a>
+              <a href="https://sonicwave.js.org/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('privacy', '/privacy'); } }}>Privacy</a>
+              <a href="https://sonicwave.js.org/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('terms', '/terms'); } }}>Terms</a>
+              <a href="https://sonicwave.js.org/contact" target="_blank" rel="noopener noreferrer" onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('contact', '/contact'); } }}>Contact</a>
             </div>
           </footer>
         </div>

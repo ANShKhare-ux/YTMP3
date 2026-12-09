@@ -74,7 +74,7 @@ export default function NotFound({ onNavigate }) {
   useDocumentMetadata({
     title: '404: Page Not Found : SonicWave',
     description: 'The requested page could not be found. Return to the SonicWave homepage or setup guide.',
-    canonical: 'https://ytmp-3-five.vercel.app/404',
+    canonical: 'https://sonicwave.js.org/404',
     noindex: true
   });
 

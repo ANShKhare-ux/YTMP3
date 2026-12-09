@@ -14,7 +14,7 @@ export const ENGINEERING_GUIDES = [
     title: 'How to Spot Fake 320 kbps MP3s: Psychoacoustic Cutoffs & Spectral Analysis',
     metaTitle: 'How to Spot Fake 320 kbps MP3s: Spectral Forensics Guide | SonicWave',
     metaDescription: 'Learn how MP3 psychoacoustic low-pass filters work at 128k, 192k, and 320k CBR, why upscaling creates a 16 kHz frequency shelf, and how to inspect files locally.',
-    canonical: 'https://ytmp-3-five.vercel.app/guides/mp3-320kbps-vs-128kbps-spectral-analysis',
+    canonical: 'https://sonicwave.js.org/guides/mp3-320kbps-vs-128kbps-spectral-analysis',
     summary: 'Container headers only state how an audio file was last saved—not its acoustic source. Spectral cutoff inspection reveals whether a 320 kbps MP3 was encoded from a lossless master or padded from a 128 kbps stream.',
     sections: [
       {
@@ -67,7 +67,7 @@ export const ENGINEERING_GUIDES = [
     title: 'Opus vs. AAC vs. MP3 vs. FLAC vs. WAV: Technical Codec & Archival Guide',
     metaTitle: 'Opus vs AAC vs MP3 vs FLAC vs WAV Comparison | SonicWave',
     metaDescription: 'Deep technical comparison of Opus, AAC-LC, MP3, FLAC, and PCM WAV codecs: psychoacoustic efficiency, generation loss, DAW workflow support, and direct stream copy.',
-    canonical: 'https://ytmp-3-five.vercel.app/guides/opus-aac-flac-wav-codec-comparison',
+    canonical: 'https://sonicwave.js.org/guides/opus-aac-flac-wav-codec-comparison',
     summary: 'Choosing the right audio format depends on whether your target is hardware compatibility, archival bit-accuracy, or avoiding double lossy transcoding.',
     sections: [
       {
@@ -112,7 +112,7 @@ export const ENGINEERING_GUIDES = [
     title: 'Inside ID3v2.4, Vorbis Comments & MP4 Atoms: How Audio Tags Work',
     metaTitle: 'ID3v2.4, Vorbis Comments & MP4 Cover Art Architecture | SonicWave',
     metaDescription: 'Understand how ID3v2 headers, syncsafe integers, APIC cover frames, Vorbis metadata blocks, and MP4 covr atoms store song tags and artwork across platforms.',
-    canonical: 'https://ytmp-3-five.vercel.app/guides/id3v2-metadata-album-art-architecture',
+    canonical: 'https://sonicwave.js.org/guides/id3v2-metadata-album-art-architecture',
     summary: 'Cross-platform audio libraries fail to display titles or album covers when encoders mismatch ID3v2 text encodings, syncsafe frame lengths, or JPEG MIME headers.',
     sections: [
       {
@@ -149,7 +149,7 @@ export const ENGINEERING_GUIDES = [
     title: 'Understanding DASH Split Streams, Container Muxing & MP4 Faststart',
     metaTitle: 'DASH Split Streams, FFmpeg Muxing & MP4 Faststart | SonicWave',
     metaDescription: 'How adaptive video platforms split 1080p video and audio into separate DASH streams, how FFmpeg multiplexes tracks losslessly, and why moov atom faststart enables instant seeking.',
-    canonical: 'https://ytmp-3-five.vercel.app/guides/ffmpeg-muxing-faststart-dash-streams',
+    canonical: 'https://sonicwave.js.org/guides/ffmpeg-muxing-faststart-dash-streams',
     summary: 'High-definition web video above 720p is almost never stored as one pre-merged file; adaptive DASH players fetch separate video and audio tracks that must be multiplexed cleanly.',
     sections: [
       {
@@ -185,7 +185,7 @@ export const ENGINEERING_GUIDES = [
     title: 'Digital Preservation, Creative Commons Audio & Clean Local Archiving',
     metaTitle: 'Digital Preservation & Open-Format Media Archiving Guide | SonicWave',
     metaDescription: 'Best practices for lawful offline archiving of Creative Commons audio, public-domain lectures, podcasts, and personal project backups using open containers and checksums.',
-    canonical: 'https://ytmp-3-five.vercel.app/guides/personal-media-archiving-and-open-formats',
+    canonical: 'https://sonicwave.js.org/guides/personal-media-archiving-and-open-formats',
     summary: 'Links rot, platforms reorganize catalogs, and creator channels disappear. Building a lawful personal archive requires open containers, normalized filenames, and deterministic metadata.',
     sections: [
       {

@@ -7,7 +7,7 @@ export default function TermsOfUse({ onNavigate }) {
   useDocumentMetadata({
     title: 'Terms of Use : SonicWave Windows Media Converter',
     description: 'Review the terms of use for SonicWave. Understand permitted personal use, software licensing under MIT, disclaimers, and user responsibilities.',
-    canonical: 'https://ytmp-3-five.vercel.app/terms'
+    canonical: 'https://sonicwave.js.org/terms'
   });
 
   return (
@@ -41,7 +41,7 @@ export default function TermsOfUse({ onNavigate }) {
           These Terms of Use (&ldquo;Terms&rdquo;) constitute an agreement between you (&ldquo;User&rdquo; or &ldquo;you&rdquo;) and the SonicWave open-source project and its maintainers (&ldquo;SonicWave&rdquo;, &ldquo;we&rdquo;, or &ldquo;us&rdquo;).
         </p>
         <p>
-          By accessing or using the website at <code>https://ytmp-3-five.vercel.app/</code> (the &ldquo;Website&rdquo;), or downloading, cloning, or running the SonicWave desktop bundle and server (the &ldquo;Software&rdquo;), you acknowledge that you have read, understood, and agreed to be bound by these Terms and our <a href="/privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy', '/privacy'); }}>Privacy Policy</a>. If you do not agree to these Terms, you must discontinue use of the Website and uninstall the Software.
+          By accessing or using the website at <code>https://sonicwave.js.org/</code> (the &ldquo;Website&rdquo;), or downloading, cloning, or running the SonicWave desktop bundle and server (the &ldquo;Software&rdquo;), you acknowledge that you have read, understood, and agreed to be bound by these Terms and our <a href="/privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy', '/privacy'); }}>Privacy Policy</a>. If you do not agree to these Terms, you must discontinue use of the Website and uninstall the Software.
         </p>
       </section>
 

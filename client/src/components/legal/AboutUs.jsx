@@ -17,7 +17,7 @@ export default function AboutUs({ onNavigate }) {
   useDocumentMetadata({
     title: 'About Us : SonicWave Open-Source Media Project',
     description: 'Learn about SonicWave, our mission to provide clean local media conversion, our open-source philosophy, engineering standards, and the team behind the software.',
-    canonical: 'https://ytmp-3-five.vercel.app/about'
+    canonical: 'https://sonicwave.js.org/about'
   });
 
   return (

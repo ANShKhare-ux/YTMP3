@@ -51,7 +51,7 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
         'publisher': {
           '@type': 'Organization',
           'name': 'SonicWave',
-          'url': 'https://ytmp-3-five.vercel.app/'
+          'url': 'https://sonicwave.js.org/'
         }
       },
       {

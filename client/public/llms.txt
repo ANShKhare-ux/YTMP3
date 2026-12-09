@@ -12,25 +12,25 @@ SonicWave combines client-side web audio utilities (`/tools/audio-analyzer`, `/t
 - **100% Local Execution**: Browser utilities and desktop/mobile tools process audio locally on the user's hardware with zero media uploads.
 
 ## Canonical URLs
-- Homepage: https://ytmp-3-five.vercel.app/
-- Browser Audio Inspector Tool: https://ytmp-3-five.vercel.app/tools/audio-analyzer
-- Browser Audio Trimmer & Normalizer: https://ytmp-3-five.vercel.app/tools/audio-editor
-- Engineering Guides Hub: https://ytmp-3-five.vercel.app/guides
-- Guide — Spot Fake 320 kbps MP3s: https://ytmp-3-five.vercel.app/guides/mp3-320kbps-vs-128kbps-spectral-analysis
-- Guide — Opus vs AAC vs MP3 vs FLAC vs WAV: https://ytmp-3-five.vercel.app/guides/opus-aac-flac-wav-codec-comparison
-- Guide — ID3v2.4, Vorbis & MP4 Tags: https://ytmp-3-five.vercel.app/guides/id3v2-metadata-album-art-architecture
-- Guide — DASH Split Streams & Faststart: https://ytmp-3-five.vercel.app/guides/ffmpeg-muxing-faststart-dash-streams
-- Guide — Digital Preservation & Open Formats: https://ytmp-3-five.vercel.app/guides/personal-media-archiving-and-open-formats
-- Engineering Changelog: https://ytmp-3-five.vercel.app/changelog
-- Download Center (All Platforms & Guides): https://ytmp-3-five.vercel.app/download
-- Structured Pricing & Specs: https://ytmp-3-five.vercel.app/pricing.md
-- Installation Guide: https://ytmp-3-five.vercel.app/install
-- Supported Platforms & Codecs: https://ytmp-3-five.vercel.app/supported-platforms
-- Troubleshooting & FAQ: https://ytmp-3-five.vercel.app/troubleshooting
-- About Us & Mission: https://ytmp-3-five.vercel.app/about
-- Privacy Policy: https://ytmp-3-five.vercel.app/privacy
-- Terms of Use: https://ytmp-3-five.vercel.app/terms
-- Copyright & Acceptable Use Policy: https://ytmp-3-five.vercel.app/copyright-acceptable-use
-- Contact & Support: https://ytmp-3-five.vercel.app/contact
-- Sitemap: https://ytmp-3-five.vercel.app/sitemap.xml
-- Robots Directives: https://ytmp-3-five.vercel.app/robots.txt
+- Homepage: https://sonicwave.js.org/
+- Browser Audio Inspector Tool: https://sonicwave.js.org/tools/audio-analyzer
+- Browser Audio Trimmer & Normalizer: https://sonicwave.js.org/tools/audio-editor
+- Engineering Guides Hub: https://sonicwave.js.org/guides
+- Guide — Spot Fake 320 kbps MP3s: https://sonicwave.js.org/guides/mp3-320kbps-vs-128kbps-spectral-analysis
+- Guide — Opus vs AAC vs MP3 vs FLAC vs WAV: https://sonicwave.js.org/guides/opus-aac-flac-wav-codec-comparison
+- Guide — ID3v2.4, Vorbis & MP4 Tags: https://sonicwave.js.org/guides/id3v2-metadata-album-art-architecture
+- Guide — DASH Split Streams & Faststart: https://sonicwave.js.org/guides/ffmpeg-muxing-faststart-dash-streams
+- Guide — Digital Preservation & Open Formats: https://sonicwave.js.org/guides/personal-media-archiving-and-open-formats
+- Engineering Changelog: https://sonicwave.js.org/changelog
+- Download Center (All Platforms & Guides): https://sonicwave.js.org/download
+- Structured Pricing & Specs: https://sonicwave.js.org/pricing.md
+- Installation Guide: https://sonicwave.js.org/install
+- Supported Platforms & Codecs: https://sonicwave.js.org/supported-platforms
+- Troubleshooting & FAQ: https://sonicwave.js.org/troubleshooting
+- About Us & Mission: https://sonicwave.js.org/about
+- Privacy Policy: https://sonicwave.js.org/privacy
+- Terms of Use: https://sonicwave.js.org/terms
+- Copyright & Acceptable Use Policy: https://sonicwave.js.org/copyright-acceptable-use
+- Contact & Support: https://sonicwave.js.org/contact
+- Sitemap: https://sonicwave.js.org/sitemap.xml
+- Robots Directives: https://sonicwave.js.org/robots.txt

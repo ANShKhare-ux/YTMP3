@@ -7,7 +7,7 @@ export default function CopyrightPolicy({ onNavigate }) {
   useDocumentMetadata({
     title: 'Copyright & Acceptable Use Policy : SonicWave',
     description: 'Guidelines on authorized media downloading, personal archiving, copyright compliance, and acceptable use of the SonicWave conversion utility.',
-    canonical: 'https://ytmp-3-five.vercel.app/copyright-acceptable-use'
+    canonical: 'https://sonicwave.js.org/copyright-acceptable-use'
   });
 
   return (
@@ -108,7 +108,7 @@ export default function CopyrightPolicy({ onNavigate }) {
           It is essential to clarify the technical boundaries of what SonicWave does and does not control:
         </p>
         <ul>
-          <li><strong>No Cloud Media Repository:</strong> SonicWave does not operate a central server that downloads, transcodes, indexes, or caches user media. The website (<code>https://ytmp-3-five.vercel.app/</code>) is a static showcase and distribution portal.</li>
+          <li><strong>No Cloud Media Repository:</strong> SonicWave does not operate a central server that downloads, transcodes, indexes, or caches user media. The website (<code>https://sonicwave.js.org/</code>) is a static showcase and distribution portal.</li>
           <li><strong>Local Execution:</strong> Conversions execute locally on the user&rsquo;s personal computer. Converted files exist only in the user&rsquo;s local <code>server/downloads/</code> directory on their personal drive.</li>
           <li><strong>No Remote File Custody:</strong> The SonicWave project maintainers have no technical visibility into, possession of, or ability to modify or delete files stored locally on an end user&rsquo;s private machine.</li>
         </ul>

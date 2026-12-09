@@ -1,6 +1,6 @@
 import { ENGINEERING_GUIDES } from './components/guides/guidesData.js';
 
-const BASE_URL = 'https://ytmp-3-five.vercel.app';
+const BASE_URL = 'https://sonicwave.js.org';
 
 export const STATIC_ROUTES = [
   {

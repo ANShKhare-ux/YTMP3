@@ -7,7 +7,7 @@ export default function SupportedPlatforms({ onNavigate }) {
   useDocumentMetadata({
     title: 'Supported Platforms & Media Formats : SonicWave Audio & Video Specs',
     description: 'Technical guide to supported platforms (YouTube, SoundCloud, TikTok, Instagram, and 1,000+ sources), 320 kbps MP3, FLAC, WAV, AAC, and 1080p MP4 specs in SonicWave.',
-    canonical: 'https://ytmp-3-five.vercel.app/supported-platforms'
+    canonical: 'https://sonicwave.js.org/supported-platforms'
   });
 
   return (
@@ -242,7 +242,7 @@ export default function SupportedPlatforms({ onNavigate }) {
           "publisher": {
             "@type": "Organization",
             "name": "SonicWave",
-            "url": "https://ytmp-3-five.vercel.app/"
+            "url": "https://sonicwave.js.org/"
           },
           "datePublished": "2026-10-28",
           "dateModified": "2026-10-28"

@@ -12,7 +12,7 @@ export default function GuidesHub({ onNavigate }) {
   useDocumentMetadata({
     title: 'Audio & Media Engineering Guides | SonicWave Knowledge Base',
     description: 'Original technical articles on MP3 spectral forensics, Opus vs AAC vs FLAC codecs, ID3v2/Vorbis metadata architecture, FFmpeg DASH muxing, and digital archiving.',
-    canonical: 'https://ytmp-3-five.vercel.app/guides'
+    canonical: 'https://sonicwave.js.org/guides'
   });
 
   const filteredGuides = selectedCategory === 'All'

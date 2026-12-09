@@ -32,7 +32,7 @@ export default function DownloadPage({ onNavigate }) {
   useDocumentMetadata({
     title: 'Download SonicWave : Official Windows, Android & macOS Installers',
     description: 'Download SonicWave v1.0.0 for Windows (Custom Native Installer & Portable ZIP), Android (Embedded Engine APK), and macOS. 100% free, open-source, with 16x parallel turbo media conversion.',
-    canonical: 'https://ytmp-3-five.vercel.app/download'
+    canonical: 'https://sonicwave.js.org/download'
   });
 
   const handleCopy = (text, id) => {

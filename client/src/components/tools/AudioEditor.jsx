@@ -9,7 +9,7 @@ export default function AudioEditor({ onNavigate }) {
   useDocumentMetadata({
     title: 'Browser Audio Trimmer, Fade & Peak Normalizer | SonicWave',
     description: 'Trim audio clips, apply smooth fade-in and fade-out curves, normalize peak headroom to -1.0 dBFS, and export clean PCM WAV files directly in your browser with zero uploads.',
-    canonical: 'https://ytmp-3-five.vercel.app/tools/audio-editor'
+    canonical: 'https://sonicwave.js.org/tools/audio-editor'
   });
 
   const [sourceInfo, setSourceInfo] = useState(null);

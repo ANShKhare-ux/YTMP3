@@ -24,7 +24,7 @@ export default function AudioAnalyzer({ onNavigate }) {
   useDocumentMetadata({
     title: 'Browser Audio Inspector & Bitrate Forensics Tool | SonicWave',
     description: 'Inspect MP3, WAV, FLAC, M4A, and Ogg/Opus files locally in your browser. Verify true frequency cutoff, detect upscaled 320 kbps MP3s, check ID3v2 cover tags, peak dBFS, and crest factor.',
-    canonical: 'https://ytmp-3-five.vercel.app/tools/audio-analyzer'
+    canonical: 'https://sonicwave.js.org/tools/audio-analyzer'
   });
 
   const [isDragging, setIsDragging] = useState(false);

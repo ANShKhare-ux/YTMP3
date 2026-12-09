@@ -1,5 +1,5 @@
 # SonicWave Robots.txt
-# https://ytmp-3-five.vercel.app/
+# https://sonicwave.js.org/
 
 User-agent: *
 Allow: /
@@ -31,4 +31,4 @@ User-agent: anthropic-ai
 Allow: /
 
 # Sitemap & LLM Context
-Sitemap: https://ytmp-3-five.vercel.app/sitemap.xml
+Sitemap: https://sonicwave.js.org/sitemap.xml

@@ -68,7 +68,7 @@ export default function ContactSupport({ onNavigate }) {
   useDocumentMetadata({
     title: 'Contact & Support : SonicWave Media Utility',
     description: 'Get in touch with the SonicWave maintainers. Access direct email support, community troubleshooting guides, binary updates, and open-source GitHub issue tracking.',
-    canonical: 'https://ytmp-3-five.vercel.app/contact'
+    canonical: 'https://sonicwave.js.org/contact'
   });
 
   const [openGuide, setOpenGuide] = useState('updater');

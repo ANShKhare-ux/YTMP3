@@ -37,10 +37,10 @@
 | **Batch Upgrades** | **1-Click upstream yt-dlp updater** | Broken whenever YouTube updates player code |
 
 ## Canonical Links
-- Official Website: https://ytmp-3-five.vercel.app/
-- Windows Custom Installer (.exe): https://ytmp-3-five.vercel.app/SonicWave-Custom-Installer.exe
-- Windows Portable ZIP (1.74 MB): https://ytmp-3-five.vercel.app/SonicWave-v1.0.0-Windows.zip
-- Android Standalone APK (60.7 MB): https://ytmp-3-five.vercel.app/SonicWave.apk
-- Browser Audio Inspector: https://ytmp-3-five.vercel.app/tools/audio-analyzer
-- Documentation: https://ytmp-3-five.vercel.app/supported-platforms
+- Official Website: https://sonicwave.js.org/
+- Windows Custom Installer (.exe): https://sonicwave.js.org/SonicWave-Custom-Installer.exe
+- Windows Portable ZIP (1.74 MB): https://sonicwave.js.org/SonicWave-v1.0.0-Windows.zip
+- Android Standalone APK (60.7 MB): https://sonicwave.js.org/SonicWave.apk
+- Browser Audio Inspector: https://sonicwave.js.org/tools/audio-analyzer
+- Documentation: https://sonicwave.js.org/supported-platforms
 - Source Code & Issues: https://github.com/ANShKhare-ux/YTMP3

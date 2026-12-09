@@ -6,7 +6,7 @@ export default function TroubleshootingGuide({ onNavigate }) {
   useDocumentMetadata({
     title: 'SonicWave Troubleshooting & Diagnostic Guide : Fix Common Issues',
     description: 'Diagnose and resolve common issues in SonicWave for Windows and Android, including SmartScreen popups, Android APK sideloading permissions, extraction timeouts, and FFmpeg binary checks.',
-    canonical: 'https://ytmp-3-five.vercel.app/troubleshooting'
+    canonical: 'https://sonicwave.js.org/troubleshooting'
   });
 
   return (

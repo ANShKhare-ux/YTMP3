@@ -54,7 +54,7 @@ export default function ChangelogPage({ onNavigate }) {
   useDocumentMetadata({
     title: 'Engineering Changelog & Release Notes | SonicWave',
     description: 'Track ongoing SonicWave updates, web audio utilities, technical articles, security hardening, and Windows, macOS, and Android engine releases.',
-    canonical: 'https://ytmp-3-five.vercel.app/changelog'
+    canonical: 'https://sonicwave.js.org/changelog'
   });
 
   const go = (e, view, path) => {

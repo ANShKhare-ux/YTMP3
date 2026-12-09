@@ -383,9 +383,9 @@ test('workspace - dedicated DownloadPage component and /download routing integri
 
   // 5. Verify sitemap and llms.txt include /download
   const sitemapSrc = fs.readFileSync(path.join(rootDir, 'client', 'public', 'sitemap.xml'), 'utf8');
-  assert.ok(sitemapSrc.includes('https://ytmp-3-five.vercel.app/download'), 'sitemap.xml must include /download');
+  assert.ok(sitemapSrc.includes('https://sonicwave.js.org/download'), 'sitemap.xml must include /download');
   const llmsSrc = fs.readFileSync(path.join(rootDir, 'client', 'public', 'llms.txt'), 'utf8');
-  assert.ok(llmsSrc.includes('https://ytmp-3-five.vercel.app/download'), 'llms.txt must include /download');
+  assert.ok(llmsSrc.includes('https://sonicwave.js.org/download'), 'llms.txt must include /download');
 });
 
 test('workspace - download methods 4-card single-row alignment integrity', () => {
@@ -440,11 +440,11 @@ test('workspace - web tools, engineering guides, changelog, and prerender setup 
     const analyzerHtml = fs.readFileSync(distAnalyzer, 'utf8');
     const editorHtml = fs.readFileSync(distEditor, 'utf8');
     assert.ok(aboutHtml.includes('About SonicWave'), 'dist/about.html must contain pre-rendered About content inside #root');
-    assert.ok(aboutHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/about" />'), 'dist/about.html must have self-referencing canonical');
+    assert.ok(aboutHtml.includes('<link rel="canonical" href="https://sonicwave.js.org/about" />'), 'dist/about.html must have self-referencing canonical');
     assert.ok(analyzerHtml.includes('Audio Inspector'), 'dist/tools/audio-analyzer.html must contain pre-rendered Audio Inspector markup');
-    assert.ok(analyzerHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/tools/audio-analyzer" />'), 'dist/tools/audio-analyzer.html must have self-referencing canonical');
+    assert.ok(analyzerHtml.includes('<link rel="canonical" href="https://sonicwave.js.org/tools/audio-analyzer" />'), 'dist/tools/audio-analyzer.html must have self-referencing canonical');
     assert.ok(editorHtml.includes('Peak Normalizer'), 'dist/tools/audio-editor.html must contain pre-rendered Audio Editor markup');
-    assert.ok(editorHtml.includes('<link rel="canonical" href="https://ytmp-3-five.vercel.app/tools/audio-editor" />'), 'dist/tools/audio-editor.html must have self-referencing canonical');
+    assert.ok(editorHtml.includes('<link rel="canonical" href="https://sonicwave.js.org/tools/audio-editor" />'), 'dist/tools/audio-editor.html must have self-referencing canonical');
   }
 });
 
