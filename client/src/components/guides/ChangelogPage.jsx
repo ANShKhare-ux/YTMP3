@@ -117,8 +117,8 @@ export default function ChangelogPage({ onNavigate }) {
         <h2>Explore Web Utilities &amp; Technical Articles</h2>
         <p>
           Try the{' '}
-          <a href="/tools/audio-analyzer" onClick={(e) => go(e, 'audio-analyzer', '/tools/audio-analyzer')}>
-            Browser Audio Inspector
+          <a href="/tools/audio-editor" onClick={(e) => go(e, 'audio-editor', '/tools/audio-editor')}>
+            Browser Audio Editor
           </a>{' '}
           or browse our{' '}
           <a href="/guides" onClick={(e) => go(e, 'guides', '/guides')}>

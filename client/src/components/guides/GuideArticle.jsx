@@ -137,9 +137,9 @@ export default function GuideArticle({ slug, onNavigate }) {
       <section className="legal-section">
         <h2>Try It Yourself in the Browser</h2>
         <p>
-          Inspect any audio file&rsquo;s ID3 tags, PCM dynamics, and spectral frequency shelf locally using the{' '}
-          <a href="/tools/audio-analyzer" onClick={(e) => go(e, 'audio-analyzer', '/tools/audio-analyzer')}>
-            SonicWave Browser Audio Inspector
+          Trim audio clips, apply smooth fades, and normalize peak headroom locally using the{' '}
+          <a href="/tools/audio-editor" onClick={(e) => go(e, 'audio-editor', '/tools/audio-editor')}>
+            SonicWave Browser Audio Editor
           </a>{' '}
           with zero uploads.
         </p>

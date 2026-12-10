@@ -144,7 +144,6 @@ export default function LegalLayout({
             </div>
             <div className="legal-footer-links">
               <a href="/" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
-              <a href="/tools/audio-analyzer" onClick={(e) => handleLinkClick(e, '/tools/audio-analyzer', 'audio-analyzer')}>Audio Analyzer</a>
               <a href="/tools/audio-editor" onClick={(e) => handleLinkClick(e, '/tools/audio-editor', 'audio-editor')}>Audio Editor</a>
               <a href="/guides" onClick={(e) => handleLinkClick(e, '/guides', 'guides')}>Guides</a>
               <a href="/changelog" onClick={(e) => handleLinkClick(e, '/changelog', 'changelog')}>Changelog</a>

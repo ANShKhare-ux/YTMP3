@@ -3,17 +3,15 @@
 > Browser audio bitrate forensics, in-browser PCM trimming/normalization tools, original audio engineering guides, and open-source offline desktop/Android media utility.
 
 ## Overview
-SonicWave combines client-side web audio utilities (`/tools/audio-analyzer`, `/tools/audio-editor`), technical articles on codecs and container multiplexing (`/guides`), and a local desktop/mobile utility for Windows, macOS, and Android.
+SonicWave combines a client-side web audio editor (`/tools/audio-editor`), technical articles on codecs and container multiplexing (`/guides`), and a local desktop/mobile utility for Windows, macOS, and Android.
 
 ## Core Capabilities
-- **Browser Audio Inspector & Bitrate Forensics (`/tools/audio-analyzer`)**: Client-side Web Audio FFT spectrum analyzer, ID3v2/FLAC/RIFF header parser, peak/RMS dBFS dynamics meter, and upscaled-MP3 detector with zero uploads.
 - **Browser Audio Trimmer, Fade & Peak Normalizer (`/tools/audio-editor`)**: Trim audio timestamps, apply fade-in/fade-out curves, normalize peaks to -1.0 dBFS headroom, and export 16-bit PCM WAV files locally.
 - **True 320 kbps & Lossless Formats**: MP3 (`libmp3lame`), AAC/M4A stream copy, lossless FLAC, and uncompressed PCM WAV.
 - **100% Local Execution**: Browser utilities and desktop/mobile tools process audio locally on the user's hardware with zero media uploads.
 
 ## Canonical URLs
 - Homepage: https://sonicwave.js.org/
-- Browser Audio Inspector Tool: https://sonicwave.js.org/tools/audio-analyzer
 - Browser Audio Trimmer & Normalizer: https://sonicwave.js.org/tools/audio-editor
 - Engineering Guides Hub: https://sonicwave.js.org/guides
 - Guide — Spot Fake 320 kbps MP3s: https://sonicwave.js.org/guides/mp3-320kbps-vs-128kbps-spectral-analysis

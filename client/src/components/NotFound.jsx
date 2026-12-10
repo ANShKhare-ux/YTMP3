@@ -13,17 +13,17 @@ import {
   ShieldCheck,
   FileQuestion,
   Download,
-  Activity,
+  Scissors,
   ExternalLink
 } from 'lucide-react';
 
 const DESTINATION_CARDS = [
   {
-    title: 'Browser Audio Analyzer',
-    desc: 'Inspect MP3, WAV, FLAC, and M4A files locally in your browser to verify spectral cutoffs and ID3 tags.',
-    href: '/tools/audio-analyzer',
-    view: 'audio-analyzer',
-    icon: Activity,
+    title: 'Browser Audio Editor',
+    desc: 'Trim audio clips, apply fade-in/out curves, and normalize peaks to -1.0 dBFS locally in your browser.',
+    href: '/tools/audio-editor',
+    view: 'audio-editor',
+    icon: Scissors,
     badge: 'Web Tool'
   },
   {
@@ -111,7 +111,7 @@ export default function NotFound({ onNavigate }) {
 
           <nav className="cursor-nav-links" aria-label="Quick Navigation">
             <a href="/" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
-            <a href="/tools/audio-analyzer" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/tools/audio-analyzer', 'audio-analyzer')}>Audio Analyzer</a>
+            <a href="/tools/audio-editor" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/tools/audio-editor', 'audio-editor')}>Audio Editor</a>
             <a href="/guides" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/guides', 'guides')}>Guides</a>
             <a href="/install" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/install', 'install')}>Docs</a>
             <a href="/about" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/about', 'about')}>About</a>

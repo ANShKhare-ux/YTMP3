@@ -355,47 +355,211 @@ export default function OptionsSelector({
             gap: '12px'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-subdued)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-              Clip Trim:
-            </span>
-            <input
-              type="text"
-              value={trimStart}
-              onChange={(e) => setTrimStart && setTrimStart(e.target.value)}
-              disabled={isConverting}
-              placeholder="Start (e.g. 0:15)"
-              aria-label="Clip start time"
-              style={{
-                width: '112px',
-                padding: '5px 8px',
-                borderRadius: '6px',
-                border: '1px solid var(--border-subtle)',
-                backgroundColor: 'var(--bg-elevated)',
-                color: 'var(--text-white)',
-                fontSize: '12px',
-                fontFamily: 'var(--font-mono)'
-              }}
-            />
-            <span style={{ color: 'var(--text-muted)', fontSize: '12px' }}>to</span>
-            <input
-              type="text"
-              value={trimEnd}
-              onChange={(e) => setTrimEnd && setTrimEnd(e.target.value)}
-              disabled={isConverting}
-              placeholder="End (e.g. 1:30)"
-              aria-label="Clip end time"
-              style={{
-                width: '112px',
-                padding: '5px 8px',
-                borderRadius: '6px',
-                border: '1px solid var(--border-subtle)',
-                backgroundColor: 'var(--bg-elevated)',
-                color: 'var(--text-white)',
-                fontSize: '12px',
-                fontFamily: 'var(--font-mono)'
-              }}
-            />
+          <div style={{ flex: '1 1 320px', minWidth: '240px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {(() => {
+              const totalSec = Math.max(1, Math.round(Number(videoInfo?.duration) || 180));
+              const parseSec = (val, fallback) => {
+                if (val === '' || val === null || val === undefined) return fallback;
+                if (typeof val === 'number') return val;
+                const parts = String(val).trim().split(':').map(Number);
+                if (parts.some(Number.isNaN)) return fallback;
+                if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+                if (parts.length === 2) return parts[0] * 60 + parts[1];
+                return parts[0];
+              };
+              const fmtSec = (s) => {
+                const sec = Math.max(0, Math.round(s));
+                const h = Math.floor(sec / 3600);
+                const m = Math.floor((sec % 3600) / 60);
+                const r = sec % 60;
+                return h > 0
+                  ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`
+                  : `${m}:${String(r).padStart(2, '0')}`;
+              };
+
+              const startSec = Math.max(0, Math.min(totalSec - 1, parseSec(trimStart, 0)));
+              const endSec = Math.max(startSec + 1, Math.min(totalSec, parseSec(trimEnd, totalSec)));
+              const startPct = (startSec / totalSec) * 100;
+              const endPct = (endSec / totalSec) * 100;
+              const isTrimmed = Boolean(trimStart || trimEnd);
+
+              const updateRange = (nextStart, nextEnd) => {
+                const clampedStart = Math.max(0, Math.min(nextEnd - 1, Math.round(nextStart)));
+                const clampedEnd = Math.min(totalSec, Math.max(clampedStart + 1, Math.round(nextEnd)));
+                if (clampedStart === 0 && clampedEnd === totalSec) {
+                  setTrimStart && setTrimStart('');
+                  setTrimEnd && setTrimEnd('');
+                } else {
+                  setTrimStart && setTrimStart(fmtSec(clampedStart));
+                  setTrimEnd && setTrimEnd(fmtSec(clampedEnd));
+                }
+              };
+
+              const startDrag = (which) => (e) => {
+                if (isConverting) return;
+                e.preventDefault();
+                const track = e.currentTarget.parentElement;
+                if (!track) return;
+                const rect = track.getBoundingClientRect();
+                const onMove = (moveEvent) => {
+                  const ratio = Math.max(0, Math.min(1, (moveEvent.clientX - rect.left) / rect.width));
+                  const sec = Math.round(ratio * totalSec);
+                  if (which === 'start') updateRange(sec, endSec);
+                  else updateRange(startSec, sec);
+                };
+                const onUp = () => {
+                  window.removeEventListener('pointermove', onMove);
+                  window.removeEventListener('pointerup', onUp);
+                };
+                window.addEventListener('pointermove', onMove);
+                window.addEventListener('pointerup', onUp);
+              };
+
+              return (
+                <>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-subdued)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
+                      Clip Trim:
+                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontSize: '11.5px', fontFamily: 'var(--font-mono)', color: isTrimmed ? 'var(--spotify-green)' : 'var(--text-secondary)' }}>
+                        {fmtSec(startSec)} &ndash; {fmtSec(endSec)}
+                      </span>
+                      {isTrimmed && (
+                        <button
+                          type="button"
+                          onClick={() => { setTrimStart && setTrimStart(''); setTrimEnd && setTrimEnd(''); }}
+                          disabled={isConverting}
+                          style={{
+                            background: 'transparent',
+                            border: 'none',
+                            color: 'var(--text-muted)',
+                            fontSize: '11px',
+                            cursor: 'pointer',
+                            padding: 0,
+                            textDecoration: 'underline'
+                          }}
+                        >
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Visual Ruler Timeline Scrubber */}
+                  <div
+                    style={{
+                      position: 'relative',
+                      height: '30px',
+                      backgroundColor: 'var(--bg-elevated)',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: '6px',
+                      userSelect: 'none',
+                      touchAction: 'none',
+                      opacity: isConverting ? 0.55 : 1
+                    }}
+                  >
+                    {/* Selected Region Highlight */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: 0,
+                        bottom: 0,
+                        left: `${startPct}%`,
+                        width: `${Math.max(0, endPct - startPct)}%`,
+                        backgroundColor: 'rgba(30, 215, 96, 0.16)',
+                        borderRadius: '5px',
+                        pointerEvents: 'none'
+                      }}
+                    />
+
+                    {/* Ruler Tick Marks */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        inset: '0 8px',
+                        display: 'flex',
+                        alignItems: 'flex-end',
+                        justifyContent: 'space-between',
+                        paddingBottom: '4px',
+                        pointerEvents: 'none'
+                      }}
+                    >
+                      {Array.from({ length: 25 }).map((_, i) => (
+                        <span
+                          key={i}
+                          style={{
+                            width: '1.5px',
+                            height: i % 4 === 0 ? '14px' : i % 2 === 0 ? '9px' : '6px',
+                            borderRadius: '1px',
+                            backgroundColor: 'rgba(255, 255, 255, 0.25)'
+                          }}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Start Handle */}
+                    <div
+                      role="slider"
+                      tabIndex={isConverting ? -1 : 0}
+                      aria-label="Clip trim start"
+                      aria-valuemin={0}
+                      aria-valuemax={endSec - 1}
+                      aria-valuenow={startSec}
+                      onPointerDown={startDrag('start')}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowLeft') updateRange(startSec - 1, endSec);
+                        if (e.key === 'ArrowRight') updateRange(startSec + 1, endSec);
+                      }}
+                      style={{
+                        position: 'absolute',
+                        top: '-4px',
+                        bottom: '-4px',
+                        left: `${startPct}%`,
+                        transform: 'translateX(-50%)',
+                        width: '10px',
+                        borderRadius: '4px',
+                        backgroundColor: 'var(--spotify-green)',
+                        border: '1.5px solid #0b0b0b',
+                        boxShadow: '0 2px 6px rgba(0,0,0,0.5)',
+                        cursor: isConverting ? 'not-allowed' : 'ew-resize',
+                        zIndex: 2
+                      }}
+                    />
+
+                    {/* End Handle */}
+                    <div
+                      role="slider"
+                      tabIndex={isConverting ? -1 : 0}
+                      aria-label="Clip trim end"
+                      aria-valuemin={startSec + 1}
+                      aria-valuemax={totalSec}
+                      aria-valuenow={endSec}
+                      onPointerDown={startDrag('end')}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowLeft') updateRange(startSec, endSec - 1);
+                        if (e.key === 'ArrowRight') updateRange(startSec, endSec + 1);
+                      }}
+                      style={{
+                        position: 'absolute',
+                        top: '-4px',
+                        bottom: '-4px',
+                        left: `${endPct}%`,
+                        transform: 'translateX(-50%)',
+                        width: '10px',
+                        borderRadius: '4px',
+                        backgroundColor: 'var(--spotify-green)',
+                        border: '1.5px solid #0b0b0b',
+                        boxShadow: '0 2px 6px rgba(0,0,0,0.5)',
+                        cursor: isConverting ? 'not-allowed' : 'ew-resize',
+                        zIndex: 2
+                      }}
+                    />
+                  </div>
+                </>
+              );
+            })()}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>

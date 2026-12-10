@@ -43,7 +43,8 @@ export default function AudioPlayer({
   showVisualizer = true,
   isDesktop = false,
   savedFilePath = '',
-  onOpenFolder
+  onOpenFolder,
+  onClose
 }) {
   const mediaRef = useRef(null);
   const videoContainerRef = useRef(null);
@@ -449,6 +450,19 @@ export default function AudioPlayer({
               <Maximize size={14} />
               <span>FULLSCREEN</span>
             </button>
+            {onClose && (
+              <button
+                type="button"
+                className="btn-dark-pill"
+                onClick={onClose}
+                title="Close Video Player"
+                aria-label="Close Video Player"
+                style={{ padding: '6px 10px', fontSize: '11px' }}
+              >
+                <X size={14} />
+                <span>CLOSE</span>
+              </button>
+            )}
           </div>
         </div>
       )}

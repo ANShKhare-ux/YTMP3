@@ -283,8 +283,36 @@ function getFfmpegPath() {
   return ffmpegPath;
 }
 
+let cachedSystemFfmpegDir;
+
+function findSystemFfmpegWithProbeDir() {
+  if (cachedSystemFfmpegDir !== undefined) return cachedSystemFfmpegDir;
+  try {
+    const cmd = isWin ? 'where.exe' : 'which';
+    const out = execFileSync(cmd, ['ffprobe'], { encoding: 'utf8', timeout: 3000 });
+    const lines = out.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    for (const probePath of lines) {
+      const dir = path.dirname(probePath);
+      const ffmpegInDir = path.join(dir, isWin ? 'ffmpeg.exe' : 'ffmpeg');
+      if (fs.existsSync(probePath) && fs.existsSync(ffmpegInDir)) {
+        cachedSystemFfmpegDir = dir;
+        return dir;
+      }
+    }
+  } catch {}
+  cachedSystemFfmpegDir = null;
+  return null;
+}
+
 function getFfmpegLocation() {
-  const localFfmpeg = path.join(BIN_DIR, isWin ? 'ffmpeg.exe' : 'ffmpeg');
+  const ffmpegName = isWin ? 'ffmpeg.exe' : 'ffmpeg';
+  const ffprobeName = isWin ? 'ffprobe.exe' : 'ffprobe';
+  const localFfmpeg = path.join(BIN_DIR, ffmpegName);
+  const localFfprobe = path.join(BIN_DIR, ffprobeName);
+
+  if (fs.existsSync(localFfmpeg) && fs.existsSync(localFfprobe)) return BIN_DIR;
+  const sysDir = findSystemFfmpegWithProbeDir();
+  if (sysDir) return sysDir;
   if (fs.existsSync(localFfmpeg)) return BIN_DIR;
   if (ffmpegPath && fs.existsSync(ffmpegPath)) return ffmpegPath;
   return null;

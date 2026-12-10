@@ -39,8 +39,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
@@ -48,17 +50,24 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,6 +85,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sonicwave.app.engine.JobStatus
+import kotlinx.coroutines.launch
 
 @Composable
 fun SonicWaveAppScreen(
@@ -147,6 +157,88 @@ fun SonicWaveAppScreen(
         label = "progress"
     )
 
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val drawerScope = rememberCoroutineScope()
+
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet(
+                drawerContainerColor = SurfaceDark,
+                drawerContentColor = TextPrimary
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(Color(0xFF0F1011))
+                                .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.MusicNote,
+                                contentDescription = null,
+                                tint = SpotifyGreen,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            text = "SonicWave",
+                            color = TextPrimary,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(18.dp))
+
+                    val navItemColors = NavigationDrawerItemDefaults.colors(
+                        selectedContainerColor = Color(0x1F1ED760),
+                        selectedIconColor = SpotifyGreen,
+                        selectedTextColor = SpotifyGreen,
+                        unselectedContainerColor = Color.Transparent,
+                        unselectedIconColor = TextSecondary,
+                        unselectedTextColor = TextPrimary
+                    )
+
+                    NavigationDrawerItem(
+                        label = { Text("Converter", fontWeight = FontWeight.SemiBold) },
+                        selected = selectedTab == SonicWaveTab.CONVERTER,
+                        onClick = {
+                            viewModel.selectTab(SonicWaveTab.CONVERTER)
+                            drawerScope.launch { drawerState.close() }
+                        },
+                        icon = { Icon(Icons.Default.Download, contentDescription = null) },
+                        colors = navItemColors
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    NavigationDrawerItem(
+                        label = { Text("History (${historyEntries.size})", fontWeight = FontWeight.SemiBold) },
+                        selected = selectedTab == SonicWaveTab.HISTORY,
+                        onClick = {
+                            viewModel.selectTab(SonicWaveTab.HISTORY)
+                            drawerScope.launch { drawerState.close() }
+                        },
+                        icon = { Icon(Icons.Default.History, contentDescription = null) },
+                        colors = navItemColors
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    NavigationDrawerItem(
+                        label = { Text("Audio Analyser", fontWeight = FontWeight.SemiBold) },
+                        selected = selectedTab == SonicWaveTab.ANALYZER,
+                        onClick = {
+                            viewModel.selectTab(SonicWaveTab.ANALYZER)
+                            drawerScope.launch { drawerState.close() }
+                        },
+                        icon = { Icon(Icons.Default.GraphicEq, contentDescription = null) },
+                        colors = navItemColors
+                    )
+                }
+            }
+        }
+    ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -162,34 +254,48 @@ fun SonicWaveAppScreen(
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Brand Crest & Header
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF0F1011))
-                        .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp)),
-                    contentAlignment = Alignment.Center
+            // Brand Crest & Header with Side Navbar Toggle
+            Box(modifier = Modifier.fillMaxWidth()) {
+                IconButton(
+                    onClick = { drawerScope.launch { drawerState.open() } },
+                    modifier = Modifier.align(Alignment.CenterStart)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MusicNote,
-                        contentDescription = null,
-                        tint = SpotifyGreen,
-                        modifier = Modifier.size(20.dp)
+                        imageVector = Icons.Default.Menu,
+                        contentDescription = "Open navigation menu",
+                        tint = TextPrimary
                     )
                 }
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = "SonicWave",
-                    color = TextPrimary,
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.5).sp
-                )
+
+                Row(
+                    modifier = Modifier.align(Alignment.Center),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color(0xFF0F1011))
+                            .border(1.dp, HairlineBorder, RoundedCornerShape(8.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.MusicNote,
+                            contentDescription = null,
+                            tint = SpotifyGreen,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = "SonicWave",
+                        color = TextPrimary,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.5).sp
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -213,63 +319,68 @@ fun SonicWaveAppScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Segmented Tab Bar (Converter | History)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(SurfaceDark)
-                    .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
-                    .padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                val isConverter = selectedTab == SonicWaveTab.CONVERTER
-                Box(
+            // Segmented Tab Bar (Converter | History) — hidden on Audio Analyser page
+            if (selectedTab != SonicWaveTab.ANALYZER) {
+                Row(
                     modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(9.dp))
-                        .background(if (isConverter) SpotifyGreen else Color.Transparent)
-                        .clickable { viewModel.selectTab(SonicWaveTab.CONVERTER) }
-                        .padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(SurfaceDark)
+                        .border(1.dp, HairlineBorder, RoundedCornerShape(12.dp))
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(
-                        text = "Converter",
-                        color = if (isConverter) Color.Black else TextSecondary,
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(9.dp))
-                        .background(if (!isConverter) SpotifyGreen else Color.Transparent)
-                        .clickable { viewModel.selectTab(SonicWaveTab.HISTORY) }
-                        .padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.History,
-                            contentDescription = null,
-                            tint = if (!isConverter) Color.Black else TextSecondary,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(5.dp))
+                    val isConverter = selectedTab == SonicWaveTab.CONVERTER
+                    val isHistory = selectedTab == SonicWaveTab.HISTORY
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(if (isConverter) SpotifyGreen else Color.Transparent)
+                            .clickable { viewModel.selectTab(SonicWaveTab.CONVERTER) }
+                            .padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
                         Text(
-                            text = "History (${historyEntries.size})",
-                            color = if (!isConverter) Color.Black else TextSecondary,
+                            text = "Converter",
+                            color = if (isConverter) Color.Black else TextSecondary,
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.Bold
                         )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(if (isHistory) SpotifyGreen else Color.Transparent)
+                            .clickable { viewModel.selectTab(SonicWaveTab.HISTORY) }
+                            .padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Default.History,
+                                contentDescription = null,
+                                tint = if (isHistory) Color.Black else TextSecondary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(
+                                text = "History (${historyEntries.size})",
+                                color = if (isHistory) Color.Black else TextSecondary,
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            if (selectedTab == SonicWaveTab.CONVERTER) {
+            if (selectedTab == SonicWaveTab.ANALYZER) {
+                AudioAnalyzerScreen()
+            } else if (selectedTab == SonicWaveTab.CONVERTER) {
 
         // Input Card
         Card(
@@ -603,5 +714,6 @@ fun SonicWaveAppScreen(
                 onClose = { viewModel.stopPlayback() }
             )
         }
+    }
     }
 }

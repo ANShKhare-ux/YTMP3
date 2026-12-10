@@ -14,8 +14,10 @@ import {
   ChevronRight,
   Headphones,
   Loader2,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Activity
 } from 'lucide-react';
+import AudioAnalyzer from './components/tools/AudioAnalyzer';
 import UrlInput from './components/UrlInput';
 import VideoPreview from './components/VideoPreview';
 import OptionsSelector from './components/OptionsSelector';
@@ -40,6 +42,7 @@ export default function App({ onNavigate }) {
   });
 
   const [url, setUrl] = useState('');
+  const [activePage, setActivePage] = useState('home');
   const [videoInfo, setVideoInfo] = useState(null);
   const [bitrate, setBitrate] = useState(() => studioSettings.defaultBitrate || '320k');
   const [format, setFormat] = useState(() => studioSettings.defaultFormat || 'mp3');
@@ -271,8 +274,6 @@ export default function App({ onNavigate }) {
       isCarousel: Boolean(videoInfo?.isCarousel)
     };
 
-    setActiveTrack(completedTrack);
-
     setHistory((prev) => {
       const filtered = prev.filter((item) => item.id !== job.id);
       return [
@@ -309,21 +310,6 @@ export default function App({ onNavigate }) {
       });
     }
   }, [videoInfo, url, studioSettings.autoSaveDesktop, isDesktop, saveJobToDesktopFolder, showToast]);
-
-  // Synchronize activeTrack whenever a job completes
-  useEffect(() => {
-    if (currentJob && currentJob.status === 'completed' && (!activeTrack || activeTrack.jobId !== currentJob.id)) {
-      const track = {
-        jobId: currentJob.id,
-        title: currentJob.title || videoInfo?.title || 'Converted Audio',
-        artist: currentJob.artist || videoInfo?.uploader || 'YouTube Artist',
-        thumbnail: currentJob.thumbnail || videoInfo?.thumbnail || '',
-        format: currentJob.format,
-        quality: currentJob.quality
-      };
-      setActiveTrack(track);
-    }
-  }, [currentJob, activeTrack, videoInfo]);
 
   // Fetch media metadata (supports single tracks and full playlists)
   const handleFetchInfo = async (fetchOpts = {}) => {
@@ -788,7 +774,14 @@ export default function App({ onNavigate }) {
 
           <ul className="sidebar-nav-list">
             <li>
-              <a href="#home" className="sidebar-nav-item active">
+              <a
+                href="#home"
+                className={`sidebar-nav-item ${activePage === 'home' ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('home');
+                }}
+              >
                 <Home size={22} />
                 <span>Home</span>
               </a>
@@ -797,13 +790,30 @@ export default function App({ onNavigate }) {
               <a
                 href="#yt-url-input"
                 className="sidebar-nav-item"
-                onClick={() => {
-                  const input = document.getElementById('yt-url-input');
-                  if (input) input.focus();
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('home');
+                  setTimeout(() => {
+                    const input = document.getElementById('yt-url-input');
+                    if (input) input.focus();
+                  }, 50);
                 }}
               >
                 <Search size={22} />
                 <span>Search & Convert</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#audio-analyser"
+                className={`sidebar-nav-item ${activePage === 'analyzer' ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('analyzer');
+                }}
+              >
+                <Activity size={22} />
+                <span>Audio Analyser</span>
               </a>
             </li>
           </ul>
@@ -979,6 +989,12 @@ export default function App({ onNavigate }) {
           </div>
         </header>
 
+        {activePage === 'analyzer' ? (
+          <div style={{ padding: '24px 32px', maxWidth: '1080px', margin: '0 auto' }}>
+            <AudioAnalyzer embedded={true} />
+          </div>
+        ) : (
+        <>
         {/* Spotify Hero Banner */}
         <div className="spotify-hero-banner" id="home">
           <div className="hero-pill-badge">
@@ -1234,6 +1250,8 @@ export default function App({ onNavigate }) {
             </div>
           </footer>
         </div>
+        </>
+        )}
       </main>
 
       {/* Docked Spotify Bottom Audio/Video Player */}
@@ -1251,6 +1269,7 @@ export default function App({ onNavigate }) {
           isDesktop={isDesktop}
           savedFilePath={savedFilePaths[activeTrack.jobId] || activeTrack.savedPath || ''}
           onOpenFolder={() => handleRevealInFolder(activeTrack)}
+          onClose={() => setActiveTrack(null)}
         />
       )}
 

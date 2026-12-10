@@ -40,18 +40,18 @@ export default function GuidesHub({ onNavigate }) {
         <div style={{ flex: '1 1 360px' }}>
           <h2 className="legal-callout-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Activity size={17} style={{ color: 'var(--cursor-primary-text)' }} aria-hidden="true" />
-            <span>Interactive Tool: Browser Audio Inspector &amp; FFT Forensics</span>
+            <span>Interactive Tool: Browser Audio Trimmer, Fade &amp; Peak Normalizer</span>
           </h2>
           <p className="legal-callout-text" style={{ marginBottom: 0 }}>
-            Test your MP3, WAV, FLAC, or M4A files directly in your browser. Inspect ID3v2 headers, measure peak/RMS dBFS, and detect upscaled 16 kHz frequency shelves with zero server uploads.
+            Trim MP3, WAV, FLAC, or M4A clips, add smooth fade-in/out curves, and normalize peaks to -1.0 dBFS directly in your browser with zero server uploads.
           </p>
         </div>
         <a
-          href="/tools/audio-analyzer"
+          href="/tools/audio-editor"
           className="cursor-button-primary cursor-btn-sm"
-          onClick={(e) => go(e, 'audio-analyzer', '/tools/audio-analyzer')}
+          onClick={(e) => go(e, 'audio-editor', '/tools/audio-editor')}
         >
-          <span>Open Audio Analyzer</span>
+          <span>Open Audio Editor</span>
           <ArrowRight size={14} aria-hidden="true" />
         </a>
       </div>

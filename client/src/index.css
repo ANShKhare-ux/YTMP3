@@ -1585,23 +1585,26 @@ button:active {
   width: 80px;
 }
 
-/* MP4 Video Viewport Container */
+/* MP4 Video Fullscreen Theater Overlay */
 .spotify-video-panel {
-  background-color: #000000;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  margin-top: 16px;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 90px;
+  z-index: 1200;
+  background-color: rgba(0, 0, 0, 0.96);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-heavy);
-  max-height: 420px;
+  padding: 24px;
+  overflow: hidden;
 }
 
 .spotify-video-panel video {
   width: 100%;
-  max-height: 420px;
+  height: 100%;
+  max-height: 100%;
   object-fit: contain;
   cursor: pointer;
 }

@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import DocsLayout from '../docs/DocsLayout';
-import { useDocumentMetadata } from '../legal/useDocumentMetadata';
 import {
   parseAudioHeaders,
   analyzePcmSamples,
@@ -20,12 +19,7 @@ import {
   Sparkles
 } from 'lucide-react';
 
-export default function AudioAnalyzer({ onNavigate }) {
-  useDocumentMetadata({
-    title: 'Browser Audio Inspector & Bitrate Forensics Tool | SonicWave',
-    description: 'Inspect MP3, WAV, FLAC, M4A, and Ogg/Opus files locally in your browser. Verify true frequency cutoff, detect upscaled 320 kbps MP3s, check ID3v2 cover tags, peak dBFS, and crest factor.',
-    canonical: 'https://sonicwave.js.org/tools/audio-analyzer'
-  });
+export default function AudioAnalyzer({ onNavigate, embedded = false }) {
 
   const [isDragging, setIsDragging] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -231,13 +225,13 @@ export default function AudioAnalyzer({ onNavigate }) {
 
   const isSuspiciousUpscale = report?.analysis?.verdict?.startsWith('Suspected upscaled');
 
-  return (
-    <DocsLayout activeTab="analyzer" onNavigate={onNavigate}>
+  const content = (
+    <>
       <div className="legal-header-block">
-        <div className="legal-eyebrow-tag">BROWSER UTILITY &bull; 100% CLIENT-SIDE &bull; ZERO UPLOADS</div>
+        <div className="legal-eyebrow-tag">LOCAL UTILITY &bull; 100% ON-DEVICE &bull; ZERO UPLOADS</div>
         <h1 className="legal-page-h1">Audio Inspector &amp; Bitrate Forensics Analyzer</h1>
         <p className="legal-effective-date">
-          Verify true spectral bandwidth, spot upscaled 320 kbps MP3s, inspect ID3v2/FLAC headers, and measure clipping directly inside your browser.
+          Verify true spectral bandwidth, spot upscaled 320 kbps MP3s, inspect ID3v2/FLAC headers, and measure clipping locally on your device.
         </p>
       </div>
 
@@ -445,19 +439,29 @@ export default function AudioAnalyzer({ onNavigate }) {
             </p>
           </div>
         </div>
-        <p style={{ marginTop: 16 }}>
-          Want to learn more about spotting fake transcodes and reading FFmpeg bitstreams? Read our full engineering deep dive:{' '}
-          <a
-            href="/guides/mp3-320kbps-vs-128kbps-spectral-analysis"
-            onClick={(e) => {
-              e.preventDefault();
-              if (onNavigate) onNavigate('guide-mp3-320kbps-vs-128kbps-spectral-analysis', '/guides/mp3-320kbps-vs-128kbps-spectral-analysis');
-            }}
-          >
-            How to Spot Fake 320 kbps MP3s: Psychoacoustic Cutoffs &amp; Spectral Analysis &rarr;
-          </a>
-        </p>
+        {!embedded && (
+          <p style={{ marginTop: 16 }}>
+            Want to learn more about spotting fake transcodes and reading FFmpeg bitstreams? Read our full engineering deep dive:{' '}
+            <a
+              href="/guides/mp3-320kbps-vs-128kbps-spectral-analysis"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onNavigate) onNavigate('guide-mp3-320kbps-vs-128kbps-spectral-analysis', '/guides/mp3-320kbps-vs-128kbps-spectral-analysis');
+              }}
+            >
+              How to Spot Fake 320 kbps MP3s: Psychoacoustic Cutoffs &amp; Spectral Analysis &rarr;
+            </a>
+          </p>
+        )}
       </section>
+    </>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <DocsLayout activeTab="analyzer" onNavigate={onNavigate}>
+      {content}
     </DocsLayout>
   );
 }

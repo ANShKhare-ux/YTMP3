@@ -119,7 +119,6 @@ const FOOTER_COLUMNS = [
   {
     title: 'Web Tools & Guides',
     links: [
-      { label: 'Browser Audio Analyzer', href: '/tools/audio-analyzer' },
       { label: 'Browser Audio Editor', href: '/tools/audio-editor' },
       { label: 'Engineering Guides', href: '/guides' },
       { label: 'Spot Fake 320k MP3s', href: '/guides/mp3-320kbps-vs-128kbps-spectral-analysis' },
@@ -421,16 +420,16 @@ export default function LandingPage({
               Features
             </a>
             <a
-              href="/tools/audio-analyzer"
+              href="/tools/audio-editor"
               className="cursor-nav-link"
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();
-                  onNavigate('audio-analyzer', '/tools/audio-analyzer');
+                  onNavigate('audio-editor', '/tools/audio-editor');
                 }
               }}
             >
-              Audio Analyzer
+              Audio Editor
             </a>
             <a
               href="/guides"
@@ -577,19 +576,6 @@ export default function LandingPage({
                 FAQ
               </a>
               <a
-                href="/tools/audio-analyzer"
-                className="cursor-mobile-nav-link"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  if (onNavigate) {
-                    e.preventDefault();
-                    onNavigate('audio-analyzer', '/tools/audio-analyzer');
-                  }
-                }}
-              >
-                Audio Analyzer Tool
-              </a>
-              <a
                 href="/tools/audio-editor"
                 className="cursor-mobile-nav-link"
                 onClick={(e) => {
@@ -713,31 +699,17 @@ export default function LandingPage({
           <div className="sw-hero-split">
             <div className="sw-hero-copy">
               <h1 className="cursor-display-xl">
-                Browser audio tools, forensics &amp; local media studio
+                Browser audio tools &amp; local media studio
               </h1>
 
               <p className="cursor-body-lg">
-                Inspect MP3 bitrates and FFT spectra, trim and normalize WAV tracks directly in your browser, read FFmpeg codec engineering guides, or run our open-source offline desktop utility on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}.
+                Trim and normalize WAV tracks directly in your browser, read FFmpeg codec engineering guides, or run our open-source offline desktop utility on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}.
               </p>
 
               <div className="cursor-hero-cta-row">
                 <a
-                  href="/tools/audio-analyzer"
-                  className="cursor-button-primary cursor-btn-lg"
-                  onClick={(e) => {
-                    if (onNavigate) {
-                      e.preventDefault();
-                      onNavigate('audio-analyzer', '/tools/audio-analyzer');
-                    }
-                  }}
-                >
-                  <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span>Open Audio Analyzer</span>
-                </a>
-
-                <a
                   href="/tools/audio-editor"
-                  className="cursor-button-secondary cursor-btn-lg"
+                  className="cursor-button-primary cursor-btn-lg"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -1577,13 +1549,13 @@ export default function LandingPage({
 
           <div className="cursor-features-grid">
             <a
-              href="/tools/audio-analyzer"
+              href="/download"
               className="cursor-feature-card"
               style={{ textDecoration: 'none' }}
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();
-                  onNavigate('audio-analyzer', '/tools/audio-analyzer');
+                  onNavigate('download', '/download');
                 }
               }}
             >
@@ -1591,9 +1563,9 @@ export default function LandingPage({
                 <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div className="cursor-feature-copy">
-                <h3 className="cursor-card-title">Browser Audio Inspector &amp; FFT Analyzer</h3>
+                <h3 className="cursor-card-title">Desktop &amp; Android Audio Analyzer</h3>
                 <p className="cursor-card-body">
-                  Check MP3, WAV, FLAC, and M4A headers, peak/RMS dBFS, ID3 tags, and 16 kHz spectral shelves offline with zero uploads.
+                  Check MP3, WAV, FLAC, and M4A headers, peak/RMS dBFS, ID3 tags, and 16 kHz spectral shelves offline inside the SonicWave app.
                 </p>
               </div>
             </a>
@@ -1832,7 +1804,6 @@ export default function LandingPage({
             handleDownloadApk();
           } else if (onNavigate) {
             if (href === '/download') onNavigate('download', '/download');
-            else if (href === '/tools/audio-analyzer') onNavigate('audio-analyzer', '/tools/audio-analyzer');
             else if (href === '/tools/audio-editor') onNavigate('audio-editor', '/tools/audio-editor');
             else if (href === '/guides') onNavigate('guides', '/guides');
             else if (href.startsWith('/guides/')) onNavigate(`guide-${href.slice('/guides/'.length)}`, href);
