@@ -15,9 +15,11 @@ import {
   Headphones,
   Loader2,
   Image as ImageIcon,
-  Activity
+  Activity,
+  Scissors
 } from 'lucide-react';
 import AudioAnalyzer from './components/tools/AudioAnalyzer';
+import AudioEditor from './components/tools/AudioEditor';
 import UrlInput from './components/UrlInput';
 import VideoPreview from './components/VideoPreview';
 import OptionsSelector from './components/OptionsSelector';
@@ -816,6 +818,19 @@ export default function App({ onNavigate }) {
                 <span>Audio Analyser</span>
               </a>
             </li>
+            <li>
+              <a
+                href="#audio-editor"
+                className={`sidebar-nav-item ${activePage === 'editor' ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActivePage('editor');
+                }}
+              >
+                <Scissors size={22} />
+                <span>Audio Editor</span>
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -992,6 +1007,10 @@ export default function App({ onNavigate }) {
         {activePage === 'analyzer' ? (
           <div style={{ padding: '24px 32px', maxWidth: '1080px', margin: '0 auto' }}>
             <AudioAnalyzer embedded={true} />
+          </div>
+        ) : activePage === 'editor' ? (
+          <div style={{ padding: '24px 32px', maxWidth: '1080px', margin: '0 auto' }}>
+            <AudioEditor embedded={true} />
           </div>
         ) : (
         <>

@@ -41,6 +41,5 @@
 - Windows Custom Installer (.exe): https://sonicwave.js.org/SonicWave-Custom-Installer.exe
 - Windows Portable ZIP (1.74 MB): https://sonicwave.js.org/SonicWave-v1.0.0-Windows.zip
 - Android Standalone APK (60.7 MB): https://sonicwave.js.org/SonicWave.apk
-- Browser Audio Editor: https://sonicwave.js.org/tools/audio-editor
 - Documentation: https://sonicwave.js.org/supported-platforms
 - Source Code & Issues: https://github.com/ANShKhare-ux/YTMP3

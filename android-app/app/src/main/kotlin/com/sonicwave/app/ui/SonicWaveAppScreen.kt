@@ -37,6 +37,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.GraphicEq
@@ -235,6 +236,17 @@ fun SonicWaveAppScreen(
                         icon = { Icon(Icons.Default.GraphicEq, contentDescription = null) },
                         colors = navItemColors
                     )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    NavigationDrawerItem(
+                        label = { Text("Audio Editor", fontWeight = FontWeight.SemiBold) },
+                        selected = selectedTab == SonicWaveTab.EDITOR,
+                        onClick = {
+                            viewModel.selectTab(SonicWaveTab.EDITOR)
+                            drawerScope.launch { drawerState.close() }
+                        },
+                        icon = { Icon(Icons.Default.ContentCut, contentDescription = null) },
+                        colors = navItemColors
+                    )
                 }
             }
         }
@@ -319,8 +331,8 @@ fun SonicWaveAppScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Segmented Tab Bar (Converter | History) — hidden on Audio Analyser page
-            if (selectedTab != SonicWaveTab.ANALYZER) {
+            // Segmented Tab Bar (Converter | History) — hidden on Audio Analyser & Audio Editor pages
+            if (selectedTab != SonicWaveTab.ANALYZER && selectedTab != SonicWaveTab.EDITOR) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -380,6 +392,8 @@ fun SonicWaveAppScreen(
 
             if (selectedTab == SonicWaveTab.ANALYZER) {
                 AudioAnalyzerScreen()
+            } else if (selectedTab == SonicWaveTab.EDITOR) {
+                AudioEditorScreen()
             } else if (selectedTab == SonicWaveTab.CONVERTER) {
 
         // Input Card

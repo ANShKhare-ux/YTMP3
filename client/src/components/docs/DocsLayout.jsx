@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 
 const DOCS_TABS = [
-  { id: 'editor', label: 'Audio Editor', path: '/tools/audio-editor', view: 'audio-editor', icon: Scissors },
   { id: 'guides', label: 'Engineering Guides', path: '/guides', view: 'guides', icon: BookOpen },
   { id: 'install', label: 'Installation Guide', path: '/install', view: 'install', icon: Download },
   { id: 'platforms', label: 'Platforms & Codecs', path: '/supported-platforms', view: 'platforms-guide', icon: Layers },
@@ -161,7 +160,6 @@ export default function DocsLayout({
             </div>
             <div className="legal-footer-links">
               <a href="/" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
-              <a href="/tools/audio-editor" onClick={(e) => handleLinkClick(e, '/tools/audio-editor', 'audio-editor')}>Audio Editor</a>
               <a href="/guides" onClick={(e) => handleLinkClick(e, '/guides', 'guides')}>Guides</a>
               <a href="/changelog" onClick={(e) => handleLinkClick(e, '/changelog', 'changelog')}>Changelog</a>
               <a href="/install" onClick={(e) => handleLinkClick(e, '/install', 'install')}>Installation</a>

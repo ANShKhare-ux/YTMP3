@@ -133,15 +133,14 @@ export default function GuideArticle({ slug, onNavigate }) {
         </section>
       ))}
 
-      {/* Next Step: Browser Tool CTA + Related Articles */}
+      {/* Next Step: App CTA + Related Articles */}
       <section className="legal-section">
-        <h2>Try It Yourself in the Browser</h2>
+        <h2>Run Offline in the SonicWave App</h2>
         <p>
-          Trim audio clips, apply smooth fades, and normalize peak headroom locally using the{' '}
-          <a href="/tools/audio-editor" onClick={(e) => go(e, 'audio-editor', '/tools/audio-editor')}>
-            SonicWave Browser Audio Editor
-          </a>{' '}
-          with zero uploads.
+          Inspect audio headers, trim clips, and normalize peak headroom offline inside the{' '}
+          <a href="/download" onClick={(e) => go(e, 'download', '/download')}>
+            SonicWave Desktop &amp; Android App
+          </a>.
         </p>
 
         <h3 style={{ marginTop: 24 }}>Related Engineering Guides</h3>

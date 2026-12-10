@@ -13,18 +13,17 @@ import {
   ShieldCheck,
   FileQuestion,
   Download,
-  Scissors,
   ExternalLink
 } from 'lucide-react';
 
 const DESTINATION_CARDS = [
   {
-    title: 'Browser Audio Editor',
-    desc: 'Trim audio clips, apply fade-in/out curves, and normalize peaks to -1.0 dBFS locally in your browser.',
-    href: '/tools/audio-editor',
-    view: 'audio-editor',
-    icon: Scissors,
-    badge: 'Web Tool'
+    title: 'Download SonicWave',
+    desc: 'Get the offline Windows, macOS, and Android app with built-in Audio Analyser & Audio Editor.',
+    href: '/download',
+    view: 'download',
+    icon: Download,
+    badge: 'App'
   },
   {
     title: 'Engineering Guides',
@@ -33,14 +32,6 @@ const DESTINATION_CARDS = [
     view: 'guides',
     icon: BookOpen,
     badge: 'Articles'
-  },
-  {
-    title: 'Browser Audio Editor',
-    desc: 'Trim timestamps, add fade-in/out envelopes, normalize peaks to -1.0 dBFS, and export WAV locally.',
-    href: '/tools/audio-editor',
-    view: 'audio-editor',
-    icon: Download,
-    badge: 'Web Tool'
   },
   {
     title: 'Supported Platforms',
@@ -111,7 +102,6 @@ export default function NotFound({ onNavigate }) {
 
           <nav className="cursor-nav-links" aria-label="Quick Navigation">
             <a href="/" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
-            <a href="/tools/audio-editor" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/tools/audio-editor', 'audio-editor')}>Audio Editor</a>
             <a href="/guides" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/guides', 'guides')}>Guides</a>
             <a href="/install" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/install', 'install')}>Docs</a>
             <a href="/about" className="cursor-nav-link" onClick={(e) => handleLinkClick(e, '/about', 'about')}>About</a>

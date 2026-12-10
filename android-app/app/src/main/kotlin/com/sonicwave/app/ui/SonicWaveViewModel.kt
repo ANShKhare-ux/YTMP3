@@ -24,7 +24,8 @@ import java.io.File
 enum class SonicWaveTab {
     CONVERTER,
     HISTORY,
-    ANALYZER
+    ANALYZER,
+    EDITOR
 }
 
 data class AudioPlaybackState(

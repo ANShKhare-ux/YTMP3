@@ -40,18 +40,18 @@ export default function GuidesHub({ onNavigate }) {
         <div style={{ flex: '1 1 360px' }}>
           <h2 className="legal-callout-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Activity size={17} style={{ color: 'var(--cursor-primary-text)' }} aria-hidden="true" />
-            <span>Interactive Tool: Browser Audio Trimmer, Fade &amp; Peak Normalizer</span>
+            <span>Offline Studio: Audio Analyser &amp; Audio Editor</span>
           </h2>
           <p className="legal-callout-text" style={{ marginBottom: 0 }}>
-            Trim MP3, WAV, FLAC, or M4A clips, add smooth fade-in/out curves, and normalize peaks to -1.0 dBFS directly in your browser with zero server uploads.
+            Inspect MP3/FLAC spectral ceilings, trim clips, add fade-in/out curves, and normalize peaks to -1.0 dBFS directly inside the SonicWave Desktop &amp; Android app.
           </p>
         </div>
         <a
-          href="/tools/audio-editor"
+          href="/download"
           className="cursor-button-primary cursor-btn-sm"
-          onClick={(e) => go(e, 'audio-editor', '/tools/audio-editor')}
+          onClick={(e) => go(e, 'download', '/download')}
         >
-          <span>Open Audio Editor</span>
+          <span>Download App</span>
           <ArrowRight size={14} aria-hidden="true" />
         </a>
       </div>

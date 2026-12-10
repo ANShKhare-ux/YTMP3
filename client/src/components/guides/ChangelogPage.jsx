@@ -114,15 +114,15 @@ export default function ChangelogPage({ onNavigate }) {
       </section>
 
       <section className="legal-section">
-        <h2>Explore Web Utilities &amp; Technical Articles</h2>
+        <h2>Explore Technical Articles &amp; Desktop App</h2>
         <p>
-          Try the{' '}
-          <a href="/tools/audio-editor" onClick={(e) => go(e, 'audio-editor', '/tools/audio-editor')}>
-            Browser Audio Editor
-          </a>{' '}
-          or browse our{' '}
+          Browse our{' '}
           <a href="/guides" onClick={(e) => go(e, 'guides', '/guides')}>
             Audio &amp; Media Engineering Guides
+          </a>{' '}
+          or{' '}
+          <a href="/download" onClick={(e) => go(e, 'download', '/download')}>
+            download the SonicWave app
           </a>.
         </p>
       </section>

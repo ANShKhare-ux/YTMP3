@@ -117,9 +117,8 @@ const FAQS = [
 
 const FOOTER_COLUMNS = [
   {
-    title: 'Web Tools & Guides',
+    title: 'Guides & Docs',
     links: [
-      { label: 'Browser Audio Editor', href: '/tools/audio-editor' },
       { label: 'Engineering Guides', href: '/guides' },
       { label: 'Spot Fake 320k MP3s', href: '/guides/mp3-320kbps-vs-128kbps-spectral-analysis' },
       { label: 'Codec Comparison', href: '/guides/opus-aac-flac-wav-codec-comparison' },
@@ -420,18 +419,6 @@ export default function LandingPage({
               Features
             </a>
             <a
-              href="/tools/audio-editor"
-              className="cursor-nav-link"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('audio-editor', '/tools/audio-editor');
-                }
-              }}
-            >
-              Audio Editor
-            </a>
-            <a
               href="/guides"
               className="cursor-nav-link"
               onClick={(e) => {
@@ -576,19 +563,6 @@ export default function LandingPage({
                 FAQ
               </a>
               <a
-                href="/tools/audio-editor"
-                className="cursor-mobile-nav-link"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  if (onNavigate) {
-                    e.preventDefault();
-                    onNavigate('audio-editor', '/tools/audio-editor');
-                  }
-                }}
-              >
-                Audio Trimmer &amp; Normalizer
-              </a>
-              <a
                 href="/guides"
                 className="cursor-mobile-nav-link"
                 onClick={(e) => {
@@ -699,38 +673,38 @@ export default function LandingPage({
           <div className="sw-hero-split">
             <div className="sw-hero-copy">
               <h1 className="cursor-display-xl">
-                Browser audio tools &amp; local media studio
+                Local media studio &amp; audio engineering guides
               </h1>
 
               <p className="cursor-body-lg">
-                Trim and normalize WAV tracks directly in your browser, read FFmpeg codec engineering guides, or run our open-source offline desktop utility on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}.
+                Download high-fidelity audio &amp; video, inspect spectra, trim and normalize tracks offline, or explore FFmpeg codec guides on {userPlatform === 'android' ? 'Android, Windows, and macOS' : userPlatform === 'mac' ? 'macOS, Windows, and Android' : 'Windows, macOS, and Android'}.
               </p>
 
               <div className="cursor-hero-cta-row">
-                <a
-                  href="/tools/audio-editor"
-                  className="cursor-button-primary cursor-btn-lg"
-                  onClick={(e) => {
-                    if (onNavigate) {
-                      e.preventDefault();
-                      onNavigate('audio-editor', '/tools/audio-editor');
-                    }
-                  }}
-                >
-                  <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span>Trim &amp; Normalize Audio</span>
-                </a>
-
                 <button
                   type="button"
-                  className="cursor-button-secondary cursor-btn-lg cursor-btn-download-now"
+                  className="cursor-button-primary cursor-btn-lg cursor-btn-download-now"
                   onClick={handleDownloadClick}
                   id="hero-download-btn"
                   aria-label="Download SonicWave"
                 >
                   <Download size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span>Desktop App</span>
+                  <span>Download App</span>
                 </button>
+
+                <a
+                  href="/guides"
+                  className="cursor-button-secondary cursor-btn-lg"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate('guides', '/guides');
+                    }
+                  }}
+                >
+                  <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <span>Engineering Guides</span>
+                </a>
               </div>
 
               <div className="cursor-hero-sub-formats">
@@ -1571,13 +1545,13 @@ export default function LandingPage({
             </a>
 
             <a
-              href="/tools/audio-editor"
+              href="/download"
               className="cursor-feature-card"
               style={{ textDecoration: 'none' }}
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();
-                  onNavigate('audio-editor', '/tools/audio-editor');
+                  onNavigate('download', '/download');
                 }
               }}
             >
@@ -1585,9 +1559,9 @@ export default function LandingPage({
                 <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div className="cursor-feature-copy">
-                <h3 className="cursor-card-title">Browser Audio Trimmer &amp; Normalizer</h3>
+                <h3 className="cursor-card-title">Desktop &amp; Android Audio Editor</h3>
                 <p className="cursor-card-body">
-                  Trim clips, apply fade-in/out curves, normalize peaks to -1.0 dBFS, and export clean 16-bit WAV locally.
+                  Trim clips, apply fade-in/out curves, normalize peaks to -1.0 dBFS, and export clean 16-bit WAV offline inside the SonicWave app.
                 </p>
               </div>
             </a>
@@ -1701,6 +1675,28 @@ export default function LandingPage({
                 </p>
               </div>
             </a>
+
+            <a
+              href="/guides/ffmpeg-muxing-faststart-dash-streams"
+              className="cursor-feature-card"
+              style={{ textDecoration: 'none' }}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('guide-ffmpeg-muxing-faststart-dash-streams', '/guides/ffmpeg-muxing-faststart-dash-streams');
+                }
+              }}
+            >
+              <div className="cursor-card-icon-box">
+                <Zap size={16} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <div className="cursor-feature-copy">
+                <h3 className="cursor-card-title">DASH Streams &amp; FFmpeg Faststart</h3>
+                <p className="cursor-card-body">
+                  How adaptive video/audio streams are muxed without re-encoding and why moov atom placement speeds up seeking.
+                </p>
+              </div>
+            </a>
           </div>
         </div>
       </section>
@@ -1804,7 +1800,6 @@ export default function LandingPage({
             handleDownloadApk();
           } else if (onNavigate) {
             if (href === '/download') onNavigate('download', '/download');
-            else if (href === '/tools/audio-editor') onNavigate('audio-editor', '/tools/audio-editor');
             else if (href === '/guides') onNavigate('guides', '/guides');
             else if (href.startsWith('/guides/')) onNavigate(`guide-${href.slice('/guides/'.length)}`, href);
             else if (href === '/changelog') onNavigate('changelog', '/changelog');

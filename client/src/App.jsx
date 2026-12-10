@@ -11,14 +11,12 @@ import InstallGuide from './components/docs/InstallGuide';
 import SupportedPlatforms from './components/docs/SupportedPlatforms';
 import TroubleshootingGuide from './components/docs/TroubleshootingGuide';
 import ConverterGuide from './components/convert/ConverterGuide';
-import AudioEditor from './components/tools/AudioEditor';
 import GuidesHub from './components/guides/GuidesHub';
 import GuideArticle from './components/guides/GuideArticle';
 import ChangelogPage from './components/guides/ChangelogPage';
 import { ENGINEERING_GUIDES } from './components/guides/guidesData';
 
 function resolveRoute(pathname, hash) {
-  if (pathname === '/tools/audio-editor' || hash === '#tools/audio-editor' || hash === '#/tools/audio-editor') return 'audio-editor';
   if (pathname === '/guides' || hash === '#guides' || hash === '#/guides') return 'guides';
   if (pathname === '/changelog' || hash === '#changelog' || hash === '#/changelog') return 'changelog';
   if (pathname.startsWith('/guides/')) {
@@ -105,9 +103,6 @@ export default function App({ initialPath }) {
   }, []);
 
   const renderCurrentView = () => {
-    if (currentView === 'audio-editor') {
-      return <AudioEditor onNavigate={navigateTo} />;
-    }
     if (currentView === 'guides') {
       return <GuidesHub onNavigate={navigateTo} />;
     }

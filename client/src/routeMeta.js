@@ -6,16 +6,9 @@ export const STATIC_ROUTES = [
   {
     path: '/',
     view: 'landing',
-    title: 'SonicWave — Browser Audio Editor, Trim Studio & Engineering Guides',
-    description: 'Trim and normalize audio locally in your browser, explore FFmpeg codec engineering guides, or run our open-source offline desktop studio.',
+    title: 'SonicWave — Offline Media Studio & Codec Engineering Guides',
+    description: 'Explore FFmpeg codec engineering guides or run our open-source offline desktop and Android media utility with built-in Audio Analyser and Audio Editor.',
     canonical: `${BASE_URL}/`
-  },
-  {
-    path: '/tools/audio-editor',
-    view: 'audio-editor',
-    title: 'Browser Audio Trimmer, Fade & Peak Normalizer | SonicWave',
-    description: 'Trim audio clips, apply smooth fade-in and fade-out curves, normalize peak headroom to -1.0 dBFS, and export clean PCM WAV files directly in your browser with zero uploads.',
-    canonical: `${BASE_URL}/tools/audio-editor`
   },
   {
     path: '/guides',

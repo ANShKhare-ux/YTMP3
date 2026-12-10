@@ -1,16 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import DocsLayout from '../docs/DocsLayout';
-import { useDocumentMetadata } from '../legal/useDocumentMetadata';
 import { buildSyntheticDemoWav, formatBytes, formatDuration } from '../../utils/audioAnalyzer';
 import { processPcmEdit, encodeWavFromChannels } from '../../utils/audioEditor';
 import { Upload, Scissors, Play, Pause, Download, Sparkles, Sliders } from 'lucide-react';
 
-export default function AudioEditor({ onNavigate }) {
-  useDocumentMetadata({
-    title: 'Browser Audio Trimmer, Fade & Peak Normalizer | SonicWave',
-    description: 'Trim audio clips, apply smooth fade-in and fade-out curves, normalize peak headroom to -1.0 dBFS, and export clean PCM WAV files directly in your browser with zero uploads.',
-    canonical: 'https://sonicwave.js.org/tools/audio-editor'
-  });
+export default function AudioEditor({ onNavigate, embedded = false }) {
 
   const [sourceInfo, setSourceInfo] = useState(null);
   const [startSec, setStartSec] = useState(0);
@@ -182,13 +176,13 @@ export default function AudioEditor({ onNavigate }) {
     URL.revokeObjectURL(url);
   };
 
-  return (
-    <DocsLayout activeTab="editor" onNavigate={onNavigate}>
+  const content = (
+    <>
       <div className="legal-header-block">
-        <div className="legal-eyebrow-tag">BROWSER AUDIO EDITOR &bull; CLIENT-SIDE PCM PROCESSING &bull; ZERO UPLOADS</div>
+        <div className="legal-eyebrow-tag">LOCAL AUDIO EDITOR &bull; ON-DEVICE PCM PROCESSING &bull; ZERO UPLOADS</div>
         <h1 className="legal-page-h1">Audio Trimmer, Fade &amp; Peak Normalizer</h1>
         <p className="legal-effective-date">
-          Trim start/end timestamps, apply smooth fade envelopes, normalize peak headroom, and export 16-bit PCM WAV directly in your browser.
+          Trim start/end timestamps, apply smooth fade envelopes, normalize peak headroom, and export 16-bit PCM WAV directly on your device.
         </p>
       </div>
 
@@ -373,6 +367,14 @@ export default function AudioEditor({ onNavigate }) {
           Audio files normalized right up to <code>0.0 dBFS</code> frequently suffer inter-sample clipping when decoded by consumer DACs or re-encoded into lossy MP3/AAC streams. Leaving <code>-1.0 dBFS</code> headroom prevents harsh distortion while preserving full dynamic punch.
         </p>
       </section>
+    </>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <DocsLayout activeTab="editor" onNavigate={onNavigate}>
+      {content}
     </DocsLayout>
   );
 }
