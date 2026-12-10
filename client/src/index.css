@@ -2875,14 +2875,33 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
   width: 100%;
   z-index: 1000;
   height: 56px;
-  background-color: var(--cursor-canvas);
-  border-bottom: 1px solid var(--cursor-hairline);
-  transition: background-color 150ms var(--cursor-ease), border-color 150ms var(--cursor-ease);
+  background-color: rgba(15, 15, 16, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 180ms var(--cursor-ease), border-color 180ms var(--cursor-ease);
 }
 
 .cursor-top-nav.is-scrolled {
-  background-color: var(--cursor-canvas-deep);
-  border-bottom-color: var(--cursor-hairline-strong);
+  background-color: rgba(11, 11, 12, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cursor-top-nav,
+  .cursor-top-nav.is-scrolled {
+    background-color: var(--cursor-canvas-deep);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .cursor-top-nav,
+  .cursor-top-nav.is-scrolled {
+    background-color: var(--cursor-canvas-deep);
+    border-bottom-color: var(--cursor-hairline-strong);
+  }
 }
 
 /* Reading / Scroll Progress Bar */
@@ -3102,6 +3121,7 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
   gap: 8px;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform 150ms var(--cursor-ease), background-color 150ms var(--cursor-ease);
 }
 
@@ -3110,7 +3130,8 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 }
 
 .cursor-button-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+  transition: transform 90ms ease-out;
 }
 
 .cursor-button-secondary {
@@ -3129,6 +3150,7 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
   gap: 8px;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform 150ms var(--cursor-ease), background-color 150ms var(--cursor-ease), border-color 150ms var(--cursor-ease);
 }
 
@@ -3138,7 +3160,8 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 }
 
 .cursor-button-secondary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+  transition: transform 90ms ease-out;
 }
 
 .cursor-btn-sm {
@@ -3215,10 +3238,11 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 .cursor-display-xl {
   font-size: clamp(36px, 4.4vw, 56px);
   font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-optical-sizing: auto;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
   color: var(--cursor-ink);
-  max-width: 660px;
+  max-width: 680px;
   margin: 0 0 16px;
   word-break: break-word;
 }
@@ -4183,11 +4207,17 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  transition: background-color 150ms var(--cursor-ease);
+  touch-action: manipulation;
+  transition: transform 120ms var(--cursor-ease), background-color 150ms var(--cursor-ease);
 }
 
 .cursor-feature-card:hover {
   background-color: var(--cursor-surface-2);
+}
+
+.cursor-feature-card:active {
+  transform: scale(0.99);
+  transition: transform 90ms ease-out, background-color 90ms ease-out;
 }
 
 .cursor-feature-copy {
