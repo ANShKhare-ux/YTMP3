@@ -59,6 +59,7 @@ These root-level instructions apply to all AI coding agents working on the Sonic
 
 ### 2.6 Deployment & Localhost Verification Gate
 - Do not push or deploy website updates to production until the user has checked them on localhost (`npm.cmd run dev` at `http://localhost:5173`) and explicitly asks to deploy.
+- After pushing/deploying to production, wait for the Vercel deployment state to transition from `BUILDING` to `READY` and ensure the full test suite (`node --test tests/*.test.js`) passes before delivering the final deployment report.
 
 ### 2.7 Product Boundaries & UI Invariants
 - Keep interactive audio utilities (`Audio Analyser`, `Audio Editor`) out of the marketing website (`App.jsx`, `LandingPage.jsx`) and inside dedicated side-navbar pages in `AppDesktop.jsx` (Desktop/ZIP) and `SonicWaveAppScreen.kt` (Android APK).
