@@ -57,3 +57,12 @@ These root-level instructions apply to all AI coding agents working on the Sonic
 - Do not check in newly compiled binaries or modify binary paths in `server/binManager.js` without cross-platform compatibility checks (`process.platform === 'win32'`).
 - Always invoke `yt-dlp` via argument arrays (`execFile` / `spawn`), never via unescaped shell strings.
 
+### 2.6 Deployment & Localhost Verification Gate
+- Do not push or deploy website updates to production until the user has checked them on localhost (`npm.cmd run dev` at `http://localhost:5173`) and explicitly asks to deploy.
+
+### 2.7 Product Boundaries & UI Invariants
+- Keep interactive audio utilities (`Audio Analyser`, `Audio Editor`) out of the marketing website (`App.jsx`, `LandingPage.jsx`) and inside dedicated side-navbar pages in `AppDesktop.jsx` (Desktop/ZIP) and `SonicWaveAppScreen.kt` (Android APK).
+- Website containers must scale fluidly on wide displays (`max-width: min(1440px, 92vw)`) with leading-edge (`text-align: left`) section headers and balanced grid card counts.
+- Never auto-open the media player upon download/conversion completion; video playback opens only on explicit user action in a fullscreen overlay (never as a side panel).
+
+

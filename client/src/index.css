@@ -2853,16 +2853,16 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 }
 
 .cursor-container {
-  max-width: 1200px;
+  max-width: min(1440px, 92vw);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 3vw, 48px);
   width: 100%;
 }
 
 .cursor-container-narrow {
-  max-width: 820px;
+  max-width: min(1160px, 90vw);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 3vw, 48px);
   width: 100%;
 }
 
@@ -2897,10 +2897,10 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 }
 
 .cursor-nav-container {
-  max-width: 1240px;
+  max-width: min(1440px, 92vw);
   margin: 0 auto;
   height: 56px;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 3vw, 48px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3169,9 +3169,9 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 .cursor-hero-container {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
+  max-width: min(1440px, 92vw);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 3vw, 48px);
 }
 
 .sw-hero-split {
@@ -3878,8 +3878,8 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
 }
 
 .cursor-section-header {
-  text-align: center;
-  margin-bottom: 40px;
+  text-align: left;
+  margin-bottom: 36px;
 }
 
 .cursor-eyebrow {
@@ -3906,8 +3906,8 @@ body:has(.cursor-landing-wrapper, .cursor-canvas-root, .legal-shell)::-webkit-sc
   font-weight: 400;
   color: var(--cursor-ink-muted);
   line-height: 1.5;
-  max-width: 36rem;
-  margin: 0 auto;
+  max-width: 44rem;
+  margin: 0;
   letter-spacing: 0;
 }
 
