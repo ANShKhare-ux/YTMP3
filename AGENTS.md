@@ -65,5 +65,6 @@ These root-level instructions apply to all AI coding agents working on the Sonic
 - Keep interactive audio utilities (`Audio Analyser`, `Audio Editor`) out of the marketing website (`App.jsx`, `LandingPage.jsx`) and inside dedicated side-navbar pages in `AppDesktop.jsx` (Desktop/ZIP) and `SonicWaveAppScreen.kt` (Android APK).
 - Website containers must scale fluidly on wide displays (`max-width: min(1440px, 92vw)`) with leading-edge (`text-align: left`) section headers and balanced grid card counts.
 - Never auto-open the media player upon download/conversion completion; video playback opens only on explicit user action in a fullscreen overlay (never as a side panel).
+- Always use physical easing or spring curves (`cubic-bezier(...)` / `ease-out` in CSS/JS, `FastOutSlowInEasing` / spring specs in Jetpack Compose) for UI animations across both the website and Desktop/Android apps—never use `linear` timing for UI motion.
 
 

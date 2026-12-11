@@ -7344,3 +7344,46 @@ button:focus-visible {
 .sw-slide-backward {
   animation-name: swPageSlideInLeft;
 }
+
+/* Global Ease-Out Hover Polish */
+
+.cursor-button-primary,
+.cursor-button-secondary,
+.cursor-nav-link,
+.cursor-footer-links-col a,
+.legal-footer-links a,
+.cursor-feature-card,
+.cursor-platform-card,
+.cursor-step-card,
+.download-method-card,
+.legal-card-box,
+.cursor-faq-item {
+  transition-timing-function: ease-out;
+  transition-duration: 220ms;
+}
+
+.cursor-feature-card,
+.cursor-platform-card,
+.cursor-step-card,
+.download-method-card,
+.legal-card-box {
+  transition: transform 220ms ease-out, background-color 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out;
+}
+
+.cursor-feature-card:hover,
+.cursor-platform-card:hover,
+.cursor-step-card:hover,
+.download-method-card:hover,
+.legal-card-box:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-feature-card:hover,
+  .cursor-platform-card:hover,
+  .cursor-step-card:hover,
+  .download-method-card:hover,
+  .legal-card-box:hover {
+    transform: none;
+  }
+}
