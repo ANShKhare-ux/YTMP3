@@ -1026,7 +1026,7 @@ export default function App({ onNavigate }) {
           </h1>
 
           <p className="hero-subtitle">
-            Download and convert videos, reels, clips, and songs from YouTube, Spotify, Instagram, TikTok, Twitter/X, Facebook, SoundCloud, Reddit, Twitch, and 1,000+ platforms with 16-stream parallel turbo acceleration.
+            Download and convert videos, reels, clips, and songs from YouTube, YouTube Music, Spotify, Instagram, TikTok, Twitter/X, Facebook, SoundCloud, Reddit, Twitch, and 1,000+ platforms with 16-stream parallel turbo acceleration.
           </p>
         </div>
 

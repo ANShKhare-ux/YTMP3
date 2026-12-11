@@ -741,6 +741,23 @@ test('converter - Spotify URL detection, classification, tailored options, and H
   assert.strictEqual(parsed.thumbnail, 'https://image-cdn-ak.spotifycdn.com/image/test.jpg');
 });
 
+test('converter - YouTube Music URL detection, classification, and tailored options', () => {
+  const ytmUrl = 'https://music.youtube.com/watch?v=KzKvPrIPVbE';
+  assert.strictEqual(detectPlatform(ytmUrl), 'YouTube Music');
+
+  const cls = classifyMediaContent(ytmUrl);
+  assert.strictEqual(cls.platform, 'YouTube Music');
+  assert.strictEqual(cls.platformId, 'youtube-music');
+  assert.strictEqual(cls.isAudio, true);
+  assert.strictEqual(cls.badge, 'YT Music Audio');
+  assert.strictEqual(cls.aspectRatio, '1:1');
+
+  const opts = getTailoredDownloadOptions({ platformId: 'youtube-music', contentType: 'audio', hasAudio: true });
+  assert.strictEqual(opts.appTheme, 'youtube-music');
+  assert.strictEqual(opts.appColor, '#ff0033');
+  assert.ok(opts.presets.some((p) => p.format === 'mp3' && p.recommended));
+});
+
 
 
 

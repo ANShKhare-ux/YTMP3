@@ -705,7 +705,7 @@ fun SonicWaveAppScreen(
 
             // Feature Highlights
             Text(
-                text = "Supported: Spotify • Instagram (Posts, Reels & Carousels) • YouTube • TikTok • SoundCloud • Reddit • Twitter/X",
+                text = "Supported: Spotify • YT Music • Instagram (Posts, Reels & Carousels) • YouTube • TikTok • SoundCloud • Reddit • Twitter/X",
                 color = Color(0xFF777777),
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center

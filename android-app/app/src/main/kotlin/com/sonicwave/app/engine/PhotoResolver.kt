@@ -76,6 +76,7 @@ object PhotoResolver {
         val lower = url.lowercase()
         return when {
             lower.contains("instagram.com") -> "Instagram"
+            lower.contains("music.youtube.com") -> "YouTube Music"
             lower.contains("youtube.com") || lower.contains("youtu.be") -> "YouTube"
             lower.contains("tiktok.com") -> "TikTok"
             lower.contains("twitter.com") || lower.contains("x.com") -> "Twitter / X"

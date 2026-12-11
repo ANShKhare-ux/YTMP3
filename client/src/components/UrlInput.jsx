@@ -177,7 +177,7 @@ export default function UrlInput({
         <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
           Supported:
         </span>
-        {['YouTube', 'Spotify', 'Instagram', 'TikTok', 'Twitter / X', 'Facebook', 'SoundCloud', 'Reddit', 'Twitch', 'Vimeo', '1000+ sites'].map((app) => (
+        {['YouTube', 'YT Music', 'Spotify', 'Instagram', 'TikTok', 'Twitter / X', 'Facebook', 'SoundCloud', 'Reddit', 'Twitch', 'Vimeo', '1000+ sites'].map((app) => (
           <span
             key={app}
             style={{

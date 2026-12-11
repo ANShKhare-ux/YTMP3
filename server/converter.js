@@ -283,6 +283,7 @@ function detectPlatform(url) {
     return 'Web Media';
   }
   const isDomain = (dom) => hostname === dom || hostname.endsWith('.' + dom);
+  if (hostname === 'music.youtube.com') return 'YouTube Music';
   if (isDomain('youtube.com') || isDomain('youtu.be')) return 'YouTube';
   if (isDomain('spotify.com') || isDomain('spotify.link')) return 'Spotify';
   if (isDomain('instagram.com') || isDomain('instagr.am')) return 'Instagram';
@@ -474,7 +475,24 @@ function classifyMediaContent(url, data = {}, flags = {}) {
     };
   }
 
-  // 2. YouTube: Distinguish between Shorts (/shorts/) and standard Videos (/watch)
+  // 2. YouTube & YouTube Music: Distinguish Music tracks, Shorts (/shorts/), and standard Videos (/watch)
+  if (hostname === 'music.youtube.com') {
+    return {
+      platform: 'YouTube Music',
+      platformId: 'youtube-music',
+      contentType: 'audio',
+      contentCategory: 'Audio',
+      contentLabel: 'YouTube Music Track',
+      isReel: false,
+      isPost: false,
+      isShort: false,
+      isAudio: true,
+      isPhoto: false,
+      badge: 'YT Music Audio',
+      aspectRatio: '1:1'
+    };
+  }
+
   if (isDomain('youtube.com') || isDomain('youtu.be')) {
     const isShortUrl = pathname.includes('/shorts/');
     const isShortByDims = duration > 0 && duration <= 65 && isVertical;
@@ -1074,14 +1092,19 @@ function getTailoredDownloadOptions({ platformId, contentType, isReel, isPost, d
     };
   }
 
-  // 8. SoundCloud & Spotify
-  if (platformId === 'soundcloud' || platformId === 'spotify') {
-    const isSpotify = platformId === 'spotify';
-    const prefix = isSpotify ? 'sp' : 'sc';
+  // 8. SoundCloud, Spotify & YouTube Music
+  const audioPlatformMeta = {
+    soundcloud: { prefix: 'sc', appColor: '#ff5500', headline: 'SoundCloud Audio Options' },
+    spotify: { prefix: 'sp', appColor: '#1ed760', headline: 'Spotify Audio Options' },
+    'youtube-music': { prefix: 'ytm', appColor: '#ff0033', headline: 'YouTube Music Options' }
+  }[platformId];
+
+  if (audioPlatformMeta) {
+    const { prefix, appColor, headline } = audioPlatformMeta;
     return {
       appTheme: platformId,
-      appColor: isSpotify ? '#1ed760' : '#ff5500',
-      headline: isSpotify ? 'Spotify Audio Options' : 'SoundCloud Audio Options',
+      appColor,
+      headline,
       subhead: 'Studio audio extraction & lossless downloads',
       presets: [
         {
