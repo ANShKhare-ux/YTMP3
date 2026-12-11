@@ -264,6 +264,16 @@ function formatDuration(seconds) {
 /**
  * Detect social media platform from URL
  */
+function isSpotifyUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  try {
+    const hostname = new URL(url.includes('://') ? url : `https://${url}`).hostname.toLowerCase();
+    return hostname === 'spotify.com' || hostname.endsWith('.spotify.com') || hostname === 'spotify.link' || hostname.endsWith('.spotify.link');
+  } catch {
+    return false;
+  }
+}
+
 function detectPlatform(url) {
   if (!url || typeof url !== 'string') return 'Web Media';
   let hostname = '';
@@ -274,6 +284,7 @@ function detectPlatform(url) {
   }
   const isDomain = (dom) => hostname === dom || hostname.endsWith('.' + dom);
   if (isDomain('youtube.com') || isDomain('youtu.be')) return 'YouTube';
+  if (isDomain('spotify.com') || isDomain('spotify.link')) return 'Spotify';
   if (isDomain('instagram.com') || isDomain('instagr.am')) return 'Instagram';
   if (isDomain('tiktok.com')) return 'TikTok';
   if (isDomain('twitter.com') || isDomain('x.com') || isDomain('t.co')) return 'Twitter / X';
@@ -591,20 +602,21 @@ function classifyMediaContent(url, data = {}, flags = {}) {
     };
   }
 
-  // 7. SoundCloud: Audio Tracks
-  if (isDomain('soundcloud.com')) {
+  // 7. SoundCloud & Spotify: Audio Tracks
+  if (isDomain('soundcloud.com') || isDomain('spotify.com') || isDomain('spotify.link')) {
+    const isSpotify = isDomain('spotify.com') || isDomain('spotify.link');
     return {
-      platform: 'SoundCloud',
-      platformId: 'soundcloud',
+      platform: isSpotify ? 'Spotify' : 'SoundCloud',
+      platformId: isSpotify ? 'spotify' : 'soundcloud',
       contentType: 'audio',
       contentCategory: 'Audio',
-      contentLabel: 'SoundCloud Track',
+      contentLabel: isSpotify ? 'Spotify Track' : 'SoundCloud Track',
       isReel: false,
       isPost: false,
       isShort: false,
       isAudio: true,
       isPhoto: false,
-      badge: 'SoundCloud Audio',
+      badge: isSpotify ? 'Spotify Audio' : 'SoundCloud Audio',
       aspectRatio: '1:1'
     };
   }
@@ -1062,16 +1074,18 @@ function getTailoredDownloadOptions({ platformId, contentType, isReel, isPost, d
     };
   }
 
-  // 8. SoundCloud
-  if (platformId === 'soundcloud') {
+  // 8. SoundCloud & Spotify
+  if (platformId === 'soundcloud' || platformId === 'spotify') {
+    const isSpotify = platformId === 'spotify';
+    const prefix = isSpotify ? 'sp' : 'sc';
     return {
-      appTheme: 'soundcloud',
-      appColor: '#ff5500',
-      headline: 'SoundCloud Audio Options',
+      appTheme: platformId,
+      appColor: isSpotify ? '#1ed760' : '#ff5500',
+      headline: isSpotify ? 'Spotify Audio Options' : 'SoundCloud Audio Options',
       subhead: 'Studio audio extraction & lossless downloads',
       presets: [
         {
-          id: 'sc-mp3-320',
+          id: `${prefix}-mp3-320`,
           label: 'Studio Audio (MP3)',
           format: 'mp3',
           quality: '320k',
@@ -1081,7 +1095,7 @@ function getTailoredDownloadOptions({ platformId, contentType, isReel, isPost, d
           recommended: true
         },
         {
-          id: 'sc-wav-lossless',
+          id: `${prefix}-wav-lossless`,
           label: 'Lossless WAV',
           format: 'wav',
           quality: 'best',
@@ -1090,7 +1104,7 @@ function getTailoredDownloadOptions({ platformId, contentType, isReel, isPost, d
           desc: 'Studio master without compression'
         },
         {
-          id: 'sc-flac-lossless',
+          id: `${prefix}-flac-lossless`,
           label: 'FLAC Audio',
           format: 'flac',
           quality: 'best',
@@ -1099,7 +1113,7 @@ function getTailoredDownloadOptions({ platformId, contentType, isReel, isPost, d
           desc: 'Lossless compressed audio'
         },
         {
-          id: 'sc-art-hd',
+          id: `${prefix}-art-hd`,
           label: 'Album Artwork',
           format: 'cover',
           quality: 'original',
@@ -1526,6 +1540,168 @@ function getPlaylistInfo(rawUrl) {
   });
 }
 
+function decodeHtmlEntities(str) {
+  if (!str || typeof str !== 'string') return '';
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .trim();
+}
+
+function parseSpotifyHtmlMeta(html) {
+  if (!html || typeof html !== 'string') return { title: '', artist: '', thumbnail: '' };
+  const ogTitle = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+  const ogDesc = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+  const ogImage = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+
+  let title = decodeHtmlEntities(ogTitle);
+  let artist = '';
+
+  // Spotify og:description format: "Artist · Album · Song · Year"
+  if (ogDesc) {
+    const firstPart = decodeHtmlEntities(ogDesc).split('·')[0]?.trim();
+    if (firstPart && !/^listen to /i.test(firstPart)) {
+      artist = firstPart;
+    }
+  }
+
+  // Fallback: "<title>Track - song and lyrics by Artist | Spotify</title>"
+  if ((!title || !artist) && pageTitle) {
+    const cleanPageTitle = decodeHtmlEntities(pageTitle).replace(/\s*\|\s*Spotify\s*$/i, '');
+    const byMatch = cleanPageTitle.match(/^(.+?)\s*-\s*(?:song(?:\s+and\s+lyrics)?|single|episode)\s+by\s+(.+)$/i);
+    if (byMatch) {
+      if (!title) title = byMatch[1].trim();
+      if (!artist) artist = byMatch[2].trim();
+    } else if (!title) {
+      title = cleanPageTitle;
+    }
+  }
+
+  return {
+    title,
+    artist,
+    thumbnail: decodeHtmlEntities(ogImage)
+  };
+}
+
+/**
+ * Resolve public Spotify track/episode metadata and match it to a public YouTube audio stream.
+ * shortcut: single track/episode resolution only; upgrade by scraping embed tracklist if batch Spotify playlists are requested.
+ */
+async function resolveSpotifyVideoInfo(url, ytDlp, cookieFlags) {
+  const spotifyHeaders = {
+    'User-Agent': 'facebookexternalhit/1.1'
+  };
+  const ytDlpUserAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
+  const pageRes = await fetch(url, { redirect: 'follow', headers: spotifyHeaders, signal: AbortSignal.timeout(10000) });
+  const canonicalUrl = pageRes.url || url;
+
+  if (/\/(playlist|album|artist)\//i.test(canonicalUrl)) {
+    throw new Error('Spotify playlists and albums are not supported yet. Please paste an individual Spotify track or episode link.');
+  }
+
+  const html = pageRes.ok ? await pageRes.text() : '';
+  const htmlMeta = parseSpotifyHtmlMeta(html);
+
+  let oembed = {};
+  try {
+    const oembedRes = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(canonicalUrl)}`, {
+      headers: spotifyHeaders,
+      signal: AbortSignal.timeout(8000)
+    });
+    if (oembedRes.ok) {
+      oembed = await oembedRes.json();
+    }
+  } catch {
+    // Non-fatal: HTML meta tags provide fallback title and artwork
+  }
+
+  const title = (oembed.title || htmlMeta.title || '').trim();
+  const artist = (htmlMeta.artist || '').trim();
+  const thumbnail = (oembed.thumbnail_url || htmlMeta.thumbnail || '').trim();
+
+  if (!title) {
+    throw new Error('Unable to read track metadata from this Spotify link. Please verify the link is public and try again.');
+  }
+
+  const searchQuery = artist ? `${artist} - ${title}` : title;
+  const searchArgs = [
+    '--dump-single-json',
+    '--no-warnings',
+    '--no-playlist',
+    ...cookieFlags,
+    '--user-agent', ytDlpUserAgent,
+    '--js-runtimes', 'node',
+    '--',
+    `ytsearch1:${searchQuery}`
+  ];
+
+  const data = await new Promise((resolve, reject) => {
+    execFile(ytDlp, searchArgs, { maxBuffer: 20 * 1024 * 1024 }, (error, stdout, stderr) => {
+      if (error) {
+        return reject(new Error(formatYtDlpError(stderr || error.message, 'Unable to find a matching audio stream for this Spotify track.')));
+      }
+      try {
+        resolve(JSON.parse(stdout));
+      } catch {
+        reject(new Error('Failed to parse matched audio metadata for this Spotify track.'));
+      }
+    });
+  });
+
+  const matched = Array.isArray(data.entries) && data.entries.length > 0 ? data.entries[0] : data;
+  if (!matched || (!matched.webpage_url && !matched.url)) {
+    throw new Error('No matching public audio stream found for this Spotify track.');
+  }
+
+  const duration = Number(matched.duration) || 0;
+  const tailoredOptions = getTailoredDownloadOptions({
+    platformId: 'spotify',
+    contentType: 'audio',
+    duration,
+    hasAudio: true
+  });
+
+  return {
+    id: matched.id || 'spotify-track',
+    url: matched.webpage_url || matched.url,
+    sourceUrl: canonicalUrl,
+    title,
+    uploader: artist || matched.uploader || matched.channel || 'Spotify Artist',
+    platform: 'Spotify',
+    platformId: 'spotify',
+    contentType: 'audio',
+    contentCategory: 'Audio',
+    contentLabel: 'Spotify Track',
+    isReel: false,
+    isPost: false,
+    isCarousel: false,
+    itemCount: 1,
+    hasAudio: true,
+    isShort: false,
+    isAudio: true,
+    isPhoto: false,
+    aspectRatio: '1:1',
+    contentBadge: 'Spotify Audio',
+    tailoredOptions,
+    presets: tailoredOptions.presets || [],
+    channelUrl: null,
+    duration,
+    durationFormatted: formatDuration(duration),
+    isUltraLong: duration >= 7200,
+    thumbnail: thumbnail || matched.thumbnail || '',
+    viewCount: matched.view_count || 0,
+    uploadDate: matched.upload_date || '',
+    description: `${artist ? `${artist} — ` : ''}${title}`,
+    hasPlaylistHint: false
+  };
+}
+
 /**
  * Get Video/Audio Metadata via yt-dlp across all social platforms
  */
@@ -1538,6 +1714,14 @@ function getVideoInfo(rawUrl, options = {}) {
       return reject(err);
     }
 
+    const ytDlp = getYtDlpPath();
+    const cookiePath = getCookiePath();
+    const cookieFlags = cookiePath ? ['--cookies', cookiePath] : [];
+
+    if (isSpotifyUrl(url)) {
+      return resolveSpotifyVideoInfo(url, ytDlp, cookieFlags).then(resolve).catch(reject);
+    }
+
     const playlistCheck = analyzePlaylistUrl(url);
     if (options.playlist || playlistCheck.isExplicitPlaylist) {
       return getPlaylistInfo(url).then(resolve).catch(reject);
@@ -1545,9 +1729,6 @@ function getVideoInfo(rawUrl, options = {}) {
 
     const lowerUrl = typeof url === 'string' ? url.toLowerCase() : '';
     const isYouTube = lowerUrl.includes('youtube.com') || lowerUrl.includes('youtu.be');
-    const ytDlp = getYtDlpPath();
-    const cookiePath = getCookiePath();
-    const cookieFlags = cookiePath ? ['--cookies', cookiePath] : [];
 
     const args = [
       '--dump-single-json',
@@ -2400,6 +2581,8 @@ module.exports = {
   getHistory,
   formatDuration,
   detectPlatform,
+  isSpotifyUrl,
+  parseSpotifyHtmlMeta,
   classifyMediaContent,
   getTailoredDownloadOptions,
   getActiveJobCount,

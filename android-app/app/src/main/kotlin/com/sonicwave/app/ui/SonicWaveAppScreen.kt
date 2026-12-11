@@ -418,7 +418,7 @@ fun SonicWaveAppScreen(
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = {
                         Text(
-                            "Paste Instagram, YouTube, TikTok, Reddit, X link...",
+                            "Paste Spotify, Instagram, YouTube, TikTok, Reddit, X link...",
                             color = Color(0xFF666666),
                             fontSize = 12.5.sp
                         )
@@ -705,7 +705,7 @@ fun SonicWaveAppScreen(
 
             // Feature Highlights
             Text(
-                text = "Supported: Instagram (Posts, Reels & Carousels) • YouTube • TikTok • SoundCloud • Reddit • Twitter/X",
+                text = "Supported: Spotify • Instagram (Posts, Reels & Carousels) • YouTube • TikTok • SoundCloud • Reddit • Twitter/X",
                 color = Color(0xFF777777),
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center

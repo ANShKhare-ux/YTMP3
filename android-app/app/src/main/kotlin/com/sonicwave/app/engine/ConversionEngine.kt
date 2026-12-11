@@ -172,6 +172,11 @@ object ConversionEngine {
             }
         }
 
+        // 1b. Resolve Spotify track/episode metadata and match public YouTube audio stream
+        if (PhotoResolver.isSpotifyUrl(trimmedUrl)) {
+            return@withContext resolveSpotifyMedia(trimmedUrl)
+        }
+
         // 2. Query yt-dlp on-device engine for video / audio media streams
         val platform = PhotoResolver.detectPlatform(trimmedUrl)
         try {
@@ -324,7 +329,8 @@ object ConversionEngine {
                 // =========================================================================
                 // 2. AUDIO & VIDEO EXTRACTION ROUTE (yt-dlp + aria2c in isolated job dir)
                 // =========================================================================
-                val request = YoutubeDLRequest(url)
+                val targetUrl = resolvedMedia?.url?.takeIf { it.isNotBlank() } ?: url
+                val request = YoutubeDLRequest(targetUrl)
                 request.addOption("--no-mtime")
                 request.addOption("--socket-timeout", "30")
 
@@ -438,6 +444,116 @@ object ConversionEngine {
             } catch (e: Exception) {
                 Log.w(TAG, "Scratch cleanup warning for $jobId: ${e.message}")
             }
+        }
+    }
+
+    private fun decodeHtmlEntities(str: String): String {
+        return str
+            .replace("&amp;", "&")
+            .replace("&quot;", "\"")
+            .replace("&#x27;", "'")
+            .replace("&#39;", "'")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .trim()
+    }
+
+    private fun resolveSpotifyMedia(rawUrl: String): Result<ResolvedMedia> {
+        return try {
+            val conn = (java.net.URL(rawUrl).openConnection() as java.net.HttpURLConnection).apply {
+                instanceFollowRedirects = true
+                connectTimeout = 10000
+                readTimeout = 10000
+                setRequestProperty("User-Agent", "facebookexternalhit/1.1")
+            }
+            val canonicalUrl = conn.url?.toString() ?: rawUrl
+            if (Regex("""/(playlist|album|artist)/""", RegexOption.IGNORE_CASE).containsMatchIn(canonicalUrl)) {
+                return Result.failure(
+                    Exception("Spotify playlists and albums are not supported yet. Please paste an individual Spotify track or episode link.")
+                )
+            }
+
+            val html = if (conn.responseCode in 200..299) {
+                conn.inputStream.bufferedReader().use { it.readText() }
+            } else ""
+
+            val ogTitle = Regex("""<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+                .find(html)?.groupValues?.getOrNull(1)?.let { decodeHtmlEntities(it) } ?: ""
+            val ogDesc = Regex("""<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+                .find(html)?.groupValues?.getOrNull(1)?.let { decodeHtmlEntities(it) } ?: ""
+            val ogImage = Regex("""<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+                .find(html)?.groupValues?.getOrNull(1)?.let { decodeHtmlEntities(it) } ?: ""
+            val pageTitle = Regex("""<title>([^<]+)</title>""", RegexOption.IGNORE_CASE)
+                .find(html)?.groupValues?.getOrNull(1)?.let { decodeHtmlEntities(it) } ?: ""
+
+            var title = ogTitle
+            var artist = ""
+            if (ogDesc.isNotBlank()) {
+                val firstPart = ogDesc.split("·").firstOrNull()?.trim().orEmpty()
+                if (firstPart.isNotBlank() && !firstPart.startsWith("Listen to ", ignoreCase = true)) {
+                    artist = firstPart
+                }
+            }
+            if ((title.isBlank() || artist.isBlank()) && pageTitle.isNotBlank()) {
+                val cleanPage = pageTitle.replace(Regex("""\s*\|\s*Spotify\s*$""", RegexOption.IGNORE_CASE), "")
+                val byMatch = Regex("""^(.+?)\s*-\s*(?:song(?:\s+and\s+lyrics)?|single|episode)\s+by\s+(.+)$""", RegexOption.IGNORE_CASE)
+                    .find(cleanPage)
+                if (byMatch != null) {
+                    if (title.isBlank()) title = byMatch.groupValues[1].trim()
+                    if (artist.isBlank()) artist = byMatch.groupValues[2].trim()
+                } else if (title.isBlank()) {
+                    title = cleanPage
+                }
+            }
+
+            var oembedTitle = ""
+            var oembedThumb = ""
+            try {
+                val encoded = java.net.URLEncoder.encode(canonicalUrl, "UTF-8")
+                val oConn = (java.net.URL("https://open.spotify.com/oembed?url=$encoded").openConnection() as java.net.HttpURLConnection).apply {
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                    setRequestProperty("User-Agent", "facebookexternalhit/1.1")
+                }
+                if (oConn.responseCode in 200..299) {
+                    val jsonStr = oConn.inputStream.bufferedReader().use { it.readText() }
+                    val json = org.json.JSONObject(jsonStr)
+                    oembedTitle = json.optString("title", "").trim()
+                    oembedThumb = json.optString("thumbnail_url", "").trim()
+                }
+            } catch (_: Exception) { }
+
+            val finalTitle = oembedTitle.ifBlank { title }
+            val finalThumb = oembedThumb.ifBlank { ogImage }
+            if (finalTitle.isBlank()) {
+                return Result.failure(Exception("Unable to read track metadata from this Spotify link. Please verify the link is public."))
+            }
+
+            val query = if (artist.isNotBlank()) "$artist - $finalTitle" else finalTitle
+            val info = YoutubeDL.getInstance().getInfo("ytsearch1:$query")
+            val matchedUrl = info.webpageUrl?.takeIf { it.isNotBlank() }
+                ?: info.id?.takeIf { it.isNotBlank() }?.let { "https://www.youtube.com/watch?v=$it" }
+                ?: return Result.failure(Exception("No matching public audio stream found for this Spotify track."))
+
+            val durationFormatted = if (info.duration > 0) {
+                String.format("%d:%02d", info.duration / 60, info.duration % 60)
+            } else ""
+
+            Result.success(
+                ResolvedMedia(
+                    url = matchedUrl,
+                    title = finalTitle,
+                    uploader = artist.ifBlank { info.uploader ?: "Spotify Artist" },
+                    thumbnail = finalThumb.ifBlank { info.thumbnail ?: "" },
+                    durationFormatted = durationFormatted,
+                    isPhoto = false,
+                    isCarousel = false,
+                    platform = "Spotify",
+                    hasAudio = true
+                )
+            )
+        } catch (e: Exception) {
+            Result.failure(Exception(formatYtDlpError(e.message, "Spotify")))
         }
     }
 }

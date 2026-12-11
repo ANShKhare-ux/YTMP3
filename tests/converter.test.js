@@ -15,6 +15,8 @@ const {
   buildConversionArgs,
   parseProgress,
   detectPlatform,
+  isSpotifyUrl,
+  parseSpotifyHtmlMeta,
   classifyMediaContent,
   getTailoredDownloadOptions,
   isValidMediaExtension,
@@ -703,6 +705,40 @@ test('converter - startConversion initializes photo job and delegates to downloa
   assert.strictEqual(job.format, 'zip');
   assert.strictEqual(job.title, 'Test Photo Post');
   assert.ok(getJob(photoJobId), 'Job must be registered in jobs Map');
+});
+
+test('converter - Spotify URL detection, classification, tailored options, and HTML meta parsing', () => {
+  const trackUrl = 'https://open.spotify.com/track/4cQoodud0csr4WVt5eNxFn?si=3c52ed4305174f41';
+  assert.strictEqual(isSpotifyUrl(trackUrl), true);
+  assert.strictEqual(isSpotifyUrl('https://spotify.link/abc123'), true);
+  assert.strictEqual(isSpotifyUrl('https://notspotify.com/track/123'), false);
+  assert.strictEqual(detectPlatform(trackUrl), 'Spotify');
+
+  const cls = classifyMediaContent(trackUrl);
+  assert.strictEqual(cls.platform, 'Spotify');
+  assert.strictEqual(cls.platformId, 'spotify');
+  assert.strictEqual(cls.isAudio, true);
+  assert.strictEqual(cls.badge, 'Spotify Audio');
+
+  const opts = getTailoredDownloadOptions({ platformId: 'spotify', contentType: 'audio', hasAudio: true });
+  assert.strictEqual(opts.appTheme, 'spotify');
+  assert.strictEqual(opts.appColor, '#1ed760');
+  assert.ok(opts.presets.some((p) => p.format === 'mp3' && p.recommended));
+
+  const sampleHtml = `
+    <html>
+      <head>
+        <title>Welcome To Los Santos - song and lyrics by Oh No | Spotify</title>
+        <meta property="og:title" content="Welcome To Los Santos" />
+        <meta property="og:description" content="Oh No · The Music of Grand Theft Auto V, Vol. 1: Original Music · Song · 2013" />
+        <meta property="og:image" content="https://image-cdn-ak.spotifycdn.com/image/test.jpg" />
+      </head>
+    </html>
+  `;
+  const parsed = parseSpotifyHtmlMeta(sampleHtml);
+  assert.strictEqual(parsed.title, 'Welcome To Los Santos');
+  assert.strictEqual(parsed.artist, 'Oh No');
+  assert.strictEqual(parsed.thumbnail, 'https://image-cdn-ak.spotifycdn.com/image/test.jpg');
 });
 
 

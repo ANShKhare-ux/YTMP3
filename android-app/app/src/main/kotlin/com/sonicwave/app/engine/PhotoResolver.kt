@@ -58,10 +58,21 @@ object PhotoResolver {
                 lower.matches(""".*\.(jpg|jpeg|png|webp)(\?.*)?$""".toRegex())
     }
 
+    fun isSpotifyUrl(url: String?): Boolean {
+        if (url.isNullOrBlank()) return false
+        return try {
+            val host = URL(if (url.contains("://")) url else "https://$url").host.lowercase()
+            host == "spotify.com" || host.endsWith(".spotify.com") || host == "spotify.link" || host.endsWith(".spotify.link")
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     /**
      * Detect platform name for UI badge display.
      */
     fun detectPlatform(url: String): String {
+        if (isSpotifyUrl(url)) return "Spotify"
         val lower = url.lowercase()
         return when {
             lower.contains("instagram.com") -> "Instagram"
