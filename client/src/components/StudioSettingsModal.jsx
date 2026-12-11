@@ -41,7 +41,8 @@ export default function StudioSettingsModal({
   isUpdatingEngine,
   engineUpdateStatus,
   onClearHistory,
-  historyCount = 0
+  historyCount = 0,
+  onCheckAppUpdate
 }) {
   const isDesktop = Boolean(typeof window !== 'undefined' && window.sonicWaveDesktop?.isDesktop);
   const [defaultDownloadsDir, setDefaultDownloadsDir] = useState('');
@@ -523,6 +524,17 @@ export default function StudioSettingsModal({
               >
                 Re-check Status
               </button>
+
+              {onCheckAppUpdate && (
+                <button
+                  type="button"
+                  className="btn-dark-pill"
+                  onClick={onCheckAppUpdate}
+                  style={{ fontSize: '12px', padding: '8px 12px' }}
+                >
+                  Check App Updates
+                </button>
+              )}
 
               <button
                 type="button"

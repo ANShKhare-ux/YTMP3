@@ -29,6 +29,7 @@ import HistorySection from './components/HistorySection';
 import Logo from './components/Logo';
 import CommandPalette from './components/CommandPalette';
 import StudioSettingsModal, { DEFAULT_STUDIO_SETTINGS } from './components/StudioSettingsModal';
+import AppUpdateModal from './components/AppUpdateModal';
 import { SlidersHorizontal, Command as CommandIcon, FolderOpen, X } from 'lucide-react';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
@@ -65,6 +66,8 @@ export default function App({ onNavigate }) {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isUpdatingEngine, setIsUpdatingEngine] = useState(false);
   const [engineUpdateStatus, setEngineUpdateStatus] = useState(null);
+  const [appUpdateInfo, setAppUpdateInfo] = useState(null);
+  const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [studioToast, setStudioToast] = useState(null);
   const [savedFilePaths, setSavedFilePaths] = useState({});
   const eventSourceRef = useRef(null);
@@ -182,6 +185,33 @@ export default function App({ onNavigate }) {
       window.removeEventListener('focus', handleImmediateReconnect);
     };
   }, [checkStatus]);
+
+  const checkForAppUpdate = useCallback(async (manual = false) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/app-update`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.updateAvailable) {
+        setAppUpdateInfo(data);
+        setIsUpdateModalOpen(true);
+      } else if (manual) {
+        showToast({
+          type: 'success',
+          message: `SonicWave v${data?.currentVersion || '1.0.0'} is up to date.`
+        }, 4000);
+      }
+      return data;
+    } catch {
+      if (manual) {
+        showToast({ type: 'error', message: 'Could not reach update server.' }, 4000);
+      }
+      return null;
+    }
+  }, [showToast]);
+
+  useEffect(() => {
+    checkForAppUpdate(false);
+  }, [checkForAppUpdate]);
 
   // Hydrate persistent history from backend whenever ready
   useEffect(() => {
@@ -1362,6 +1392,13 @@ export default function App({ onNavigate }) {
         engineUpdateStatus={engineUpdateStatus}
         onClearHistory={handleClearHistory}
         historyCount={history.length}
+        onCheckAppUpdate={() => checkForAppUpdate(true)}
+      />
+
+      <AppUpdateModal
+        isOpen={isUpdateModalOpen}
+        onClose={() => setIsUpdateModalOpen(false)}
+        updateInfo={appUpdateInfo}
       />
     </div>
   );

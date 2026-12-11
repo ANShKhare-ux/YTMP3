@@ -12,6 +12,7 @@ import com.sonicwave.app.engine.HistoryEntry
 import com.sonicwave.app.engine.HistoryStore
 import com.sonicwave.app.engine.ResolvedMedia
 import com.sonicwave.app.service.ConversionForegroundService
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +20,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 
 enum class SonicWaveTab {
     CONVERTER,
@@ -27,6 +31,14 @@ enum class SonicWaveTab {
     ANALYZER,
     EDITOR
 }
+
+data class AppUpdateInfo(
+    val currentVersion: String = "1.0.0",
+    val latestVersion: String = "1.0.0",
+    val updateAvailable: Boolean = false,
+    val releaseNotes: String = "",
+    val apkUrl: String = "https://sonicwave.js.org/SonicWave.apk"
+)
 
 data class AudioPlaybackState(
     val entryId: String? = null,
@@ -74,6 +86,19 @@ class SonicWaveViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val _playbackState = MutableStateFlow(AudioPlaybackState())
     val playbackState: StateFlow<AudioPlaybackState> = _playbackState.asStateFlow()
+
+    private val _appUpdateInfo = MutableStateFlow<AppUpdateInfo?>(null)
+    val appUpdateInfo: StateFlow<AppUpdateInfo?> = _appUpdateInfo.asStateFlow()
+
+    private val _showUpdateDialog = MutableStateFlow(false)
+    val showUpdateDialog: StateFlow<Boolean> = _showUpdateDialog.asStateFlow()
+
+    private val _updateStatusMessage = MutableStateFlow<String?>(null)
+    val updateStatusMessage: StateFlow<String?> = _updateStatusMessage.asStateFlow()
+
+    init {
+        checkForAppUpdate(manual = false)
+    }
 
     private var mediaPlayer: MediaPlayer? = null
     private var progressTickerJob: Job? = null
@@ -350,6 +375,75 @@ class SonicWaveViewModel(application: Application) : AndroidViewModel(applicatio
         } catch (_: Exception) {
         }
         mediaPlayer = null
+    }
+
+    fun dismissUpdateDialog() {
+        _showUpdateDialog.value = false
+    }
+
+    fun clearUpdateStatusMessage() {
+        _updateStatusMessage.value = null
+    }
+
+    fun checkForAppUpdate(manual: Boolean = false) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val appCtx = getApplication<Application>()
+                val pkgInfo = appCtx.packageManager.getPackageInfo(appCtx.packageName, 0)
+                val currentVersion = pkgInfo.versionName ?: "1.0.0"
+                @Suppress("DEPRECATION")
+                val currentCode = pkgInfo.versionCode
+
+                val conn = (URL("https://sonicwave.js.org/version.json").openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 6000
+                    readTimeout = 6000
+                    setRequestProperty("Cache-Control", "no-cache")
+                }
+                if (conn.responseCode in 200..299) {
+                    val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
+                    val latestVersion = json.optString("version", currentVersion)
+                    val latestCode = json.optInt("androidVersionCode", currentCode)
+                    val releaseNotes = json.optString("releaseNotes", "")
+                    val apkUrl = json.optJSONObject("downloads")
+                        ?.optString("androidApk", "https://sonicwave.js.org/SonicWave.apk")
+                        ?.ifBlank { "https://sonicwave.js.org/SonicWave.apk" }
+                        ?: "https://sonicwave.js.org/SonicWave.apk"
+
+                    val isNewer = latestCode > currentCode || compareSemver(latestVersion, currentVersion) > 0
+                    val info = AppUpdateInfo(
+                        currentVersion = currentVersion,
+                        latestVersion = latestVersion,
+                        updateAvailable = isNewer,
+                        releaseNotes = releaseNotes,
+                        apkUrl = apkUrl
+                    )
+                    _appUpdateInfo.value = info
+                    if (isNewer) {
+                        _showUpdateDialog.value = true
+                    } else if (manual) {
+                        _updateStatusMessage.value = "SonicWave v$currentVersion is up to date."
+                    }
+                } else if (manual) {
+                    _updateStatusMessage.value = "Could not check for updates."
+                }
+            } catch (_: Exception) {
+                if (manual) {
+                    _updateStatusMessage.value = "Unable to reach update server."
+                }
+            }
+        }
+    }
+
+    private fun compareSemver(a: String, b: String): Int {
+        val pa = a.removePrefix("v").split(".").map { it.toIntOrNull() ?: 0 }
+        val pb = b.removePrefix("v").split(".").map { it.toIntOrNull() ?: 0 }
+        for (i in 0..2) {
+            val va = pa.getOrElse(i) { 0 }
+            val vb = pb.getOrElse(i) { 0 }
+            if (va > vb) return 1
+            if (va < vb) return -1
+        }
+        return 0
     }
 
     override fun onCleared() {

@@ -89,6 +89,63 @@ app.get('/api/status', (req, res) => {
   });
 });
 
+function compareSemver(a, b) {
+  const pa = String(a || '0.0.0').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || '0.0.0').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+    if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+  }
+  return 0;
+}
+
+// Check for SonicWave desktop/ZIP application updates against live release manifest
+app.get('/api/app-update', async (req, res) => {
+  let currentVersion = '1.0.0';
+  try {
+    const pkgPath = path.join(__dirname, '..', 'package.json');
+    if (fs.existsSync(pkgPath)) {
+      currentVersion = JSON.parse(fs.readFileSync(pkgPath, 'utf8')).version || currentVersion;
+    }
+  } catch { /* fallback to 1.0.0 */ }
+
+  const manifestUrls = [
+    'https://sonicwave.js.org/version.json',
+    'https://ytmp-3-five.vercel.app/version.json'
+  ];
+
+  for (const manifestUrl of manifestUrls) {
+    try {
+      const response = await fetch(manifestUrl, {
+        headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' },
+        signal: AbortSignal.timeout(6000)
+      });
+      if (!response.ok) continue;
+      const manifest = await response.json();
+      const latestVersion = manifest.version || currentVersion;
+      return res.json({
+        success: true,
+        currentVersion,
+        latestVersion,
+        updateAvailable: compareSemver(latestVersion, currentVersion) > 0,
+        releaseNotes: manifest.releaseNotes || '',
+        downloads: manifest.downloads || {}
+      });
+    } catch {
+      // Try fallback manifest URL
+    }
+  }
+
+  return res.json({
+    success: false,
+    currentVersion,
+    latestVersion: currentVersion,
+    updateAvailable: false,
+    releaseNotes: '',
+    downloads: {}
+  });
+});
+
 // Fetch Media Metadata
 app.post('/api/info', async (req, res) => {
   if (!systemStatus.ready) {

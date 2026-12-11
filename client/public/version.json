@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "androidVersionCode": 1,
+  "releaseNotes": "Added Spotify track & episode support, YouTube Music audio extraction, and in-app update notifications.",
+  "downloads": {
+    "windowsZip": "https://sonicwave.js.org/SonicWave-v1.0.0-Windows.zip",
+    "macZip": "https://sonicwave.js.org/SonicWave-v1.0.0-macOS.zip",
+    "windowsInstaller": "https://sonicwave.js.org/SonicWave-Custom-Installer.exe",
+    "androidApk": "https://sonicwave.js.org/SonicWave.apk"
+  }
+}

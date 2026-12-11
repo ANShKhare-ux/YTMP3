@@ -6,7 +6,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -46,12 +49,14 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalDrawerSheet
@@ -61,6 +66,7 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -108,6 +114,16 @@ fun SonicWaveAppScreen(
     val currentJob by viewModel.currentJob.collectAsState()
     val historyEntries by viewModel.history.collectAsState()
     val playbackState by viewModel.playbackState.collectAsState()
+    val appUpdateInfo by viewModel.appUpdateInfo.collectAsState()
+    val showUpdateDialog by viewModel.showUpdateDialog.collectAsState()
+    val updateStatusMessage by viewModel.updateStatusMessage.collectAsState()
+
+    LaunchedEffect(updateStatusMessage) {
+        updateStatusMessage?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            viewModel.clearUpdateStatusMessage()
+        }
+    }
 
     var pendingConversionAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
@@ -245,6 +261,21 @@ fun SonicWaveAppScreen(
                             drawerScope.launch { drawerState.close() }
                         },
                         icon = { Icon(Icons.Default.ContentCut, contentDescription = null) },
+                        colors = navItemColors
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+                    HorizontalDivider(color = HairlineBorder)
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    NavigationDrawerItem(
+                        label = { Text("Check for Updates", fontWeight = FontWeight.SemiBold) },
+                        selected = false,
+                        onClick = {
+                            viewModel.checkForAppUpdate(manual = true)
+                            drawerScope.launch { drawerState.close() }
+                        },
+                        icon = { Icon(Icons.Default.SystemUpdate, contentDescription = null) },
                         colors = navItemColors
                     )
                 }
@@ -716,6 +747,56 @@ fun SonicWaveAppScreen(
                 color = Color(0xFF555555),
                 fontSize = 10.sp,
                 textAlign = TextAlign.Center
+            )
+        }
+
+        if (showUpdateDialog && appUpdateInfo != null) {
+            val info = appUpdateInfo!!
+            AlertDialog(
+                onDismissRequest = { viewModel.dismissUpdateDialog() },
+                containerColor = SurfaceDark,
+                titleContentColor = TextPrimary,
+                textContentColor = TextSecondary,
+                title = {
+                    Text(
+                        text = "SonicWave Update Available",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp
+                    )
+                },
+                text = {
+                    Column {
+                        Text(
+                            text = "v${info.currentVersion} → v${info.latestVersion}",
+                            color = SpotifyGreen,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.sp
+                        )
+                        if (info.releaseNotes.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(text = info.releaseNotes, fontSize = 13.sp)
+                        }
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            viewModel.dismissUpdateDialog()
+                            runCatching {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(info.apkUrl))
+                                context.startActivity(intent)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = SpotifyGreen, contentColor = Color.Black)
+                    ) {
+                        Text("Download Update (.apk)", fontWeight = FontWeight.Bold)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { viewModel.dismissUpdateDialog() }) {
+                        Text("Later", color = TextSecondary)
+                    }
+                }
             )
         }
 
