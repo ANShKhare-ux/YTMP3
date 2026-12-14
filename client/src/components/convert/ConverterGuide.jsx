@@ -5,6 +5,7 @@ import { useDocumentMetadata } from '../legal/useDocumentMetadata';
 import { triggerZipDownload } from '../DownloadSuccessModal';
 import DownloadSuccessModal from '../DownloadSuccessModal';
 import { WindowsIcon } from '../ui/BrandIcons';
+import LiquidButton from '../LiquidButton';
 import { PACKAGE_SPECS } from '../../utils/packageSpecs';
 import {
   CheckCircle2,
@@ -165,14 +166,15 @@ export default function ConverterGuide({ slug = 'youtube-to-mp3', onNavigate }) 
               Portable {PACKAGE_SPECS.windowsZip.sizeLabel} ZIP &bull; Self-bootstrapping FFmpeg &bull; Ad-free desktop app
             </p>
           </div>
-          <button
+          <LiquidButton
+            as="button"
             type="button"
-            className="cursor-button-primary"
+            variant="primary"
             onClick={handleDownload}
           >
             <WindowsIcon size={16} />
             <span>Download SonicWave (.zip)</span>
-          </button>
+          </LiquidButton>
         </div>
       </div>
 

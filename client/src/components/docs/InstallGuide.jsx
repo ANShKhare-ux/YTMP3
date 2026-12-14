@@ -3,6 +3,7 @@ import DocsLayout from './DocsLayout';
 import DownloadSuccessModal, { triggerZipDownload, triggerExeDownload, triggerMacZipDownload, triggerApkDownload } from '../DownloadSuccessModal';
 import { useDocumentMetadata } from '../legal/useDocumentMetadata';
 import { PACKAGE_SPECS } from '../../utils/packageSpecs';
+import LiquidButton from '../LiquidButton';
 import {
   Download,
   Terminal,
@@ -115,10 +116,11 @@ export default function InstallGuide({ onNavigate }) {
               <span style={{ color: 'var(--cursor-primary-text)', fontFamily: 'var(--cursor-font-mono)', fontSize: 12, fontWeight: 500 }}>Recommended</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 1: Custom Native GUI Installer (.exe)</h3>
             </div>
-            <a
+            <LiquidButton
+              as="a"
               href="/SonicWave-Custom-Installer.exe"
               download="SonicWave-Custom-Installer.exe"
-              className="cursor-button-primary"
+              variant="primary"
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('exe');
@@ -127,7 +129,7 @@ export default function InstallGuide({ onNavigate }) {
               }}
             >
               <Download size={14} strokeWidth={1.5} /> Download Windows Native Installer (.exe)
-            </a>
+            </LiquidButton>
           </div>
           <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
             A standalone Spotify-styled frameless GUI installer that copies the pre-packaged media engine, registers desktop and Start Menu shortcuts, and integrates with Windows Settings.
@@ -150,11 +152,12 @@ export default function InstallGuide({ onNavigate }) {
             <strong>Step 1: Download the Portable Package</strong><br />
             Download the latest release ZIP directly from the official verified domain:
             <div style={{ margin: '10px 0 16px' }}>
-              <a
+              <LiquidButton
+                as="a"
                 href="/SonicWave-v1.0.0-Windows.zip"
                 download="SonicWave-v1.0.0-Windows.zip"
-                className="cursor-button-secondary"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 8, textDecoration: 'none', fontWeight: 600, fontSize: 13 }}
+                variant="secondary"
+                style={{ padding: '8px 16px', fontWeight: 600, fontSize: 13 }}
                 onClick={(e) => {
                   e.preventDefault();
                   setDownloadType('zip');
@@ -163,7 +166,7 @@ export default function InstallGuide({ onNavigate }) {
                 }}
               >
                 <Download size={14} strokeWidth={1.5} /> Download SonicWave v1.0.0 for Windows (.zip) &mdash; {PACKAGE_SPECS.windowsZip.sizeLabel}
-              </a>
+              </LiquidButton>
             </div>
           </li>
 
@@ -196,10 +199,11 @@ export default function InstallGuide({ onNavigate }) {
               <span style={{ color: 'var(--cursor-ink-subtle)', fontFamily: 'var(--cursor-font-mono)', fontSize: 12 }}>macOS</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 3: macOS Standalone Package (.zip with start.sh)</h3>
             </div>
-            <a
+            <LiquidButton
+              as="a"
               href="/SonicWave-v1.0.0-macOS.zip"
               download="SonicWave-v1.0.0-macOS.zip"
-              className="cursor-button-secondary"
+              variant="secondary"
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('mac');
@@ -208,7 +212,7 @@ export default function InstallGuide({ onNavigate }) {
               }}
             >
               <Download size={14} strokeWidth={1.5} /> Download SonicWave for macOS (.zip) &mdash; {PACKAGE_SPECS.macZip.sizeLabel}
-            </a>
+            </LiquidButton>
           </div>
           <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
             Fully compatible with Apple Silicon (M1/M2/M3/M4) and Intel Macs running macOS Monterey, Ventura, Sonoma, or Sequoia.
@@ -233,10 +237,11 @@ export default function InstallGuide({ onNavigate }) {
               <span style={{ color: 'var(--cursor-ink-subtle)', fontFamily: 'var(--cursor-font-mono)', fontSize: 12 }}>Android</span>
               <h3 style={{ margin: 0, fontSize: 16 }}>Method 4: Android Standalone App (.apk)</h3>
             </div>
-            <a
+            <LiquidButton
+              as="a"
               href="/SonicWave.apk"
               download="SonicWave.apk"
-              className="cursor-button-primary"
+              variant="primary"
               onClick={(e) => {
                 e.preventDefault();
                 setDownloadType('apk');
@@ -245,7 +250,7 @@ export default function InstallGuide({ onNavigate }) {
               }}
             >
               <Download size={14} strokeWidth={1.5} /> Download SonicWave for Android (.apk) &mdash; {PACKAGE_SPECS.androidApk.sizeLabel}
-            </a>
+            </LiquidButton>
           </div>
           <p style={{ margin: '0 0 10px', fontSize: 13.5, color: 'var(--cursor-ink-muted)' }}>
             100% on-device conversion engine for Android smartphones and tablets (Android 8.0+). Embeds <code>yt-dlp</code>, <code>FFmpeg</code>, and <code>aria2c</code> directly on your phone &mdash; no PC, no server, and no cloud conversion queues required.

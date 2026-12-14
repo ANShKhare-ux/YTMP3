@@ -2,6 +2,7 @@ package com.sonicwave.app.engine
 
 import android.content.Context
 import android.util.Log
+import com.sonicwave.app.SonicWaveApplication
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
 import kotlinx.coroutines.Dispatchers
@@ -174,10 +175,16 @@ object ConversionEngine {
 
         // 1b. Resolve Spotify track/episode metadata and match public YouTube audio stream
         if (PhotoResolver.isSpotifyUrl(trimmedUrl)) {
+            if (!SonicWaveApplication.ensureEnginesInitialized(context)) {
+                return@withContext Result.failure(Exception("On-device media engine is still initializing or failed to load."))
+            }
             return@withContext resolveSpotifyMedia(trimmedUrl)
         }
 
         // 2. Query yt-dlp on-device engine for video / audio media streams
+        if (!SonicWaveApplication.ensureEnginesInitialized(context)) {
+            return@withContext Result.failure(Exception("On-device media engine is still initializing or failed to load."))
+        }
         val platform = PhotoResolver.detectPlatform(trimmedUrl)
         try {
             val info = YoutubeDL.getInstance().getInfo(trimmedUrl)
@@ -329,6 +336,9 @@ object ConversionEngine {
                 // =========================================================================
                 // 2. AUDIO & VIDEO EXTRACTION ROUTE (yt-dlp + aria2c in isolated job dir)
                 // =========================================================================
+                if (!SonicWaveApplication.ensureEnginesInitialized(context)) {
+                    throw IllegalStateException("On-device media engine failed to initialize on this device.")
+                }
                 val targetUrl = resolvedMedia?.url?.takeIf { it.isNotBlank() } ?: url
                 val request = YoutubeDLRequest(targetUrl)
                 request.addOption("--no-mtime")

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import DownloadSuccessModal, { triggerExeDownload } from '../DownloadSuccessModal';
 import { BrandLogo, WindowsIcon } from '../ui/BrandIcons';
+import LiquidButton from '../LiquidButton';
 import {
   ShieldCheck,
   FileText,
@@ -68,15 +69,17 @@ export default function LegalLayout({
               <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
               <span>Back to home</span>
             </a>
-            <button
+            <LiquidButton
+              as="button"
               type="button"
-              className="cursor-button-primary cursor-nav-download-btn"
+              variant="primary"
+              className="cursor-nav-download-btn"
               onClick={handleDownload}
               aria-label="Download SonicWave for Windows"
             >
               <WindowsIcon size={14} />
               <span className="cursor-nav-download-text">Download (.exe)</span>
-            </button>
+            </LiquidButton>
           </div>
         </div>
       </header>

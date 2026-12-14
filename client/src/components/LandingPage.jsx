@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import FaqAccordion from './ui/FaqAccordion';
 import HalftoneWordmarkFooter from './ui/halftone-wordmark-footer';
+import LiquidButton from './LiquidButton';
 import { BrandLogo, WindowsIcon, AppleIcon, AndroidIcon, AudioGlyphField } from './ui/BrandIcons';
 import DownloadSuccessModal, { triggerZipDownload, triggerExeDownload, triggerMacZipDownload, triggerApkDownload } from './DownloadSuccessModal';
 import { PACKAGE_SPECS } from '../utils/packageSpecs';
@@ -469,16 +470,18 @@ export default function LandingPage({
           </nav>
 
           <div className="cursor-nav-actions">
-            <button
+            <LiquidButton
+              as="button"
               type="button"
-              className={`cursor-button-primary cursor-nav-download-btn ${ctaElevated ? 'is-elevated' : ''}`}
+              variant="primary"
+              className={`cursor-nav-download-btn ${ctaElevated ? 'is-elevated' : ''}`}
               onClick={handleDownloadClick}
               id="nav-download-btn"
               aria-label="Download SonicWave"
             >
               <Download size={14} strokeWidth={1.5} aria-hidden="true" />
               <span className="cursor-nav-download-text">Download</span>
-            </button>
+            </LiquidButton>
 
             <button
               type="button"
@@ -616,15 +619,17 @@ export default function LandingPage({
               </a>
             </nav>
             <div className="cursor-mobile-menu-actions">
-              <button
+              <LiquidButton
+                as="button"
                 type="button"
-                className="cursor-button-primary cursor-mobile-download-btn cursor-btn-download-now"
+                variant="primary"
+                className="cursor-mobile-download-btn cursor-btn-download-now"
                 onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadClick(e); }}
                 aria-label="Download SonicWave"
               >
                 <Download size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span>Download SonicWave</span>
-              </button>
+              </LiquidButton>
               <button
                 type="button"
                 className="cursor-button-secondary cursor-mobile-download-btn"
@@ -681,20 +686,24 @@ export default function LandingPage({
               </p>
 
               <div className="cursor-hero-cta-row">
-                <button
+                <LiquidButton
+                  as="button"
                   type="button"
-                  className="cursor-button-primary cursor-btn-lg cursor-btn-download-now"
+                  variant="primary"
+                  className="cursor-btn-lg cursor-btn-download-now"
                   onClick={handleDownloadClick}
                   id="hero-download-btn"
                   aria-label="Download SonicWave"
                 >
                   <Download size={16} strokeWidth={1.5} aria-hidden="true" />
                   <span>Download App</span>
-                </button>
+                </LiquidButton>
 
-                <a
+                <LiquidButton
+                  as="a"
                   href="/guides"
-                  className="cursor-button-secondary cursor-btn-lg"
+                  variant="secondary"
+                  className="cursor-btn-lg"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -704,7 +713,7 @@ export default function LandingPage({
                 >
                   <Music2 size={16} strokeWidth={1.5} aria-hidden="true" />
                   <span>Engineering Guides</span>
-                </a>
+                </LiquidButton>
               </div>
 
               <div className="cursor-hero-sub-formats">
@@ -1737,16 +1746,18 @@ export default function LandingPage({
               Extract 320 kbps audio and 1080p video locally with zero popups or subscription limits.
             </p>
             <div className="cursor-cta-actions">
-              <button
+              <LiquidButton
+                as="button"
                 type="button"
-                className="cursor-button-primary cursor-btn-lg cursor-btn-download-now"
+                variant="primary"
+                className="cursor-btn-lg cursor-btn-download-now"
                 onClick={handleDownloadClick}
                 id="bottom-download-btn"
                 aria-label="Download SonicWave"
               >
                 <Download size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span>Download SonicWave</span>
-              </button>
+              </LiquidButton>
             </div>
 
             <div className="cursor-hero-sub-formats" style={{ marginTop: '16px' }}>

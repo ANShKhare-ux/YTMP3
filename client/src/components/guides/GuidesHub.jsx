@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import DocsLayout from '../docs/DocsLayout';
 import { useDocumentMetadata } from '../legal/useDocumentMetadata';
 import { ENGINEERING_GUIDES } from './guidesData';
+import LiquidButton from '../LiquidButton';
 import { BookOpen, Activity, ArrowRight, Clock, History } from 'lucide-react';
 
 const CATEGORIES = ['All', 'Forensics', 'Audio Codecs', 'Metadata', 'Containers', 'Archiving'];
@@ -46,14 +47,16 @@ export default function GuidesHub({ onNavigate }) {
             Inspect MP3/FLAC spectral ceilings, trim clips, add fade-in/out curves, and normalize peaks to -1.0 dBFS directly inside the SonicWave Desktop &amp; Android app.
           </p>
         </div>
-        <a
+        <LiquidButton
+          as="a"
           href="/download"
-          className="cursor-button-primary cursor-btn-sm"
+          variant="primary"
+          className="cursor-btn-sm"
           onClick={(e) => go(e, 'download', '/download')}
         >
           <span>Download App</span>
           <ArrowRight size={14} aria-hidden="true" />
-        </a>
+        </LiquidButton>
       </div>
 
       {/* Category Filter Pills */}

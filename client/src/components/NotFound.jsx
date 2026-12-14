@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useDocumentMetadata } from './legal/useDocumentMetadata';
 import DownloadSuccessModal, { triggerZipDownload } from './DownloadSuccessModal';
 import { BrandLogo, WindowsIcon } from './ui/BrandIcons';
+import LiquidButton from './LiquidButton';
 import { PACKAGE_SPECS } from '../utils/packageSpecs';
 import {
   Home,
@@ -117,14 +118,16 @@ export default function NotFound({ onNavigate }) {
           </nav>
 
           <div className="cursor-nav-actions">
-            <button
+            <LiquidButton
+              as="button"
               type="button"
-              className="cursor-button-primary cursor-nav-download-btn"
+              variant="primary"
+              className="cursor-nav-download-btn"
               onClick={handleDownload}
             >
               <WindowsIcon size={14} />
               <span>Download .zip</span>
-            </button>
+            </LiquidButton>
           </div>
         </div>
       </header>

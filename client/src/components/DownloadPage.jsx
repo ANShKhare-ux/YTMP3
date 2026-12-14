@@ -7,6 +7,7 @@ import DownloadSuccessModal, {
 } from './DownloadSuccessModal';
 import { useDocumentMetadata } from './legal/useDocumentMetadata';
 import { BrandLogo, WindowsIcon, AppleIcon, AndroidIcon } from './ui/BrandIcons';
+import LiquidButton from './LiquidButton';
 import { PACKAGE_SPECS } from '../utils/packageSpecs';
 import {
   Download,
@@ -154,14 +155,16 @@ export default function DownloadPage({ onNavigate }) {
             </div>
           </div>
 
-          <button
+          <LiquidButton
+            as="button"
             type="button"
-            className="cursor-button-primary cursor-btn-sm"
+            variant="primary"
+            className="cursor-btn-sm"
             onClick={() => startDownload(userPlatform === 'android' ? 'apk' : userPlatform === 'mac' ? 'mac' : 'exe')}
           >
             <Download size={14} strokeWidth={1.5} aria-hidden="true" />
             <span>Download for {userPlatform === 'android' ? 'Android' : userPlatform === 'mac' ? 'macOS' : 'Windows'}</span>
-          </button>
+          </LiquidButton>
         </div>
 
         {/* 4 Download Methods Grid: 4 Aligned in a Single Line */}
@@ -203,14 +206,16 @@ export default function DownloadPage({ onNavigate }) {
               <div><strong>Status:</strong> SHA-256 verified &bull; Uninstaller included</div>
             </div>
 
-            <button
+            <LiquidButton
+              as="button"
               type="button"
-              className="cursor-button-primary download-card-btn"
+              variant="primary"
+              className="download-card-btn"
               onClick={() => startDownload('exe')}
             >
               <Download size={16} strokeWidth={1.5} aria-hidden="true" />
               <span>Download Installer (.exe)</span>
-            </button>
+            </LiquidButton>
 
             <div className="download-card-guide">
               <h4 className="download-card-guide-title">
@@ -253,14 +258,16 @@ export default function DownloadPage({ onNavigate }) {
               <div><strong>Signature:</strong> Release keystore (v1–v3) &bull; SDK 34</div>
             </div>
 
-            <button
+            <LiquidButton
+              as="button"
               type="button"
-              className="cursor-button-primary download-card-btn"
+              variant="primary"
+              className="download-card-btn"
               onClick={() => startDownload('apk')}
             >
               <Download size={16} strokeWidth={1.5} aria-hidden="true" />
               <span>Download APK ({PACKAGE_SPECS.androidApk.sizeLabel})</span>
-            </button>
+            </LiquidButton>
 
             <div className="download-card-guide">
               <h4 className="download-card-guide-title">
@@ -301,14 +308,16 @@ export default function DownloadPage({ onNavigate }) {
               <div><strong>Launcher:</strong> 1-click <code>start.bat</code> &bull; Auto-bootstrap</div>
             </div>
 
-            <button
+            <LiquidButton
+              as="button"
               type="button"
-              className="cursor-button-secondary download-card-btn"
+              variant="secondary"
+              className="download-card-btn"
               onClick={() => startDownload('zip')}
             >
               <Download size={16} strokeWidth={1.5} aria-hidden="true" />
               <span>Download Portable ZIP (.zip)</span>
-            </button>
+            </LiquidButton>
 
             <div className="download-card-guide">
               <h4 className="download-card-guide-title">
@@ -348,14 +357,16 @@ export default function DownloadPage({ onNavigate }) {
               <div><strong>Launcher:</strong> POSIX <code>start.sh</code> &bull; Auto-bootstrap</div>
             </div>
 
-            <button
+            <LiquidButton
+              as="button"
               type="button"
-              className="cursor-button-secondary download-card-btn"
+              variant="secondary"
+              className="download-card-btn"
               onClick={() => startDownload('mac')}
             >
               <Download size={16} strokeWidth={1.5} aria-hidden="true" />
               <span>Download macOS (.zip)</span>
-            </button>
+            </LiquidButton>
 
             <div className="download-card-guide">
               <h4 className="download-card-guide-title">
