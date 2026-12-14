@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import FaqAccordion from './ui/FaqAccordion';
 import HalftoneWordmarkFooter from './ui/halftone-wordmark-footer';
+import AwwwardsNav from './ui/AwwwardsNav';
 import LiquidButton from './LiquidButton';
 import { BrandLogo, WindowsIcon, AppleIcon, AndroidIcon, AudioGlyphField } from './ui/BrandIcons';
 import DownloadSuccessModal, { triggerZipDownload, triggerExeDownload, triggerMacZipDownload, triggerApkDownload } from './DownloadSuccessModal';
@@ -223,51 +224,151 @@ export default function LandingPage({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('');
   const [ctaElevated, setCtaElevated] = useState(false);
+  const scrollSpyLockUntilRef = useRef(0);
 
-  // Dynamic navbar scroll state, reading progress, and IntersectionObserver scroll-spy
+  // Dynamic scroll-spy locked cleanly during programmatic smooth-scroll clicks
   useEffect(() => {
-    const handleScroll = () => {
+    const trackedIds = ['platforms', 'how-it-works', 'features', 'comparison', 'knowledge-base', 'faq'];
+    let rafId = 0;
+
+    const evaluateScrollSpy = () => {
+      rafId = 0;
+      if (performance.now() < scrollSpyLockUntilRef.current) {
+        return;
+      }
+
       const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 20);
-      setCtaElevated(scrollY > 450);
+      if (scrollY < 240) {
+        setActiveSection((prev) => (prev === '' ? prev : ''));
+        return;
+      }
 
-      const winHeight = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight - winHeight;
-      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
-      setScrollProgress(progress);
-
-      if (scrollY < 300 || (docHeight > 0 && scrollY > docHeight - 240)) {
-        setActiveSection('');
+      const thresholdY = window.innerHeight * 0.42;
+      let current = '';
+      for (const id of trackedIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= thresholdY) {
+          current = id;
+        }
+      }
+      if (current) {
+        setActiveSection((prev) => (prev === current ? prev : current));
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    const sectionIds = ['platforms', 'how-it-works', 'features', 'comparison', 'specs', 'faq'];
-    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries.filter((e) => e.isIntersecting);
-        if (visibleEntries.length > 0) {
-          visibleEntries.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          setActiveSection(visibleEntries[0].target.id);
-        } else if (window.scrollY < 300) {
-          setActiveSection('');
-        }
-      },
-      {
-        rootMargin: '-20% 0px -50% 0px',
-        threshold: [0, 0.2, 0.5, 0.8]
+    const onScroll = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(evaluateScrollSpy);
       }
-    );
+    };
 
-    sections.forEach((sec) => observer.observe(sec));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    evaluateScrollSpy();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Butter-smooth inertial wheel scrolling (uses behavior: 'instant' to bypass CSS scroll-behavior: smooth)
+  const smoothScrollControlRef = useRef({ cancel: () => {} });
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let rafId = 0;
+    let lastTime = 0;
+    let isStepping = false;
+
+    const getMaxScroll = () =>
+      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const stop = () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+    };
+
+    smoothScrollControlRef.current = { cancel: stop };
+
+    const step = (now) => {
+      if (lastTime === 0) lastTime = now;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      // Soft Lenis-like exponential ease-out (equivalent to ~0.105 lerp @ 60Hz)
+      const alpha = 1 - Math.exp(-dt * 6.8);
+      currentY += (targetY - currentY) * alpha;
+
+      isStepping = true;
+      window.scrollTo({ top: currentY, behavior: 'instant' });
+      isStepping = false;
+
+      if (Math.abs(targetY - currentY) > 0.4) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        isStepping = true;
+        window.scrollTo({ top: targetY, behavior: 'instant' });
+        isStepping = false;
+        currentY = targetY;
+        rafId = 0;
+        lastTime = 0;
+      }
+    };
+
+    const onWheel = (e) => {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (
+        target &&
+        target.closest('.sw-awwwards-grid, .cursor-modal-backdrop, dialog, textarea, select')
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      if (rafId === 0) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+
+      const delta =
+        e.deltaMode === 1
+          ? e.deltaY * 36
+          : e.deltaMode === 2
+          ? e.deltaY * window.innerHeight
+          : e.deltaY;
+
+      targetY = Math.max(0, Math.min(getMaxScroll(), targetY + delta));
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    const onNativeScroll = () => {
+      if (!isStepping && rafId === 0) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('scroll', onNativeScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -309,6 +410,7 @@ export default function LandingPage({
   const handleSmoothScroll = (e, targetHref) => {
     if (!targetHref || !targetHref.startsWith('#')) return;
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    smoothScrollControlRef.current.cancel();
     if (targetHref === '#hero' || targetHref === '#top') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -386,287 +488,6 @@ export default function LandingPage({
         Skip to main content
       </a>
 
-      {/* =========================================================================
-          TOP NAV (Dynamic Frosted Glass, Reading Progress, Active Section Spy)
-          ========================================================================= */}
-      <header className={`cursor-top-nav ${isScrolled ? 'is-scrolled' : ''}`} role="banner">
-        {/* Dynamic Reading / Scroll Progress Bar */}
-        <div className="cursor-nav-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
-
-        <div className="cursor-nav-container">
-          <a
-            href="/"
-            className="cursor-nav-brand"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            title="SonicWave - Back to Top"
-          >
-            <BrandLogo size={24} />
-            <span className="cursor-brand-title">SonicWave</span>
-            <span className="cursor-nav-version-badge">v1.0.0</span>
-          </a>
-
-          <nav className="cursor-nav-links" aria-label="Main Navigation">
-            <a
-              href="#features"
-              className={`cursor-nav-link ${activeSection === 'features' ? 'is-active' : ''}`}
-              onClick={(e) => {
-                setActiveSection('features');
-                handleSmoothScroll(e, '#features');
-              }}
-            >
-              Features
-            </a>
-            <a
-              href="/guides"
-              className="cursor-nav-link"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('guides', '/guides');
-                }
-              }}
-            >
-              Guides
-            </a>
-            <a
-              href="/install"
-              className="cursor-nav-link"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('install', '/install');
-                }
-              }}
-            >
-              Docs
-            </a>
-            <a
-              href="/about"
-              className="cursor-nav-link"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('about', '/about');
-                }
-              }}
-            >
-              About
-            </a>
-            <a
-              href="/contact"
-              className="cursor-nav-link"
-              onClick={(e) => {
-                if (onNavigate) {
-                  e.preventDefault();
-                  onNavigate('contact', '/contact');
-                }
-              }}
-            >
-              Contact
-            </a>
-          </nav>
-
-          <div className="cursor-nav-actions">
-            <LiquidButton
-              as="button"
-              type="button"
-              variant="primary"
-              className={`cursor-nav-download-btn ${ctaElevated ? 'is-elevated' : ''}`}
-              onClick={handleDownloadClick}
-              id="nav-download-btn"
-              aria-label="Download SonicWave"
-            >
-              <Download size={14} strokeWidth={1.5} aria-hidden="true" />
-              <span className="cursor-nav-download-text">Download</span>
-            </LiquidButton>
-
-            <button
-              type="button"
-              className="cursor-nav-mobile-toggle"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-expanded={isMobileMenuOpen}
-              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            >
-              {isMobileMenuOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation Dropdown Drawer */}
-        {isMobileMenuOpen && (
-          <div className="cursor-mobile-menu-drawer" role="dialog" aria-label="Mobile Navigation">
-            <nav className="cursor-mobile-nav-links" aria-label="Mobile Navigation Links">
-              <a
-                href="#features"
-                className={`cursor-mobile-nav-link ${activeSection === 'features' ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  setActiveSection('features');
-                  handleSmoothScroll(e, '#features');
-                }}
-              >
-                Features
-              </a>
-              <a
-                href="#how-it-works"
-                className={`cursor-mobile-nav-link ${activeSection === 'how-it-works' ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  setActiveSection('how-it-works');
-                  handleSmoothScroll(e, '#how-it-works');
-                }}
-              >
-                How it works
-              </a>
-              <a
-                href="#platforms"
-                className={`cursor-mobile-nav-link ${activeSection === 'platforms' ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  setActiveSection('platforms');
-                  handleSmoothScroll(e, '#platforms');
-                }}
-              >
-                Platforms
-              </a>
-              <a
-                href="#comparison"
-                className={`cursor-mobile-nav-link ${activeSection === 'comparison' ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  setActiveSection('comparison');
-                  handleSmoothScroll(e, '#comparison');
-                }}
-              >
-                Comparison
-              </a>
-              <a
-                href="#specs"
-                className={`cursor-mobile-nav-link ${activeSection === 'specs' ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  setActiveSection('specs');
-                  handleSmoothScroll(e, '#specs');
-                }}
-              >
-                Specs
-              </a>
-              <a
-                href="#faq"
-                className={`cursor-mobile-nav-link ${activeSection === 'faq' ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  setActiveSection('faq');
-                  handleSmoothScroll(e, '#faq');
-                }}
-              >
-                FAQ
-              </a>
-              <a
-                href="/guides"
-                className="cursor-mobile-nav-link"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  if (onNavigate) {
-                    e.preventDefault();
-                    onNavigate('guides', '/guides');
-                  }
-                }}
-              >
-                Engineering Guides
-              </a>
-              <a
-                href="/install"
-                className="cursor-mobile-nav-link"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  if (onNavigate) {
-                    e.preventDefault();
-                    onNavigate('install', '/install');
-                  }
-                }}
-              >
-                Docs &amp; Guide
-              </a>
-              <a
-                href="/about"
-                className="cursor-mobile-nav-link"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  if (onNavigate) {
-                    e.preventDefault();
-                    onNavigate('about', '/about');
-                  }
-                }}
-              >
-                About Us
-              </a>
-              <a
-                href="/contact"
-                className="cursor-mobile-nav-link"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  if (onNavigate) {
-                    e.preventDefault();
-                    onNavigate('contact', '/contact');
-                  }
-                }}
-              >
-                Contact &amp; Support
-              </a>
-            </nav>
-            <div className="cursor-mobile-menu-actions">
-              <LiquidButton
-                as="button"
-                type="button"
-                variant="primary"
-                className="cursor-mobile-download-btn cursor-btn-download-now"
-                onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadClick(e); }}
-                aria-label="Download SonicWave"
-              >
-                <Download size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span>Download SonicWave</span>
-              </LiquidButton>
-              <button
-                type="button"
-                className="cursor-button-secondary cursor-mobile-download-btn"
-                onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadExe(e); }}
-              >
-                <WindowsIcon size={16} />
-                <span>Windows Native (.exe)</span>
-              </button>
-              <button
-                type="button"
-                className="cursor-button-secondary cursor-mobile-download-btn"
-                onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadZip(e); }}
-              >
-                <FolderArchive size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span>Web Portable (.zip)</span>
-              </button>
-              <button
-                type="button"
-                className="cursor-button-secondary cursor-mobile-download-btn"
-                onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadApk(e); }}
-              >
-                <AndroidIcon size={16} />
-                <span>Android Standalone (.apk)</span>
-              </button>
-              <button
-                type="button"
-                className="cursor-button-secondary cursor-mobile-download-btn"
-                onClick={(e) => { setIsMobileMenuOpen(false); handleDownloadMac(e); }}
-              >
-                <AppleIcon size={16} />
-                <span>macOS Package (.zip)</span>
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-
       {/* Main Landmark for WCAG 2.2 AA Compliance */}
       <main id="main-content" tabIndex={-1} aria-label="SonicWave Product Overview">
 
@@ -675,6 +496,20 @@ export default function LandingPage({
           ========================================================================= */}
       <section className="cursor-hero-section" id="hero">
         <div className="cursor-hero-container">
+          <a
+            href="/"
+            className="cursor-nav-brand sw-hero-brand-anchor"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            title="SonicWave - Back to Top"
+          >
+            <BrandLogo size={22} />
+            <span className="cursor-brand-title">SonicWave</span>
+            <span className="cursor-nav-version-badge">v1.0.0</span>
+          </a>
+
           <div className="sw-hero-split">
             <div className="sw-hero-copy">
               <h1 className="cursor-display-xl">
@@ -1831,6 +1666,75 @@ export default function LandingPage({
           background: '#0f0f10',
           ink: '#ededed',
           warm: '#1ed760',
+        }}
+      />
+
+      {/* Floating Awwwards Glassmorphic Navigation Pill */}
+      <AwwwardsNav
+        activeSection={activeSection}
+        items={[
+          { label: 'Platforms', href: '#platforms', section: 'platforms' },
+          { label: 'Installation', href: '#how-it-works', section: 'how-it-works' },
+          { label: 'Architecture', href: '#features', section: 'features' },
+          { label: 'Comparison', href: '#comparison', section: 'comparison' },
+          { label: 'Tools & Guides', href: '#knowledge-base', section: 'knowledge-base' },
+          { label: 'FAQ', href: '#faq', section: 'faq' },
+        ]}
+        columns={[
+          {
+            title: 'Engineering',
+            links: [
+              { label: 'Guides', href: '/guides', view: 'guides' },
+              { label: 'Docs & Install', href: '/install', view: 'install' },
+              { label: 'Changelog', href: '/changelog', view: 'changelog' },
+              { label: 'Troubleshooting', href: '/troubleshooting', view: 'troubleshooting' },
+            ],
+          },
+          {
+            title: 'Download',
+            links: [
+              { label: 'Download App', href: '/download', view: 'download' },
+              { label: 'Windows (.exe)', href: '/SonicWave-Custom-Installer.exe', action: 'exe' },
+              { label: 'Android (.apk)', href: '/SonicWave.apk', action: 'apk' },
+              { label: 'macOS (.zip)', href: '/SonicWave-v1.0.0-macOS.zip', action: 'mac' },
+            ],
+          },
+          {
+            title: 'Company',
+            links: [
+              { label: 'About', href: '/about', view: 'about' },
+              { label: 'Contact', href: '/contact', view: 'contact' },
+              { label: 'Privacy', href: '/privacy', view: 'privacy' },
+              { label: 'Terms', href: '/terms', view: 'terms' },
+            ],
+          },
+        ]}
+        onLinkClick={(e, link) => {
+          if (link.action === 'exe') {
+            e.preventDefault();
+            handleDownloadExe(e);
+            return;
+          }
+          if (link.action === 'apk') {
+            e.preventDefault();
+            handleDownloadApk(e);
+            return;
+          }
+          if (link.action === 'mac') {
+            e.preventDefault();
+            handleDownloadMac(e);
+            return;
+          }
+          if (link.section) {
+            scrollSpyLockUntilRef.current = performance.now() + 900;
+            setActiveSection(link.section);
+            handleSmoothScroll(e, link.href);
+            return;
+          }
+          if (link.view && onNavigate) {
+            e.preventDefault();
+            onNavigate(link.view, link.href);
+          }
         }}
       />
 
