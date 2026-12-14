@@ -12,6 +12,14 @@ using System.Threading.Tasks;
 using Microsoft.Win32;
 using System.Diagnostics;
 
+[assembly: AssemblyTitle("SonicWave Setup")]
+[assembly: AssemblyDescription("SonicWave Media Converter & Studio Installer")]
+[assembly: AssemblyCompany("SonicWave Media")]
+[assembly: AssemblyProduct("SonicWave")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 SonicWave Contributors")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+
 namespace SonicWaveInstaller
 {
     public class App : Application
@@ -629,7 +637,8 @@ namespace SonicWaveInstaller
                         key.SetValue("Publisher", "SonicWave Contributors");
                         key.SetValue("InstallLocation", installDir);
                         key.SetValue("DisplayIcon", iconPath);
-                        key.SetValue("UninstallString", "cmd.exe /c rmdir /s /q \"" + installDir + "\"");
+                        string escapedDir = installDir.Replace("'", "''");
+                        key.SetValue("UninstallString", "powershell.exe -NoProfile -Command \"Remove-Item -LiteralPath '" + escapedDir + "' -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SonicWave' -ErrorAction SilentlyContinue\"");
                         key.SetValue("NoModify", 1, RegistryValueKind.DWord);
                         key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
                     }
