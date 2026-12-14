@@ -56,6 +56,14 @@ const DESTINATION_CARDS = [
     view: 'contact',
     icon: FileQuestion,
     badge: 'Support'
+  },
+  {
+    title: 'Privacy & Legal',
+    desc: 'Zero-tracking privacy policy, local processing guarantees, and open-source terms.',
+    href: '/privacy',
+    view: 'privacy',
+    icon: ShieldCheck,
+    badge: 'Legal'
   }
 ];
 
@@ -225,7 +233,7 @@ export default function NotFound({ onNavigate }) {
               <BrandLogo size={20} />
               <span className="legal-footer-name">SonicWave</span>
             </div>
-            <div className="legal-footer-nav" aria-label="Footer Navigation">
+            <div className="legal-footer-links" aria-label="Footer Navigation">
               <a href="/" onClick={(e) => handleLinkClick(e, '/', 'landing')}>Home</a>
               <a href="/install" onClick={(e) => handleLinkClick(e, '/install', 'install')}>Install Guide</a>
               <a href="/supported-platforms" onClick={(e) => handleLinkClick(e, '/supported-platforms', 'platforms-guide')}>Platforms &amp; Formats</a>

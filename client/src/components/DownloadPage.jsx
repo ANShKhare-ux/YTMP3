@@ -221,7 +221,7 @@ export default function DownloadPage({ onNavigate }) {
                 <li>Click <strong>Install Now</strong> or pick an install folder</li>
                 <li>Launch SonicWave from your Desktop shortcut</li>
                 <li style={{ marginTop: '4px', color: 'var(--cursor-ink-subtle)' }}>
-                  SmartScreen note: if Windows prompts &ldquo;Windows protected your PC&rdquo;, click <u>More info</u> &rarr; <u>Run anyway</u>
+                  Defender / SmartScreen: if blocked or prompted, open <strong>Windows Security &rarr; Protection history &rarr; Allow on device</strong> (or click <u>More info</u> &rarr; <u>Run anyway</u>), or use the <strong>Portable ZIP</strong> (Method 03).
                 </li>
               </ol>
             </div>
@@ -452,7 +452,7 @@ export default function DownloadPage({ onNavigate }) {
                 Why does Windows Defender SmartScreen appear when running the Custom Installer?
               </h3>
               <p style={{ fontSize: '14px', color: 'var(--cursor-ink-muted)', margin: 0, lineHeight: 1.55 }}>
-                Windows SmartScreen flags newly released open-source binaries that do not carry commercial EV code-signing certificates. SonicWave is open-source and verifiable on GitHub. Click <strong>More info</strong> and then <strong>Run anyway</strong>.
+                Windows Defender and SmartScreen flag newly released open-source binaries that do not carry commercial EV code-signing certificates. SonicWave is open-source and verifiable on GitHub. If SmartScreen appears, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>. If Windows Defender blocks the file as &ldquo;potentially unwanted software&rdquo;, open <strong>Windows Security &rarr; Virus &amp; threat protection &rarr; Protection history</strong> and select <strong>Allow on device</strong>, or download the <strong>Windows Portable (.zip)</strong> package instead.
               </p>
             </div>
 
