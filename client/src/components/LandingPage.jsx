@@ -225,10 +225,11 @@ export default function LandingPage({
   const [activeSection, setActiveSection] = useState('');
   const [ctaElevated, setCtaElevated] = useState(false);
   const scrollSpyLockUntilRef = useRef(0);
+  const awwwardsNavRef = useRef(null);
 
-  // Dynamic scroll-spy locked cleanly during programmatic smooth-scroll clicks
+  // Continuous 1:1 scroll-scrubbing + click-locked scroll-spy
   useEffect(() => {
-    const trackedIds = ['platforms', 'how-it-works', 'features', 'comparison', 'knowledge-base', 'faq'];
+    const trackedIds = ['platforms', 'how-it-works', 'features', 'comparison', 'specs', 'knowledge-base', 'faq'];
     let rafId = 0;
 
     const evaluateScrollSpy = () => {
@@ -238,22 +239,49 @@ export default function LandingPage({
       }
 
       const scrollY = window.scrollY;
-      if (scrollY < 240) {
+      if (scrollY < 180) {
+        awwwardsNavRef.current?.syncScrollProgress(-1);
         setActiveSection((prev) => (prev === '' ? prev : ''));
         return;
       }
 
-      const thresholdY = window.innerHeight * 0.42;
-      let current = '';
-      for (const id of trackedIds) {
+      const anchorY = scrollY + window.innerHeight * 0.38;
+      const tops = trackedIds.map((id) => {
         const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= thresholdY) {
-          current = id;
+        return el ? el.getBoundingClientRect().top + scrollY : null;
+      });
+
+      let progress = -1;
+      const faqEl = document.getElementById('faq');
+      const faqBottom = faqEl ? faqEl.getBoundingClientRect().bottom + scrollY : Infinity;
+
+      if (tops[0] != null) {
+        if (anchorY <= tops[0]) {
+          progress = 0;
+        } else if (anchorY > faqBottom + 120) {
+          progress = -1;
+        } else {
+          progress = trackedIds.length - 1;
+          for (let i = 0; i < tops.length - 1; i++) {
+            const a = tops[i];
+            const b = tops[i + 1];
+            if (a != null && b != null && anchorY >= a && anchorY <= b) {
+              progress = i + (anchorY - a) / Math.max(1, b - a);
+              break;
+            }
+          }
         }
       }
-      if (current) {
-        setActiveSection((prev) => (prev === current ? prev : current));
+
+      awwwardsNavRef.current?.syncScrollProgress(progress);
+
+      if (progress >= 0) {
+        const nearestId = trackedIds[Math.round(progress)] || '';
+        if (nearestId) {
+          setActiveSection((prev) => (prev === nearestId ? prev : nearestId));
+        }
+      } else {
+        setActiveSection((prev) => (prev === '' ? prev : ''));
       }
     };
 
@@ -1671,12 +1699,14 @@ export default function LandingPage({
 
       {/* Floating Awwwards Glassmorphic Navigation Pill */}
       <AwwwardsNav
+        ref={awwwardsNavRef}
         activeSection={activeSection}
         items={[
           { label: 'Platforms', href: '#platforms', section: 'platforms' },
           { label: 'Installation', href: '#how-it-works', section: 'how-it-works' },
           { label: 'Architecture', href: '#features', section: 'features' },
           { label: 'Comparison', href: '#comparison', section: 'comparison' },
+          { label: 'Specs', href: '#specs', section: 'specs' },
           { label: 'Tools & Guides', href: '#knowledge-base', section: 'knowledge-base' },
           { label: 'FAQ', href: '#faq', section: 'faq' },
         ]}
